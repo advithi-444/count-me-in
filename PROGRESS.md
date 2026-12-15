@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 1.7 Reusable components (Phase 1 is complete)
-- **Next task:** 2.1 TypeScript types
+- **Last finished task:** 2.1 TypeScript types
+- **Next task:** 2.2 Dummy data
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 16 December 2026
 
@@ -43,7 +43,7 @@ Paste these three things into the new chat:
 
 ### Phase 2: Data layer
 
-- [ ] 2.1 TypeScript types
+- [x] 2.1 TypeScript types
 - [ ] 2.2 Dummy data (areas, places, events, bus routes, holidays, emergency contacts, categories), labelled sample
 - [ ] 2.3 Data-access functions
 - [ ] 2.4 One phone-storage file (saved, plan, stamps, contacts, going), safe when empty
