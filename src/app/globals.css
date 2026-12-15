@@ -105,6 +105,7 @@
   --shadow-hard-pink: 8px 8px 0 var(--color-pink);
   --shadow-hard-gold: 5px 6px 0 var(--color-gold);
 
+  --shadow-hard-gold-small: 4px 4px 0 var(--color-gold);
   --shadow-cover: 6px 8px 0 rgba(51, 35, 26, 0.3);
   --shadow-badge:
     0 0 0 2px var(--color-card), 2px 3px 0 2px rgba(51, 35, 26, 0.3);
@@ -114,6 +115,26 @@
 
   /* The 3px line around the phone frame on a laptop */
   --shadow-frame: 0 0 0 3px var(--color-ink);
+
+  /* A chosen map pin drops in, then a ring spreads out under it */
+  --animate-pin-drop: pin-drop 0.38s cubic-bezier(0.3, 1.6, 0.5, 1);
+  @keyframes pin-drop {
+    from {
+      transform: translateY(-16px);
+      opacity: 0;
+    }
+  }
+  --animate-pin-pulse: pin-pulse 1.9s ease-out infinite;
+  @keyframes pin-pulse {
+    0% {
+      transform: scale(0.5);
+      opacity: 0.95;
+    }
+    100% {
+      transform: scale(2.3);
+      opacity: 0;
+    }
+  }
 
   /* Pop-ups slide up from the bottom */
   --animate-sheet-up: sheet-up 0.35s ease-out;

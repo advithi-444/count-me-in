@@ -36,6 +36,8 @@ export const mapText = {
   day: "Daytime on the map",
   evening: "Evening on the map",
   night: "Night on the map",
+  tapPin: "Tap a pin to see what’s here",
+  fromCampus: (minutes: number) => `About ${minutes} min from campus`,
 };
 
 // Names written on the maps
@@ -163,6 +165,8 @@ export const buttons = {
   addToDay: "Add to my day",
   addToCalendar: "Add to calendar",
   openInMaps: "Open in Maps",
+  seeArea: "See what’s here",
+  backToMap: "Back to map",
   openPassport: "Open passport",
   signUp: "Sign up",
   save: "Save",

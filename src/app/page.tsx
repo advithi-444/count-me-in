@@ -22,7 +22,7 @@ export default async function HomePage() {
           title={headings.map.title}
           subtitle={headings.map.subtitle}
         />
-        <AreaMap />
+        <AreaMap areas={areas} />
       </section>
       <FilmStrip />
       <section className="mb-section">

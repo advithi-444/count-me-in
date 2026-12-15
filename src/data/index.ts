@@ -26,6 +26,11 @@ export async function getAreas(city?: City) {
   return inCity(areas, city);
 }
 
+// One area, or undefined if there is no such area
+export async function getArea(id: string) {
+  return areas.find((area) => area.id === id);
+}
+
 export async function getPlaces(city?: City) {
   return inCity(places, city);
 }

@@ -65,9 +65,10 @@ const TABS: { href: string; label: string; icon: ReactNode }[] = [
   },
 ];
 
-// Home matches only "/". The others also match pages inside them, such as /places/panambur-beach.
+// Home also lights up on area pages, because you reach them from its map.
+// The others also match pages inside them, such as /places/panambur-beach.
 function isCurrent(pathname: string, href: string) {
-  if (href === "/") return pathname === "/";
+  if (href === "/") return pathname === "/" || pathname.startsWith("/areas/");
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 

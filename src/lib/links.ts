@@ -1,3 +1,5 @@
+import { cities, type City } from "@/content/text";
+
 // Links to other apps. They are plain links, so nothing needs a password or a key.
 
 // "2026-12-19" becomes 20261219. Add days for the day after.
@@ -17,4 +19,13 @@ export function googleCalendarLink(title: string, date: string) {
     dates: `${compactDate(date)}/${compactDate(date, 1)}`,
   });
   return `https://calendar.google.com/calendar/render?${params}`;
+}
+
+// Opens Google Maps and searches for a place or an area
+export function googleMapsLink(name: string, city: City) {
+  const params = new URLSearchParams({
+    api: "1",
+    query: `${name}, ${cities[city]}`,
+  });
+  return `https://www.google.com/maps/search/?${params}`;
 }

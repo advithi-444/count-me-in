@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 3.3 Hand-drawn SVG map for each city
-- **Next task:** 3.4 Area pins, selected state, info card. (3.2 is done later, together with 4.1.)
+- **Last finished task:** 3.4 Area pins, selected state, info card
+- **Next task:** 3.5 Neighbourhood pages. (3.2 is done later, together with 4.1.)
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 16 December 2026
 
@@ -54,7 +54,7 @@ Paste these three things into the new chat:
 - [x] 3.1 Home screen layout
 - [ ] 3.2 Mood picker (Dessert, Food, Party, Outdoors) and Surprise me. These go on the Places screen, as in the design.
 - [x] 3.3 Hand-drawn SVG map for each city
-- [ ] 3.4 Area pins, selected state, info card
+- [x] 3.4 Area pins, selected state, info card
 - [ ] 3.5 Neighbourhood pages
 - [ ] 3.6 Check the info card never covers pins
 
@@ -155,6 +155,7 @@ Earlier notes:
 - The starter's automatic dark mode was removed. Day and night mode is task 7.1 and needs teammate approval.
 - The phone frame is `src/components/AppShell.tsx`. It includes the paper texture and grain from the design.
 - The Home screen is built. The maps are in `src/components/map/`, and their tint follows the clock, as in the design. Events, Places, Calendar and Bus are still placeholders.
+- Area pages are simple placeholders until 3.5. The "page not found" screen is still the plain Next.js one (7.5).
 - "This weekend" uses the real date, and hides when there are no events. Event cards say "Time coming soon" until we have real times.
 - The tab bar is `src/components/TabBar.tsx`. The number badge on Calendar comes with the day plan (5.1).
 - The top bar is `src/components/TopBar.tsx`. Passport and The Local are placeholder pages. The number on the heart comes with saved items (4.8).
