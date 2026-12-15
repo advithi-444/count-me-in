@@ -7,6 +7,7 @@ These are Advithi's rules. Follow them in every session. Read `PROGRESS.md` next
 ## 1. How to work with me
 
 - I am Advithi, a complete beginner with no coding background. Explain in simple words.
+- At the end of every answer, add a short "Explain like I'm 5".
 - Always tell me your PLAN first and wait for my OK before editing anything.
 - If a request would change the design or add a big library, warn me and tell me to ask my teammate first.
 - If you have not seen a file or design, ask me. Do not guess.
@@ -27,7 +28,7 @@ All of these are in `design-reference/`:
 |---|---|
 | `Count_Me_In_calendar_v37.html` | SOURCE OF TRUTH for colours, fonts, spacing and layout. Never edit it. It has big embedded fonts, so do not print those. |
 | `DESIGN-NOTES.md` | A summary of the design |
-| `Count Me In – PRD.pdf` | Content and features only |
+| `Count-Me-In-PRD-v2.pdf` | Content and features only |
 | `DECISIONS.md` | What I chose where the PRD and the design disagree |
 
 ### What we are not building

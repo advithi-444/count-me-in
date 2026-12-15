@@ -137,7 +137,11 @@ Paste these three things into the new chat:
 Decided on 16 December 2026:
 
 - The design's five tabs (Home, Events, Places, Calendar, Bus) and its top bar win over the PRD's.
-- The PRD is being corrected to match. The copy in `design-reference/` is still the old one and needs replacing.
+- The corrected PRD (v2) is in `design-reference/Count-Me-In-PRD-v2.pdf`. The old one was removed, but it is still in the Git history.
+- PRD v2 still differs from `DECISIONS.md` in three places. Follow `DECISIONS.md`:
+  - Areas: v2 lists 6 per city, including Malpe. We use the design's 8 and 5.
+  - Study spots: v2 makes them a category. We use a filter.
+  - Suggest form: v2 has 6 boxes. We use 2 for now.
 - Postcard picture sharing waits for my teammate. Build text sharing first. This replaces the sharing decision in `DECISIONS.md`.
 
 Earlier notes:
