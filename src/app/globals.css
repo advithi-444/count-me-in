@@ -30,6 +30,8 @@
   --color-typewriter-dark: #5e1525; /* typewriter, dark end */
   --color-night: #16233f; /* tint on the map at night */
 
+  --color-shell: rgba(239, 227, 200, 0.55); /* see-through paper inside the phone frame */
+
   /* Text sizes */
   --text-title: 36px; /* section headings */
   --text-title--line-height: 1;
@@ -53,7 +55,10 @@
   --spacing-row: 8px; /* between buttons in a row */
   --spacing-tap: 44px; /* smallest button height */
   --spacing-bar: 68px; /* space kept for the bottom tab bar */
+  --spacing-page-top: 18px; /* above the first item on a page */
+  --spacing-page-bottom: 96px; /* below the last item, so the tab bar never covers it */
   --container-phone: 480px; /* widest the app gets */
+  --breakpoint-laptop: 481px; /* wider than the phone frame */
 
   /* Corners: buttons and chips are pills, cards are square */
   --radius-pill: 99px;
@@ -62,6 +67,9 @@
   --shadow-hard: 5px 6px 0 rgba(51, 35, 26, 0.25);
   --shadow-hard-pink: 8px 8px 0 var(--color-pink);
   --shadow-hard-gold: 5px 6px 0 var(--color-gold);
+
+  /* The 3px line around the phone frame on a laptop */
+  --shadow-frame: 0 0 0 3px var(--color-ink);
 }
 
 /* Fonts are loaded in layout.tsx and given their jobs here */
@@ -74,9 +82,22 @@
 }
 
 body {
-  background: var(--color-paper);
+  min-height: 100dvh;
+  background: url("/paper.jpg") var(--color-paper);
   color: var(--color-ink);
   font-size: var(--text-body);
   font-weight: 500;
   line-height: var(--text-body--line-height);
+}
+
+/* Light paper grain over the whole screen. Taps go straight through it. */
+html::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0.14;
+  mix-blend-mode: multiply;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }

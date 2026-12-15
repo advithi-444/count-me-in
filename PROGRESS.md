@@ -2,10 +2,10 @@
 
 ## Where I am now
 
-- **Last finished task:** 1.3 One content file for text and the app name
-- **Next task:** 1.4 Phone-width app shell, centred on laptop
+- **Last finished task:** 1.4 Phone-width app shell, centred on laptop
+- **Next task:** 1.5 Bottom tab bar (Home, Events, Places, Calendar, Bus) and routes
 - **Pushed to GitHub:** nothing yet
-- **Last updated:** 15 December 2026
+- **Last updated:** 16 December 2026
 
 ### How to resume in a new chat
 
@@ -36,7 +36,7 @@ Paste these three things into the new chat:
 - [x] 1.1 Design tokens in globals.css (check against the design again in 7.4)
 - [x] 1.2 Load the 4 fonts
 - [x] 1.3 One content file for text and the app name
-- [ ] 1.4 Phone-width app shell, centred on laptop
+- [x] 1.4 Phone-width app shell, centred on laptop
 - [ ] 1.5 Bottom tab bar (Home, Events, Places, Calendar, Bus) and routes
 - [ ] 1.6 City switch (Mangalore / Manipal) with shared state
 - [ ] 1.7 Reusable components: Card, Button, Chip, Sheet/popup, Toast with Undo, Heart button, Empty state
@@ -76,7 +76,7 @@ Paste these three things into the new chat:
 - [ ] 5.2 Add to my day buttons on cards
 - [ ] 5.3 Postcard view (order, edit, reorder)
 - [ ] 5.4 Watermark (**WAITING:** design)
-- [ ] 5.5 Share a postcard picture to WhatsApp, with text and copy as the fallback
+- [ ] 5.5 Share the day plan as text to WhatsApp, with copy as the fallback. Build this first. (Postcard picture **WAITING:** teammate approval)
 - [ ] 5.6 Shareable page links
 - [ ] 5.7 Auto itinerary (**WAITING:** ask teammate how it should work)
 - [ ] 5.8 Invite a friend card and Copy invite (**WAITING:** envelope design)
@@ -122,7 +122,7 @@ Paste these three things into the new chat:
 **Needs an answer or approval**
 
 - Day and night mode (7.1)
-- Sharing the day plan as a postcard picture (5.5). The design shares text only. I want the picture, with text as the backup.
+- Sharing the day plan as a postcard picture (5.5). The design shares text only. We build text sharing first and add the picture if they approve.
 - How the auto itinerary should work (5.7)
 - The look of the place and event pages (4.2 and 4.7)
 - Keeping the design's tabs and areas instead of the PRD's
@@ -134,9 +134,18 @@ Paste these three things into the new chat:
 
 ## Notes and decisions
 
+Decided on 16 December 2026:
+
+- The design's five tabs (Home, Events, Places, Calendar, Bus) and its top bar win over the PRD's.
+- The PRD is being corrected to match. The copy in `design-reference/` is still the old one and needs replacing.
+- Postcard picture sharing waits for my teammate. Build text sharing first. This replaces the sharing decision in `DECISIONS.md`.
+
+Earlier notes:
+
 - All decisions, and the "later" list, are in `design-reference/DECISIONS.md`. Main rule for now: follow the design.
 - On 15 December 2026 I chose to keep those decisions where my task list was different. This changed the wording of 1.5, 3.2, 4.7, 5.1, 5.5, 6.1 and 6.5.
 - The starter's automatic dark mode was removed. Day and night mode is task 7.1 and needs teammate approval.
-- The paper texture and grain from the design are not added yet. They belong with the app shell (1.4).
+- The phone frame is `src/components/AppShell.tsx`. It includes the paper texture and grain from the design.
+- `src/app/page.tsx` is a temporary placeholder until the real Home screen (3.1).
 - All app wording and the app name live in `src/content/text.ts`.
 - The GitHub repo is public, so anything pushed can be seen by anyone.

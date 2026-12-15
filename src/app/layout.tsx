@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Anton,
   Barlow_Condensed,
   Caveat,
   Special_Elite,
 } from "next/font/google";
+import { AppShell } from "@/components/AppShell";
 import { app } from "@/content/text";
 import "./globals.css";
 
@@ -41,13 +42,20 @@ export const metadata: Metadata = {
   description: app.description,
 };
 
+// Lets the app reach the edges of phones with a notch
+export const viewport: Viewport = {
+  viewportFit: "cover",
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${anton.variable} ${barlowCondensed.variable} ${caveat.variable} ${specialElite.variable} h-full`}
+      className={`${anton.variable} ${barlowCondensed.variable} ${caveat.variable} ${specialElite.variable}`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body>
+        <AppShell>{children}</AppShell>
+      </body>
     </html>
   );
 }

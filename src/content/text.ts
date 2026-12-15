@@ -20,6 +20,12 @@ export const app = {
   description: "A city guide for college students in Mangalore and Manipal.",
 };
 
+// Temporary words for the placeholder page. Delete when the real Home screen is built.
+export const placeholder = {
+  title: "The frame is ready",
+  body: "Real screens will go inside this frame.",
+};
+
 // Bottom tab bar, in order from left to right
 export const tabs = {
   home: "Home",

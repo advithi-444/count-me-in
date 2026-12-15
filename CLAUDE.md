@@ -7,7 +7,6 @@ These are Advithi's rules. Follow them in every session. Read `PROGRESS.md` next
 ## 1. How to work with me
 
 - I am Advithi, a complete beginner with no coding background. Explain in simple words.
-- End every answer with a short "Explain like I'm 5".
 - Always tell me your PLAN first and wait for my OK before editing anything.
 - If a request would change the design or add a big library, warn me and tell me to ask my teammate first.
 - If you have not seen a file or design, ask me. Do not guess.
