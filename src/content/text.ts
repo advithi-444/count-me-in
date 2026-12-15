@@ -11,11 +11,13 @@
   Places, events and bus timings do not belong here. They go in the data layer.
 */
 
-// The app's name. To rename the app, change only this line.
+// The app's name. To rename the app, change these two lines.
 export const APP_NAME = "Count Me In";
+const LOGO_LINES = ["COUNT", "ME IN"]; // the same name, split in two for the round logo
 
 export const app = {
   name: APP_NAME,
+  logoLines: LOGO_LINES,
   tagline: "Your city. Your gang. Your plan.",
   description: "A city guide for college students in Mangalore and Manipal.",
 };
@@ -24,6 +26,18 @@ export const app = {
 export const placeholder = {
   title: "The frame is ready",
   body: "Real screens will go inside this frame.",
+};
+
+// The two cities, in the order they appear in the switch
+export const cities = {
+  mangalore: "Mangalore",
+  manipal: "Manipal",
+};
+export type City = keyof typeof cities;
+
+// Top bar. Read aloud by screen readers, not shown.
+export const topBar = {
+  city: "City",
 };
 
 // Bottom tab bar, in order from left to right

@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 1.5 Bottom tab bar (Home, Events, Places, Calendar, Bus) and routes
-- **Next task:** 1.6 City switch (Mangalore / Manipal) with shared state
+- **Last finished task:** 1.6 City switch (Mangalore / Manipal) with shared state
+- **Next task:** 1.7 Reusable components: Card, Button, Chip, Sheet/popup, Toast with Undo, Heart button, Empty state
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 16 December 2026
 
@@ -38,7 +38,7 @@ Paste these three things into the new chat:
 - [x] 1.3 One content file for text and the app name
 - [x] 1.4 Phone-width app shell, centred on laptop
 - [x] 1.5 Bottom tab bar (Home, Events, Places, Calendar, Bus) and routes
-- [ ] 1.6 City switch (Mangalore / Manipal) with shared state
+- [x] 1.6 City switch (Mangalore / Manipal) with shared state
 - [ ] 1.7 Reusable components: Card, Button, Chip, Sheet/popup, Toast with Undo, Heart button, Empty state
 
 ### Phase 2: Data layer
@@ -153,7 +153,10 @@ Earlier notes:
 - The phone frame is `src/components/AppShell.tsx`. It includes the paper texture and grain from the design.
 - `src/app/page.tsx` is a temporary placeholder until the real Home screen (3.1). Events, Places, Calendar and Bus are placeholders too.
 - The tab bar is `src/components/TabBar.tsx`. The number badge on Calendar comes with the day plan (5.1).
-- When using the keyboard, the outline on tab buttons is gold. The design uses teal, which is too dark to see on the brown bar (add to the 7.3 list).
+- The top bar is `src/components/TopBar.tsx`. Passport and The Local are placeholder pages. The number on the heart comes with saved items (4.8).
+- The chosen city is remembered by `src/lib/storage.ts`. Task 2.4 adds saved places, plans, stamps and contacts to the same file.
+- To rename the app, change the two name lines at the top of `src/content/text.ts`.
+- When using the keyboard, the outline on the top bar and tab buttons is gold (dark brown on the chosen city). The design uses teal, which is too dark to see on the brown bar (add to the 7.3 list).
 - The round Next.js "N" helper is hidden in `next.config.ts`, because it covered the Home button. Errors still show.
 - All app wording and the app name live in `src/content/text.ts`.
 - The GitHub repo is public, so anything pushed can be seen by anyone.

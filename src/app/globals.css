@@ -44,9 +44,11 @@
   --text-body: 18px; /* normal text */
   --text-body--line-height: 1.4;
   --text-button: 16px;
+  --text-button-small: 14px; /* city switch on narrow phones */
   --text-small: 13px;
   --text-tiny: 12px; /* bottom tab names, small badges */
   --tracking-button: 0.07em; /* space between letters on buttons */
+  --tracking-button-small: 0.02em;
 
   /* Spacing */
   --spacing-page: 16px; /* left and right sides of the page */
@@ -55,6 +57,9 @@
   --spacing-inner: 16px; /* inside a card */
   --spacing-row: 8px; /* between buttons in a row */
   --spacing-tap: 44px; /* smallest button height */
+  --spacing-tap-small: 40px; /* top bar buttons on narrow phones */
+  --spacing-logo: 46px;
+  --spacing-logo-small: 38px; /* on narrow phones */
   --spacing-bar: 68px; /* space kept for the bottom tab bar */
   --spacing-tab: 52px; /* height of one tab button */
   --spacing-tab-icon: 26px;
@@ -63,6 +68,7 @@
   --spacing-page-top: 18px; /* above the first item on a page */
   --spacing-page-bottom: 96px; /* below the last item, so the tab bar never covers it */
   --container-phone: 480px; /* widest the app gets */
+  --breakpoint-roomy: 381px; /* wider than a narrow phone */
   --breakpoint-laptop: 481px; /* wider than the phone frame */
 
   /* Corners: buttons and chips are pills, cards are square */
