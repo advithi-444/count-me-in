@@ -6,6 +6,7 @@ const COLOURS = {
   teal: "bg-teal text-paper",
   rust: "bg-rust text-paper",
   dark: "bg-ink text-paper",
+  clear: "bg-transparent text-paper", // for dark backgrounds, with a light line
 };
 
 const SIZES = {
@@ -25,7 +26,7 @@ export function buttonStyle({
   size = "normal",
   full = false,
 }: Look = {}) {
-  return `inline-flex min-h-tap cursor-pointer items-center justify-center gap-1.5 rounded-pill border-2 border-ink font-bold tracking-button whitespace-nowrap uppercase motion-safe:active:translate-0.5 ${COLOURS[colour]} ${SIZES[size]} ${full ? "w-full" : ""}`;
+  return `inline-flex min-h-tap cursor-pointer items-center justify-center gap-1.5 rounded-pill border-2 font-bold tracking-button whitespace-nowrap uppercase motion-safe:active:translate-0.5 ${colour === "clear" ? "border-paper" : "border-ink"} ${COLOURS[colour]} ${SIZES[size]} ${full ? "w-full" : ""}`;
 }
 
 export function Button({

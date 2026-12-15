@@ -30,11 +30,16 @@
   --color-typewriter-dark: #5e1525; /* typewriter, dark end */
   --color-night: #16233f; /* tint on the map at night */
 
+  --color-tomato: #d2362f; /* small red drawings */
   --color-shell: rgba(239, 227, 200, 0.55); /* see-through paper inside the phone frame */
 
   /* Text sizes */
   --text-title: 36px; /* section headings */
   --text-title--line-height: 1;
+  --text-cover: 34px; /* the word on the passport */
+  --text-cover--line-height: 1.1;
+  --text-date: 34px; /* the big day number on event cards */
+  --text-date--line-height: 1;
   --text-hand: 24px; /* handwritten notes */
   --text-hand--line-height: 1.15;
   --text-heading: 24px; /* card headings */
@@ -43,11 +48,21 @@
   --text-name--line-height: 1.1;
   --text-body: 18px; /* normal text */
   --text-body--line-height: 1.4;
+  --text-typed: 16.2px; /* typewriter lines under titles */
   --text-button: 16px;
+  --text-postcard: 15px; /* "POST CARD", small notes */
   --text-button-small: 14px; /* city switch on narrow phones */
   --text-toast: 14px; /* short messages */
   --text-small: 13px;
   --text-tiny: 12px; /* bottom tab names, small badges */
+  --text-mini: 11px; /* the line at the top of the passport */
+
+  /* Space between letters */
+  --tracking-title: 0.04em;
+  --tracking-poster: 0.05em;
+  --tracking-postcard: 0.16em;
+  --tracking-passport: 0.14em;
+  --tracking-passport-line: 0.18em;
   --tracking-button: 0.07em; /* space between letters on buttons */
   --tracking-button-small: 0.02em;
 
@@ -68,6 +83,9 @@
   --spacing-tab-gap: 4px; /* left and right ends of the tab bar */
   --spacing-toast: 18px; /* gap between a short message and the tab bar */
   --spacing-toast-button: 30px;
+  --spacing-stamp: 54px; /* postage stamp on the map frame */
+  --spacing-emblem: 58px; /* star on the passport */
+  --spacing-badge: 32px; /* round badge beside event names */
   --spacing-page-top: 18px; /* above the first item on a page */
   --spacing-page-bottom: 96px; /* below the last item, so the tab bar never covers it */
   --container-phone: 480px; /* widest the app gets */
@@ -82,6 +100,13 @@
   --shadow-hard: 5px 6px 0 rgba(51, 35, 26, 0.25);
   --shadow-hard-pink: 8px 8px 0 var(--color-pink);
   --shadow-hard-gold: 5px 6px 0 var(--color-gold);
+
+  --shadow-cover: 6px 8px 0 rgba(51, 35, 26, 0.3);
+  --shadow-badge:
+    0 0 0 2px var(--color-card), 2px 3px 0 2px rgba(51, 35, 26, 0.3);
+  --drop-shadow-stamp: 1px 2px 0 rgba(51, 35, 26, 0.35);
+  --text-shadow-title: 2px 2px 0 var(--color-gold);
+  --text-shadow-cover: 1px 1px 0 rgba(0, 0, 0, 0.35);
 
   /* The 3px line around the phone frame on a laptop */
   --shadow-frame: 0 0 0 3px var(--color-ink);
@@ -111,6 +136,42 @@ body {
   font-size: var(--text-body);
   font-weight: 500;
   line-height: var(--text-body--line-height);
+}
+
+/* A strip of camera film with holes along both edges */
+@utility film-strip {
+  height: 30px;
+  background:
+    radial-gradient(circle at 10px 6px, var(--color-paper) 0 3px, #0000 4px) 0 0 /
+      20px 30px repeat-x,
+    radial-gradient(circle at 10px 24px, var(--color-paper) 0 3px, #0000 4px) 0
+      0 / 20px 30px repeat-x,
+    var(--color-ink);
+  box-shadow: 0 3px 0 rgba(51, 35, 26, 0.25);
+}
+
+/* The light dashes above and below the map */
+@utility map-holes {
+  position: relative;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    height: 9px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--color-paper) 0 10px,
+      transparent 10px 19px
+    );
+  }
+  &::before {
+    top: 6px;
+  }
+  &::after {
+    bottom: 6px;
+  }
 }
 
 /* The outline that shows where the keyboard is */

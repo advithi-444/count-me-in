@@ -1,0 +1,51 @@
+import { buttonStyle } from "@/components/Button";
+import { Card } from "@/components/Card";
+import { CategoryIcon } from "@/components/CategoryIcon";
+import { buttons, dates, eventTypes, messages } from "@/content/text";
+import type { CityEvent } from "@/data";
+import { googleCalendarLink } from "@/lib/links";
+
+// One event. Put these inside a list, because each card is a list item.
+export function EventCard({
+  event,
+  areaName,
+}: {
+  event: CityEvent;
+  areaName: string;
+}) {
+  const [, month, day] = event.date.split("-").map(Number);
+
+  return (
+    <li className="odd:-rotate-[0.5deg] even:rotate-[0.5deg]">
+      <Card className="grid grid-cols-[auto_1fr] items-center gap-x-3.5 gap-y-1.5 border-l-12 border-dotted border-rust outline-2 -outline-offset-8 outline-ink/30 outline-dashed">
+        <p className="text-center font-poster text-date text-rust">
+          {day}
+          <span className="block font-sans text-tiny leading-[1.2] font-bold uppercase">
+            {dates.shortMonths[month - 1]}
+          </span>
+        </p>
+        <div>
+          <h3 className="font-poster text-name tracking-title uppercase">
+            <CategoryIcon type={event.type} />
+            {event.name}
+          </h3>
+          <p>
+            {eventTypes[event.type]} · {areaName} ·{" "}
+            {event.time ?? messages.timeComing}
+          </p>
+        </div>
+        <div className="col-span-full mt-1.5">
+          <a
+            href={googleCalendarLink(`${event.name} · ${areaName}`, event.date)}
+            target="_blank"
+            rel="noopener"
+            aria-label={`${buttons.addToCalendar}: ${event.name}`}
+            className={buttonStyle()}
+          >
+            {buttons.addToCalendar}
+          </a>
+        </div>
+      </Card>
+    </li>
+  );
+}

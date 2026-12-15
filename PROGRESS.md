@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 2.5 Data rule check (Phase 2 is complete)
-- **Next task:** 3.1 Home screen layout
+- **Last finished task:** 3.1 Home screen layout
+- **Next task:** 3.2 Mood picker and Surprise me, on the Places screen
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 16 December 2026
 
@@ -51,7 +51,7 @@ Paste these three things into the new chat:
 
 ### Phase 3: Home and map
 
-- [ ] 3.1 Home screen layout
+- [x] 3.1 Home screen layout
 - [ ] 3.2 Mood picker (Dessert, Food, Party, Outdoors) and Surprise me. These go on the Places screen, as in the design.
 - [ ] 3.3 Hand-drawn SVG map for each city
 - [ ] 3.4 Area pins, selected state, info card
@@ -129,6 +129,7 @@ Paste these three things into the new chat:
 - The 2-box suggest form for now (6.7)
 - Who will give us the real places, events, photos and bus timings
 - Colour contrast (7.3): cream words on the rust tab button measure 3.94. The usual standard for small text is 4.5. Using the card colour for the words would give 4.61.
+- "This weekend" follows the real date, and "Time coming soon" replaces `[TIME]` (3.1). Both are small differences from the design.
 - Undo on short messages (1.7). The PRD asks for it, but the design does not show it. It uses the style of the design's "View plan" button.
 - Who will check the holiday dates and the helpline numbers before launch. Both are copied from the design and not checked yet.
 - Before 0.2b: tell them `main` is about to be created on GitHub
@@ -153,7 +154,8 @@ Earlier notes:
 - On 15 December 2026 I chose to keep those decisions where my task list was different. This changed the wording of 1.5, 3.2, 4.7, 5.1, 5.5, 6.1 and 6.5.
 - The starter's automatic dark mode was removed. Day and night mode is task 7.1 and needs teammate approval.
 - The phone frame is `src/components/AppShell.tsx`. It includes the paper texture and grain from the design.
-- `src/app/page.tsx` is a temporary placeholder until the real Home screen (3.1). Events, Places, Calendar and Bus are placeholders too.
+- The Home screen is built, but its map frame is empty until 3.3 and 3.4. Events, Places, Calendar and Bus are still placeholders.
+- "This weekend" uses the real date, and hides when there are no events. Event cards say "Time coming soon" until we have real times.
 - The tab bar is `src/components/TabBar.tsx`. The number badge on Calendar comes with the day plan (5.1).
 - The top bar is `src/components/TopBar.tsx`. Passport and The Local are placeholder pages. The number on the heart comes with saved items (4.8).
 - `src/lib/storage.ts` remembers the city, saved places, day plans, stamps, "going" events, reported places and my contacts. It stays in that browser only, and clearing the browser data erases it.

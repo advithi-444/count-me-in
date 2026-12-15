@@ -22,10 +22,45 @@ export const app = {
   description: "A city guide for college students in Mangalore and Manipal.",
 };
 
-// Temporary words for the placeholder page. Delete when the real Home screen is built.
-export const placeholder = {
-  title: "The frame is ready",
-  body: "Real screens will go inside this frame.",
+// The postcard around the Home map
+export const mapFrame = {
+  postcard: "Post card",
+  wish: "wish you were here",
+  stampCountry: "INDIA",
+  stampPrice: "₹5",
+  comingSoon: "The map goes here", // temporary, until the map is drawn
+};
+
+// The passport card
+export const passport = {
+  document: "Travel document",
+  count: (city: string, stamped: number, total: number) =>
+    `${city} · ${stamped} of ${total} stamped`,
+  why: "Sign up to keep your stamps on any phone.",
+};
+
+// The kinds of events
+export const eventTypes = {
+  events: "Events",
+  party: "Party",
+  workshops: "Workshops",
+};
+
+export const dates = {
+  shortMonths: [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+  ],
 };
 
 // The two cities, in the order they appear in the switch
@@ -108,6 +143,8 @@ export const buttons = {
   addToDay: "Add to my day",
   addToCalendar: "Add to calendar",
   openInMaps: "Open in Maps",
+  openPassport: "Open passport",
+  signUp: "Sign up",
   save: "Save",
   saved: "Saved",
   share: "Share",
@@ -126,4 +163,6 @@ export const messages = {
   removed: "Removed from your day",
   dayFull: "Day is full. Remove one first.",
   noMatches: "Nothing matches yet.",
+  signUpSoon: "Sign-ups open soon. Your stamps will be saved to your account.",
+  timeComing: "Time coming soon",
 };

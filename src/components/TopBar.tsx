@@ -60,7 +60,7 @@ function RoundLink({
       aria-label={label}
       title={label}
       aria-current={current ? "page" : undefined}
-      className={`flex h-tap w-tap-small flex-none items-center justify-center rounded-pill border-2 text-body focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold motion-safe:active:translate-0.5 roomy:w-tap ${current ? "border-gold bg-gold text-ink" : "border-paper text-paper"}`}
+      className={`flex h-tap w-tap-small flex-none items-center justify-center rounded-pill border-2 text-body font-bold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold motion-safe:active:translate-0.5 roomy:w-tap ${current ? "border-gold bg-gold text-ink" : "border-paper text-paper"}`}
     >
       {children}
     </Link>
