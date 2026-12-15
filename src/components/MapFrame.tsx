@@ -48,8 +48,15 @@ function PostageStamp() {
   );
 }
 
-// The tilted postcard around the map, with the city's name on a tab
-export function MapFrame({ children }: { children: ReactNode }) {
+// The tilted postcard around the map, with the city's name on a tab.
+// Anything inside it goes below the map.
+export function MapFrame({
+  map,
+  children,
+}: {
+  map: ReactNode;
+  children: ReactNode;
+}) {
   const { city } = useCity();
 
   return (
@@ -71,7 +78,8 @@ export function MapFrame({ children }: { children: ReactNode }) {
         </div>
         <PostageStamp />
       </div>
-      <div className="map-holes rounded-xs bg-ink py-5">{children}</div>
+      <div className="map-holes rounded-xs bg-ink py-5">{map}</div>
+      {children}
     </div>
   );
 }

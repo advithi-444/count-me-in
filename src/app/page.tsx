@@ -1,9 +1,9 @@
 import { FilmStrip } from "@/components/FilmStrip";
-import { MapFrame } from "@/components/MapFrame";
+import { AreaMap } from "@/components/map/AreaMap";
 import { PassportCard } from "@/components/PassportCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { WeekendEvents } from "@/components/WeekendEvents";
-import { headings, mapFrame } from "@/content/text";
+import { headings } from "@/content/text";
 import { getAreas, getEvents, getPlaces } from "@/data";
 
 export default async function HomePage() {
@@ -22,12 +22,7 @@ export default async function HomePage() {
           title={headings.map.title}
           subtitle={headings.map.subtitle}
         />
-        <MapFrame>
-          {/* Holds the map's space until tasks 3.3 and 3.4 */}
-          <div className="grid aspect-[340/480] place-items-center bg-paper font-hand text-hand text-rust">
-            {mapFrame.comingSoon}
-          </div>
-        </MapFrame>
+        <AreaMap />
       </section>
       <FilmStrip />
       <section className="mb-section">

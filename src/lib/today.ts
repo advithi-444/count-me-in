@@ -7,10 +7,14 @@ function toText(date: Date) {
   return `${date.getFullYear()}-${month}-${day}`;
 }
 
-// Check the date again whenever someone comes back to the app
+// Check the clock every minute, and whenever someone comes back to the app
 function subscribe(listener: () => void) {
+  const timer = setInterval(listener, 60_000);
   document.addEventListener("visibilitychange", listener);
-  return () => document.removeEventListener("visibilitychange", listener);
+  return () => {
+    clearInterval(timer);
+    document.removeEventListener("visibilitychange", listener);
+  };
 }
 
 // Today on this phone. It is null until the page has loaded on the phone.
@@ -20,6 +24,19 @@ export function useToday() {
     () => toText(new Date()),
     () => null,
   );
+}
+
+// The design's times: evening from 5 pm, night from 7:30 pm to 5:30 am
+function dayPart() {
+  const now = new Date();
+  const hour = now.getHours() + now.getMinutes() / 60;
+  if (hour >= 19.5 || hour < 5.5) return "night";
+  return hour >= 17 ? "evening" : "day";
+}
+
+// The time of day on this phone. It is null until the page has loaded on the phone.
+export function useDayPart() {
+  return useSyncExternalStore(subscribe, dayPart, () => null);
 }
 
 // What is left of this weekend: Saturday and Sunday, or only Sunday on a Sunday

@@ -28,7 +28,27 @@ export const mapFrame = {
   wish: "wish you were here",
   stampCountry: "INDIA",
   stampPrice: "₹5",
-  comingSoon: "The map goes here", // temporary, until the map is drawn
+};
+
+// Words around the map
+export const mapText = {
+  label: (city: string) => `Map of ${city} areas. Not to scale.`, // read aloud
+  day: "Daytime on the map",
+  evening: "Evening on the map",
+  night: "Night on the map",
+};
+
+// Names written on the maps
+export const mapNames = {
+  highway: "NH 66",
+  nitk: "NITK",
+  gurupura: "Gurupura river",
+  sea: "ARABIAN SEA",
+  mangaloreCoordinates: ["12.91° N", "74.86° E"] as [string, string],
+  udupiRoad: "Manipal–Udupi Rd",
+  tigerCircleRoad: "Tiger Circle Rd",
+  swarna: "Swarna river",
+  manipalCoordinates: ["13.35° N", "74.79° E"] as [string, string],
 };
 
 // The passport card

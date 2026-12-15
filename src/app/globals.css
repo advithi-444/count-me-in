@@ -31,6 +31,8 @@
   --color-night: #16233f; /* tint on the map at night */
 
   --color-tomato: #d2362f; /* small red drawings */
+  --color-sand: #e9cb84; /* beaches and river banks on the map */
+  --color-park: #a9b98b; /* parks on the map */
   --color-shell: rgba(239, 227, 200, 0.55); /* see-through paper inside the phone frame */
 
   /* Text sizes */
@@ -44,6 +46,8 @@
   --text-hand--line-height: 1.15;
   --text-heading: 24px; /* card headings */
   --text-heading--line-height: 1.1;
+  --text-map-note: 22px; /* the line under the map */
+  --text-map-note--line-height: 1;
   --text-name: 22px; /* event names */
   --text-name--line-height: 1.1;
   --text-body: 18px; /* normal text */
