@@ -1,0 +1,141 @@
+# Progress: Count Me In
+
+## Where I am now
+
+- **Last finished task:** 0.5 Write PROGRESS.md
+- **Next task:** 0.6 Run `npm.cmd run dev` and check localhost:3000
+- **Pushed to GitHub:** nothing yet
+- **Last updated:** 15 December 2026
+
+### How to resume in a new chat
+
+Paste these three things into the new chat:
+
+1. This whole file
+2. The output of `git log --oneline -10`
+3. The output of `git status`
+
+---
+
+## Task list
+
+`[x]` = done, `[ ]` = not done, **WAITING** = needs my teammate's design or approval first
+
+### Phase 0: Setup
+
+- [x] 0.1 Create the Next.js project
+- [x] 0.2 Git branch `frontend-setup` and GitHub link
+- [ ] 0.2b Rename `master` to `main` and push `main` to GitHub ONCE (only when I ask; tell my teammate first)
+- [x] 0.3 Design file in `design-reference/` and design notes
+- [x] 0.4 Write CLAUDE.md
+- [x] 0.5 Write PROGRESS.md
+- [ ] 0.6 Run `npm.cmd run dev` and check localhost:3000
+
+### Phase 1: Foundation
+
+- [x] 1.1 Design tokens in globals.css (check against the design again in 7.4)
+- [x] 1.2 Load the 4 fonts
+- [ ] 1.3 One content file for text and the app name
+- [ ] 1.4 Phone-width app shell, centred on laptop
+- [ ] 1.5 Bottom tab bar (Home, Events, Places, Calendar, Bus) and routes
+- [ ] 1.6 City switch (Mangalore / Manipal) with shared state
+- [ ] 1.7 Reusable components: Card, Button, Chip, Sheet/popup, Toast with Undo, Heart button, Empty state
+
+### Phase 2: Data layer
+
+- [ ] 2.1 TypeScript types
+- [ ] 2.2 Dummy data (areas, places, events, bus routes, holidays, emergency contacts, categories), labelled sample
+- [ ] 2.3 Data-access functions
+- [ ] 2.4 One phone-storage file (saved, plan, stamps, contacts, going), safe when empty
+- [ ] 2.5 Check: no page imports dummy data directly
+
+### Phase 3: Home and map
+
+- [ ] 3.1 Home screen layout
+- [ ] 3.2 Mood picker (Dessert, Food, Party, Outdoors) and Surprise me. These go on the Places screen, as in the design.
+- [ ] 3.3 Hand-drawn SVG map for each city
+- [ ] 3.4 Area pins, selected state, info card
+- [ ] 3.5 Neighbourhood pages
+- [ ] 3.6 Check the info card never covers pins
+
+### Phase 4: Places and Events
+
+- [ ] 4.1 Places list and cards
+- [ ] 4.2 Place detail (image, description, category, area, timings, Open in Google Maps, heart)
+- [ ] 4.3 Categories including PG rentals and hotels (**WAITING:** layout)
+- [ ] 4.4 Filters (area, category, Open now, Tonight, This weekend, under ₹200, veg friendly, wifi and study, good for groups) and Clear filters
+- [ ] 4.5 Search
+- [ ] 4.6 Events list (Events, Party, Workshops) and cards
+- [ ] 4.7 Event detail with Add to Google Calendar ("Count me in" for events is on the later list)
+- [ ] 4.8 Saved items and Saved view
+- [ ] 4.9 Empty states
+
+### Phase 5: Plan and share
+
+- [ ] 5.1 Day plan inside the Calendar tab: add/remove stops, max 4, day-full message, Undo
+- [ ] 5.2 Add to my day buttons on cards
+- [ ] 5.3 Postcard view (order, edit, reorder)
+- [ ] 5.4 Watermark (**WAITING:** design)
+- [ ] 5.5 Share a postcard picture to WhatsApp, with text and copy as the fallback
+- [ ] 5.6 Shareable page links
+- [ ] 5.7 Auto itinerary (**WAITING:** ask teammate how it should work)
+- [ ] 5.8 Invite a friend card and Copy invite (**WAITING:** envelope design)
+
+### Phase 6: More features
+
+- [ ] 6.1 More menu sheet (NOT NEEDED for now: the design has no More tab)
+- [ ] 6.2 Bus timings and last-bus helper
+- [ ] 6.3 Calendar with holidays and long weekends
+- [ ] 6.4 Passport stamps with Undo
+- [ ] 6.5 Bill splitting (**WAITING:** design)
+- [ ] 6.6 Emergency contacts and add-your-own
+- [ ] 6.7 Suggest a place form and Report outdated (frontend only, ends with "Sent for review")
+
+### Phase 7: Polish and QA
+
+- [ ] 7.1 Day and night automatic (**WAITING:** teammate approval)
+- [ ] 7.2 Check widths 360, 390, 412
+- [ ] 7.3 Accessibility check and the colour-tweak list for my teammate
+- [ ] 7.4 Check: no hard-coded hex, no direct data imports, and the design tokens still match the design
+- [ ] 7.5 Empty, loading and error states
+- [ ] 7.6 Fix leftover issues
+
+### Phase 8: Handover
+
+- [ ] 8.1 README
+- [ ] 8.2 Wait for tests, commit everything
+- [ ] 8.3 Pull request (push only when I ask)
+- [ ] 8.4 Final walk-through against the PRD must-ship list
+
+---
+
+## Waiting on my teammate
+
+**Needs a design**
+
+- PG rentals, and hotels and lodges (4.3)
+- Watermark on the shared postcard (5.4)
+- Invite envelope card (5.8)
+- Bill splitting screen (6.5)
+- How reordering stops on the postcard should look (5.3)
+
+**Needs an answer or approval**
+
+- Day and night mode (7.1)
+- How the auto itinerary should work (5.7)
+- The look of the place and event pages (4.2 and 4.7)
+- Keeping the design's tabs and areas instead of the PRD's
+- The 2-box suggest form for now (6.7)
+- Who will give us the real places, events, photos and bus timings
+- Before 0.2b: tell them `main` is about to be created on GitHub
+
+---
+
+## Notes and decisions
+
+- All decisions, and the "later" list, are in `design-reference/DECISIONS.md`. Main rule for now: follow the design.
+- On 15 December 2026 I chose to keep those decisions where my task list was different. This changed the wording of 1.5, 3.2, 4.7, 5.1, 5.5, 6.1 and 6.5.
+- The starter's automatic dark mode was removed. Day and night mode is task 7.1 and needs teammate approval.
+- The paper texture and grain from the design are not added yet. They belong with the app shell (1.4).
+- The browser tab still says "Create Next App". Task 1.3 will fix it.
+- The GitHub repo is public, so anything pushed can be seen by anyone.
