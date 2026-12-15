@@ -114,6 +114,16 @@ export const buttons = {
   undo: "Undo",
   remove: "Remove",
   clear: "Clear",
+  clearFilters: "Clear filters",
+  suggestOne: "Suggest one",
   close: "Close",
   back: "Back",
+};
+
+// Short messages
+export const messages = {
+  added: "Added to your day",
+  removed: "Removed from your day",
+  dayFull: "Day is full. Remove one first.",
+  noMatches: "Nothing matches yet.",
 };

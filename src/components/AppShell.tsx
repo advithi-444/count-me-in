@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { TabBar } from "@/components/TabBar";
+import { ToastSpot } from "@/components/Toast";
 import { TopBar } from "@/components/TopBar";
 
 // The phone-shaped frame around every screen.
@@ -16,6 +17,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <main className="px-page pt-page-top pb-[calc(var(--spacing-page-bottom)+env(safe-area-inset-bottom,0px))]">
         {children}
       </main>
+      <ToastSpot />
       <TabBar />
     </div>
   );

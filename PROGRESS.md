@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 1.6 City switch (Mangalore / Manipal) with shared state
-- **Next task:** 1.7 Reusable components: Card, Button, Chip, Sheet/popup, Toast with Undo, Heart button, Empty state
+- **Last finished task:** 1.7 Reusable components (Phase 1 is complete)
+- **Next task:** 2.1 TypeScript types
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 16 December 2026
 
@@ -39,7 +39,7 @@ Paste these three things into the new chat:
 - [x] 1.4 Phone-width app shell, centred on laptop
 - [x] 1.5 Bottom tab bar (Home, Events, Places, Calendar, Bus) and routes
 - [x] 1.6 City switch (Mangalore / Manipal) with shared state
-- [ ] 1.7 Reusable components: Card, Button, Chip, Sheet/popup, Toast with Undo, Heart button, Empty state
+- [x] 1.7 Reusable components: Card, Button, Chip, Sheet/popup, Toast with Undo, Heart button, Empty state
 
 ### Phase 2: Data layer
 
@@ -98,7 +98,7 @@ Paste these three things into the new chat:
 - [ ] 7.3 Accessibility check and the colour-tweak list for my teammate
 - [ ] 7.4 Check: no hard-coded hex, no direct data imports, and the design tokens still match the design
 - [ ] 7.5 Empty, loading and error states
-- [ ] 7.6 Fix leftover issues
+- [ ] 7.6 Fix leftover issues, and delete the temporary page `src/app/pieces`
 
 ### Phase 8: Handover
 
@@ -129,6 +129,7 @@ Paste these three things into the new chat:
 - The 2-box suggest form for now (6.7)
 - Who will give us the real places, events, photos and bus timings
 - Colour contrast (7.3): cream words on the rust tab button measure 3.94. The usual standard for small text is 4.5. Using the card colour for the words would give 4.61.
+- Undo on short messages (1.7). The PRD asks for it, but the design does not show it. It uses the style of the design's "View plan" button.
 - Before 0.2b: tell them `main` is about to be created on GitHub
 
 ---
@@ -155,6 +156,8 @@ Earlier notes:
 - The tab bar is `src/components/TabBar.tsx`. The number badge on Calendar comes with the day plan (5.1).
 - The top bar is `src/components/TopBar.tsx`. Passport and The Local are placeholder pages. The number on the heart comes with saved items (4.8).
 - The chosen city is remembered by `src/lib/storage.ts`. Task 2.4 adds saved places, plans, stamps and contacts to the same file.
+- The reusable pieces are in `src/components/`. Try them at localhost:3000/pieces. That page is temporary.
+- The pop-up is plain for now. The ticket look with the date comes with the calendar (6.3).
 - To rename the app, change the two name lines at the top of `src/content/text.ts`.
 - When using the keyboard, the outline on the top bar and tab buttons is gold (dark brown on the chosen city). The design uses teal, which is too dark to see on the brown bar (add to the 7.3 list).
 - The round Next.js "N" helper is hidden in `next.config.ts`, because it covered the Home button. Errors still show.

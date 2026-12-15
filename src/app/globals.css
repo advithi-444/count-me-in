@@ -45,6 +45,7 @@
   --text-body--line-height: 1.4;
   --text-button: 16px;
   --text-button-small: 14px; /* city switch on narrow phones */
+  --text-toast: 14px; /* short messages */
   --text-small: 13px;
   --text-tiny: 12px; /* bottom tab names, small badges */
   --tracking-button: 0.07em; /* space between letters on buttons */
@@ -65,6 +66,8 @@
   --spacing-tab-icon: 26px;
   --spacing-tab-edge: 6px; /* above and below the tab buttons */
   --spacing-tab-gap: 4px; /* left and right ends of the tab bar */
+  --spacing-toast: 18px; /* gap between a short message and the tab bar */
+  --spacing-toast-button: 30px;
   --spacing-page-top: 18px; /* above the first item on a page */
   --spacing-page-bottom: 96px; /* below the last item, so the tab bar never covers it */
   --container-phone: 480px; /* widest the app gets */
@@ -82,6 +85,14 @@
 
   /* The 3px line around the phone frame on a laptop */
   --shadow-frame: 0 0 0 3px var(--color-ink);
+
+  /* Pop-ups slide up from the bottom */
+  --animate-sheet-up: sheet-up 0.35s ease-out;
+  @keyframes sheet-up {
+    from {
+      transform: translateY(100%);
+    }
+  }
 }
 
 /* Fonts are loaded in layout.tsx and given their jobs here */
@@ -100,6 +111,14 @@ body {
   font-size: var(--text-body);
   font-weight: 500;
   line-height: var(--text-body--line-height);
+}
+
+/* The outline that shows where the keyboard is */
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-teal);
+    outline-offset: 2px;
+  }
 }
 
 /* Light paper grain over the whole screen. Taps go straight through it. */
