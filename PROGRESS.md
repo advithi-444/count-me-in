@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 2.4 One phone-storage file
-- **Next task:** 2.5 Check: no page imports dummy data directly
+- **Last finished task:** 2.5 Data rule check (Phase 2 is complete)
+- **Next task:** 3.1 Home screen layout
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 16 December 2026
 
@@ -47,7 +47,7 @@ Paste these three things into the new chat:
 - [x] 2.2 Dummy data (areas, places, events, bus routes, holidays, emergency contacts, categories), labelled sample
 - [x] 2.3 Data-access functions
 - [x] 2.4 One phone-storage file (saved, plan, stamps, contacts, going), safe when empty
-- [ ] 2.5 Check: no page imports dummy data directly
+- [x] 2.5 Check: no page imports dummy data directly
 
 ### Phase 3: Home and map
 
