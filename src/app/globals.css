@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  DESIGN TOKENS
+  Every colour, font, size and shadow in the app is named here, once.
+  Values come from design-reference/Count_Me_In_calendar_v37.html.
+  Pages use the names and never a colour code.
+  Example: --color-rust gives the class names bg-rust, text-rust and border-rust.
+*/
+
+@theme static {
+  /* Main colours */
+  --color-ink: #33231a; /* text, borders, top and bottom bars */
+  --color-paper: #efe3c8; /* page background */
+  --color-card: #fbf5e6; /* card background */
+  --color-rust: #b5521b; /* main accent */
+  --color-gold: #e0a12e; /* main buttons, heading shadow */
+  --color-teal: #1f5c57; /* selected chips, sea on the map */
+  --color-pink: #d9808a; /* shadow behind the map, calendar and postcard */
+
+  /* Extra colours */
+  --color-green: #4e8265; /* Dessert, trees */
+  --color-holiday: #b03a2e; /* Sundays and public holidays */
+  --color-today: #c0392b; /* ring around today */
+  --color-calendar: #eaddbe; /* calendar paper */
+  --color-cream: #fbf7ec; /* passport page, place menu, typewriter paper */
+  --color-passport: #4b3123; /* passport cover, light end */
+  --color-passport-dark: #2a1a12; /* passport cover, dark end */
+  --color-typewriter: #85263a; /* typewriter, light end */
+  --color-typewriter-dark: #5e1525; /* typewriter, dark end */
+  --color-night: #16233f; /* tint on the map at night */
+
+  /* Text sizes */
+  --text-title: 36px; /* section headings */
+  --text-title--line-height: 1;
+  --text-hand: 24px; /* handwritten notes */
+  --text-hand--line-height: 1.15;
+  --text-heading: 24px; /* card headings */
+  --text-heading--line-height: 1.1;
+  --text-name: 22px; /* event names */
+  --text-name--line-height: 1.1;
+  --text-body: 18px; /* normal text */
+  --text-body--line-height: 1.4;
+  --text-button: 16px;
+  --text-small: 13px;
+  --text-tiny: 12px; /* bottom tab names, small badges */
+
+  /* Spacing */
+  --spacing-page: 16px; /* left and right sides of the page */
+  --spacing-section: 34px; /* between sections */
+  --spacing-stack: 14px; /* between stacked cards */
+  --spacing-inner: 16px; /* inside a card */
+  --spacing-row: 8px; /* between buttons in a row */
+  --spacing-tap: 44px; /* smallest button height */
+  --spacing-bar: 68px; /* space kept for the bottom tab bar */
+  --container-phone: 480px; /* widest the app gets */
+
+  /* Corners: buttons and chips are pills, cards are square */
+  --radius-pill: 99px;
+
+  /* Hard shadows with no blur */
+  --shadow-hard: 5px 6px 0 rgba(51, 35, 26, 0.25);
+  --shadow-hard-pink: 8px 8px 0 var(--color-pink);
+  --shadow-hard-gold: 5px 6px 0 var(--color-gold);
 }
 
+/* Fonts are loaded in layout.tsx and given their jobs here */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-barlow-condensed), sans-serif; /* normal text */
+  --font-poster: var(--font-anton), var(--font-barlow-condensed), sans-serif; /* headings */
+  --font-hand: var(--font-caveat), cursive; /* handwriting */
+  --font-typewriter:
+    var(--font-special-elite), "Courier New", monospace; /* subtitles, badges */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: var(--text-body);
+  font-weight: 500;
+  line-height: var(--text-body--line-height);
 }
