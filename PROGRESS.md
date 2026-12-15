@@ -154,6 +154,6 @@ Earlier notes:
 - `src/app/page.tsx` is a temporary placeholder until the real Home screen (3.1). Events, Places, Calendar and Bus are placeholders too.
 - The tab bar is `src/components/TabBar.tsx`. The number badge on Calendar comes with the day plan (5.1).
 - When using the keyboard, the outline on tab buttons is gold. The design uses teal, which is too dark to see on the brown bar (add to the 7.3 list).
-- On phone widths, the round Next.js "N" helper covers the Home button while we are building. Visitors will not see it.
+- The round Next.js "N" helper is hidden in `next.config.ts`, because it covered the Home button. Errors still show.
 - All app wording and the app name live in `src/content/text.ts`.
 - The GitHub repo is public, so anything pushed can be seen by anyone.
