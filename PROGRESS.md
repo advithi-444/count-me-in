@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 2.3 Data-access functions
-- **Next task:** 2.4 One phone-storage file (saved, plan, stamps, contacts, going), safe when empty
+- **Last finished task:** 2.4 One phone-storage file
+- **Next task:** 2.5 Check: no page imports dummy data directly
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 16 December 2026
 
@@ -46,7 +46,7 @@ Paste these three things into the new chat:
 - [x] 2.1 TypeScript types
 - [x] 2.2 Dummy data (areas, places, events, bus routes, holidays, emergency contacts, categories), labelled sample
 - [x] 2.3 Data-access functions
-- [ ] 2.4 One phone-storage file (saved, plan, stamps, contacts, going), safe when empty
+- [x] 2.4 One phone-storage file (saved, plan, stamps, contacts, going), safe when empty
 - [ ] 2.5 Check: no page imports dummy data directly
 
 ### Phase 3: Home and map
@@ -156,7 +156,7 @@ Earlier notes:
 - `src/app/page.tsx` is a temporary placeholder until the real Home screen (3.1). Events, Places, Calendar and Bus are placeholders too.
 - The tab bar is `src/components/TabBar.tsx`. The number badge on Calendar comes with the day plan (5.1).
 - The top bar is `src/components/TopBar.tsx`. Passport and The Local are placeholder pages. The number on the heart comes with saved items (4.8).
-- The chosen city is remembered by `src/lib/storage.ts`. Task 2.4 adds saved places, plans, stamps and contacts to the same file.
+- `src/lib/storage.ts` remembers the city, saved places, day plans, stamps, "going" events, reported places and my contacts. It stays in that browser only, and clearing the browser data erases it.
 - The reusable pieces are in `src/components/`. Try them at localhost:3000/pieces. That page is temporary.
 - The pop-up is plain for now. The ticket look with the date comes with the calendar (6.3).
 - Pages ask for data with the functions in `src/data/index.ts`. The code check fails if a page opens the sample data directly.
