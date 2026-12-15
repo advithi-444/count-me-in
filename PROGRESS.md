@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 0.6 Run `npm.cmd run dev` and check localhost:3000
-- **Next task:** 1.3 One content file for text and the app name
+- **Last finished task:** 1.3 One content file for text and the app name
+- **Next task:** 1.4 Phone-width app shell, centred on laptop
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 15 December 2026
 
@@ -35,7 +35,7 @@ Paste these three things into the new chat:
 
 - [x] 1.1 Design tokens in globals.css (check against the design again in 7.4)
 - [x] 1.2 Load the 4 fonts
-- [ ] 1.3 One content file for text and the app name
+- [x] 1.3 One content file for text and the app name
 - [ ] 1.4 Phone-width app shell, centred on laptop
 - [ ] 1.5 Bottom tab bar (Home, Events, Places, Calendar, Bus) and routes
 - [ ] 1.6 City switch (Mangalore / Manipal) with shared state
@@ -122,6 +122,7 @@ Paste these three things into the new chat:
 **Needs an answer or approval**
 
 - Day and night mode (7.1)
+- Sharing the day plan as a postcard picture (5.5). The design shares text only. I want the picture, with text as the backup.
 - How the auto itinerary should work (5.7)
 - The look of the place and event pages (4.2 and 4.7)
 - Keeping the design's tabs and areas instead of the PRD's
@@ -137,5 +138,5 @@ Paste these three things into the new chat:
 - On 15 December 2026 I chose to keep those decisions where my task list was different. This changed the wording of 1.5, 3.2, 4.7, 5.1, 5.5, 6.1 and 6.5.
 - The starter's automatic dark mode was removed. Day and night mode is task 7.1 and needs teammate approval.
 - The paper texture and grain from the design are not added yet. They belong with the app shell (1.4).
-- The browser tab still says "Create Next App". Task 1.3 will fix it.
+- All app wording and the app name live in `src/content/text.ts`.
 - The GitHub repo is public, so anything pushed can be seen by anyone.
