@@ -28,6 +28,7 @@ export const placeholder = {
 
 // Bottom tab bar, in order from left to right
 export const tabs = {
+  label: "Main", // read aloud by screen readers, not shown
   home: "Home",
   events: "Events",
   places: "Places",

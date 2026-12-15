@@ -46,6 +46,7 @@
   --text-button: 16px;
   --text-small: 13px;
   --text-tiny: 12px; /* bottom tab names, small badges */
+  --tracking-button: 0.07em; /* space between letters on buttons */
 
   /* Spacing */
   --spacing-page: 16px; /* left and right sides of the page */
@@ -55,6 +56,10 @@
   --spacing-row: 8px; /* between buttons in a row */
   --spacing-tap: 44px; /* smallest button height */
   --spacing-bar: 68px; /* space kept for the bottom tab bar */
+  --spacing-tab: 52px; /* height of one tab button */
+  --spacing-tab-icon: 26px;
+  --spacing-tab-edge: 6px; /* above and below the tab buttons */
+  --spacing-tab-gap: 4px; /* left and right ends of the tab bar */
   --spacing-page-top: 18px; /* above the first item on a page */
   --spacing-page-bottom: 96px; /* below the last item, so the tab bar never covers it */
   --container-phone: 480px; /* widest the app gets */
@@ -62,6 +67,7 @@
 
   /* Corners: buttons and chips are pills, cards are square */
   --radius-pill: 99px;
+  --radius-tab: 12px;
 
   /* Hard shadows with no blur */
   --shadow-hard: 5px 6px 0 rgba(51, 35, 26, 0.25);

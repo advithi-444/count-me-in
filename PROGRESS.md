@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 1.4 Phone-width app shell, centred on laptop
-- **Next task:** 1.5 Bottom tab bar (Home, Events, Places, Calendar, Bus) and routes
+- **Last finished task:** 1.5 Bottom tab bar (Home, Events, Places, Calendar, Bus) and routes
+- **Next task:** 1.6 City switch (Mangalore / Manipal) with shared state
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 16 December 2026
 
@@ -37,7 +37,7 @@ Paste these three things into the new chat:
 - [x] 1.2 Load the 4 fonts
 - [x] 1.3 One content file for text and the app name
 - [x] 1.4 Phone-width app shell, centred on laptop
-- [ ] 1.5 Bottom tab bar (Home, Events, Places, Calendar, Bus) and routes
+- [x] 1.5 Bottom tab bar (Home, Events, Places, Calendar, Bus) and routes
 - [ ] 1.6 City switch (Mangalore / Manipal) with shared state
 - [ ] 1.7 Reusable components: Card, Button, Chip, Sheet/popup, Toast with Undo, Heart button, Empty state
 
@@ -128,6 +128,7 @@ Paste these three things into the new chat:
 - Keeping the design's tabs and areas instead of the PRD's
 - The 2-box suggest form for now (6.7)
 - Who will give us the real places, events, photos and bus timings
+- Colour contrast (7.3): cream words on the rust tab button measure 3.94. The usual standard for small text is 4.5. Using the card colour for the words would give 4.61.
 - Before 0.2b: tell them `main` is about to be created on GitHub
 
 ---
@@ -150,6 +151,9 @@ Earlier notes:
 - On 15 December 2026 I chose to keep those decisions where my task list was different. This changed the wording of 1.5, 3.2, 4.7, 5.1, 5.5, 6.1 and 6.5.
 - The starter's automatic dark mode was removed. Day and night mode is task 7.1 and needs teammate approval.
 - The phone frame is `src/components/AppShell.tsx`. It includes the paper texture and grain from the design.
-- `src/app/page.tsx` is a temporary placeholder until the real Home screen (3.1).
+- `src/app/page.tsx` is a temporary placeholder until the real Home screen (3.1). Events, Places, Calendar and Bus are placeholders too.
+- The tab bar is `src/components/TabBar.tsx`. The number badge on Calendar comes with the day plan (5.1).
+- When using the keyboard, the outline on tab buttons is gold. The design uses teal, which is too dark to see on the brown bar (add to the 7.3 list).
+- On phone widths, the round Next.js "N" helper covers the Home button while we are building. Visitors will not see it.
 - All app wording and the app name live in `src/content/text.ts`.
 - The GitHub repo is public, so anything pushed can be seen by anyone.

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { TabBar } from "@/components/TabBar";
 
 // The phone-shaped frame around every screen.
 // On a phone it fills the screen. On a laptop it stays phone-sized, in the centre.
@@ -13,6 +14,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <main className="px-page pt-page-top pb-[calc(var(--spacing-page-bottom)+env(safe-area-inset-bottom,0px))]">
         {children}
       </main>
+      <TabBar />
     </div>
   );
 }
