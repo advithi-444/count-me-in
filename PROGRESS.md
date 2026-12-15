@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 2.1 TypeScript types
-- **Next task:** 2.2 Dummy data
+- **Last finished task:** 2.2 Dummy data
+- **Next task:** 2.3 Data-access functions
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 16 December 2026
 
@@ -44,7 +44,7 @@ Paste these three things into the new chat:
 ### Phase 2: Data layer
 
 - [x] 2.1 TypeScript types
-- [ ] 2.2 Dummy data (areas, places, events, bus routes, holidays, emergency contacts, categories), labelled sample
+- [x] 2.2 Dummy data (areas, places, events, bus routes, holidays, emergency contacts, categories), labelled sample
 - [ ] 2.3 Data-access functions
 - [ ] 2.4 One phone-storage file (saved, plan, stamps, contacts, going), safe when empty
 - [ ] 2.5 Check: no page imports dummy data directly
@@ -130,6 +130,7 @@ Paste these three things into the new chat:
 - Who will give us the real places, events, photos and bus timings
 - Colour contrast (7.3): cream words on the rust tab button measure 3.94. The usual standard for small text is 4.5. Using the card colour for the words would give 4.61.
 - Undo on short messages (1.7). The PRD asks for it, but the design does not show it. It uses the style of the design's "View plan" button.
+- Who will check the holiday dates and the helpline numbers before launch. Both are copied from the design and not checked yet.
 - Before 0.2b: tell them `main` is about to be created on GitHub
 
 ---
@@ -158,6 +159,8 @@ Earlier notes:
 - The chosen city is remembered by `src/lib/storage.ts`. Task 2.4 adds saved places, plans, stamps and contacts to the same file.
 - The reusable pieces are in `src/components/`. Try them at localhost:3000/pieces. That page is temporary.
 - The pop-up is plain for now. The ticket look with the date comes with the calendar (6.3).
+- Sample data is in `src/data/sample/`, copied from the design. 20 of the 30 places, all events and all bus timings are made up (`isSample: true`).
+- The sample events are on 18, 19 and 20 December 2026, so "This weekend" is empty after that.
 - To rename the app, change the two name lines at the top of `src/content/text.ts`.
 - When using the keyboard, the outline on the top bar and tab buttons is gold (dark brown on the chosen city). The design uses teal, which is too dark to see on the brown bar (add to the 7.3 list).
 - The round Next.js "N" helper is hidden in `next.config.ts`, because it covered the Home button. Errors still show.
