@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 2.2 Dummy data
-- **Next task:** 2.3 Data-access functions
+- **Last finished task:** 2.3 Data-access functions
+- **Next task:** 2.4 One phone-storage file (saved, plan, stamps, contacts, going), safe when empty
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 16 December 2026
 
@@ -45,7 +45,7 @@ Paste these three things into the new chat:
 
 - [x] 2.1 TypeScript types
 - [x] 2.2 Dummy data (areas, places, events, bus routes, holidays, emergency contacts, categories), labelled sample
-- [ ] 2.3 Data-access functions
+- [x] 2.3 Data-access functions
 - [ ] 2.4 One phone-storage file (saved, plan, stamps, contacts, going), safe when empty
 - [ ] 2.5 Check: no page imports dummy data directly
 
@@ -159,6 +159,7 @@ Earlier notes:
 - The chosen city is remembered by `src/lib/storage.ts`. Task 2.4 adds saved places, plans, stamps and contacts to the same file.
 - The reusable pieces are in `src/components/`. Try them at localhost:3000/pieces. That page is temporary.
 - The pop-up is plain for now. The ticket look with the date comes with the calendar (6.3).
+- Pages ask for data with the functions in `src/data/index.ts`. The code check fails if a page opens the sample data directly.
 - Sample data is in `src/data/sample/`, copied from the design. 20 of the 30 places, all events and all bus timings are made up (`isSample: true`).
 - The sample events are on 18, 19 and 20 December 2026, so "This weekend" is empty after that.
 - To rename the app, change the two name lines at the top of `src/content/text.ts`.
