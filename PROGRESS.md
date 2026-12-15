@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 0.5 Write PROGRESS.md
-- **Next task:** 0.6 Run `npm.cmd run dev` and check localhost:3000
+- **Last finished task:** 0.6 Run `npm.cmd run dev` and check localhost:3000
+- **Next task:** 1.3 One content file for text and the app name
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 15 December 2026
 
@@ -29,7 +29,7 @@ Paste these three things into the new chat:
 - [x] 0.3 Design file in `design-reference/` and design notes
 - [x] 0.4 Write CLAUDE.md
 - [x] 0.5 Write PROGRESS.md
-- [ ] 0.6 Run `npm.cmd run dev` and check localhost:3000
+- [x] 0.6 Run `npm.cmd run dev` and check localhost:3000
 
 ### Phase 1: Foundation
 
