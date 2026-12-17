@@ -140,6 +140,18 @@ export const passport = {
   why: "Sign up to save your passport stamps.",
 };
 
+// The Bus screen
+export const busText = {
+  runs: (frequency: string) => `Runs ${frequency}`,
+  lastBus: "Last bus",
+  sample: "(sample)",
+  remind: (minutes: number) => `Remind me ${minutes} min before`,
+  // The name of the reminder in Google Calendar
+  reminder: (lastBus: string) => `Leave for the last bus (${lastBus})`,
+  emergency: "Emergency",
+  call: (number: string) => `Call ${number}`,
+};
+
 // The day postcard
 export const planText = {
   title: (stops: number) =>

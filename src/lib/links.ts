@@ -46,3 +46,18 @@ export function whatsAppLink(message: string) {
 export function telegramLink(message: string, url: string) {
   return `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(message)}`;
 }
+
+// Opens Google Calendar with a 10-minute reminder filled in. The app itself sends no alerts.
+export function calendarReminderLink(title: string, start: Date) {
+  const end = new Date(start.getTime() + 10 * 60_000);
+  const two = (number: number) => String(number).padStart(2, "0");
+  // Such as 20261219T210000
+  const text = (time: Date) =>
+    `${time.getFullYear()}${two(time.getMonth() + 1)}${two(time.getDate())}T${two(time.getHours())}${two(time.getMinutes())}00`;
+  const params = new URLSearchParams({
+    action: "TEMPLATE",
+    text: title,
+    dates: `${text(start)}/${text(end)}`,
+  });
+  return `https://calendar.google.com/calendar/render?${params}`;
+}

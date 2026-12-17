@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 5.6 Shareable page links
-- **Next task:** 6.2 Bus timings and last-bus helper (the rest of Phase 5 waits for my teammate)
+- **Last finished task:** 6.2 Bus timings and last-bus reminder
+- **Next task:** 6.3 Calendar with holidays and long weekends (the rest of Phase 5 waits for my teammate)
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 17 December 2026
 
@@ -95,7 +95,7 @@ Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase
 ### Phase 6: More features
 
 - [ ] 6.1 More menu sheet (NOT NEEDED for now: the design has no More tab)
-- [ ] 6.2 Bus timings and last-bus helper
+- [x] 6.2 Bus timings and last-bus helper
 - [ ] 6.3 Calendar with holidays and long weekends
 - [ ] 6.4 Passport stamps with Undo
 - [ ] 6.5 Bill splitting (**WAITING:** design)
@@ -143,6 +143,7 @@ Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase
 - Keeping the design's tabs and areas instead of the PRD's
 - The 2-box suggest form for now (6.7)
 - Who will give us the real places, events and bus timings
+- The names of the bus stops, so the Bus screen can have its "Directions" button (6.2)
 - Area pages leave out events and workshops, as in the design (3.5). For example, Lalbagh has a pottery workshop, but its page only shows Food. Is that on purpose?
 - Can the design's two sample pictures (beach and crowd) be used in the public app? (4.1)
 - Who made the leather passport cover picture, and can we use it in the public app? (R5)
@@ -211,7 +212,7 @@ Earlier notes:
 - On 15 December 2026 I chose to keep those decisions where my task list was different. This changed the wording of 1.5, 3.2, 4.7, 5.1, 5.5, 6.1 and 6.5.
 - The starter's automatic dark mode was removed. Day and night mode is task 7.1 and needs teammate approval.
 - The phone frame is `src/components/AppShell.tsx`. It includes the grain from the design.
-- The Home screen is built. The maps are in `src/components/map/`. Bus is still a placeholder.
+- The Home screen is built. The maps are in `src/components/map/`.
 - Area pages are built (3.5). Their tiles open Places with the area and category in the link, such as `/places?area=mangalore-kadri&category=food&from=mangalore-kadri`. Places keeps all its filters in the link. `from` is the area page to go back to.
 - Changing city on an area page goes back to Home, as in the design. Opening an area link moves the city switch to that area's city (our addition).
 - Every place has a page, such as `/places/mangalore-kadri-park`. Tap the picture or name on a card to open it. No place has opening hours, a description or a real photo yet. Add `hours`, `description` or `photo` to the data and they show up by themselves.
@@ -226,6 +227,7 @@ Earlier notes:
 - "This weekend" uses the real date, and hides when there are no events. Event cards say "Time coming soon" until we have real times.
 - The tab bar is `src/components/TabBar.tsx`. The number on Calendar is how many stops are in this city's day plan.
 - The day postcard is `src/app/calendar/DayPostcard.tsx` (5.1). The calendar goes above it later (6.3).
+- The Bus screen is `src/app/bus/` (6.2). "Remind me 30 min before" opens Google Calendar with today's time, or tomorrow's if it has passed. "Directions" is left out until we have the stop names, because in v63 it goes to the first stop in the day plan. The 112 and 108 numbers come from the sample emergency contacts, and someone must check them before launch.
 - The browser tab name and the preview under a shared link come from `src/lib/pageInfo.ts` (5.6). Preview pictures need the app's real web address, so add them when it is online.
 - A Places link with filters but no area also names the city, such as `/places?category=food&city=manipal` (5.6). Links to the main screens open in the friend's own city.
 - Sharing is `src/app/calendar/SharePanel.tsx` (5.5). Every way of sharing uses the same message, with the times. Copy invite and Add to Google Calendar have their own rows, because in v63 they run off the edge of the phone. Copying only works on localhost or a secure (https) site.

@@ -63,3 +63,21 @@ export function nextSaturday(today: string) {
   const weekday = new Date(year, month - 1, day).getDay(); // 0 is Sunday
   return toText(new Date(year, month - 1, day + (6 - weekday || 7)));
 }
+
+// The date and time on this phone, to the minute. It is null until the page has loaded on the phone.
+export function useNow() {
+  return useSyncExternalStore(
+    subscribe,
+    () => Math.floor(Date.now() / 60_000) * 60_000,
+    () => null,
+  );
+}
+
+// When to leave for a bus, such as 30 minutes before 21:30. If that has passed today, it is tomorrow's.
+export function nextReminder(busTime: string, minutesBefore: number, now: number) {
+  const [hour, minute] = busTime.split(":").map(Number);
+  const time = new Date(now);
+  time.setHours(hour, minute - minutesBefore, 0, 0);
+  if (time.getTime() <= now) time.setDate(time.getDate() + 1);
+  return time;
+}

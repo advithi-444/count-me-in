@@ -1,9 +1,23 @@
 import { tabs } from "@/content/text";
+import { getBusRoutes, getEmergencyContacts } from "@/data";
 import { pageInfo } from "@/lib/pageInfo";
+import { BusView } from "./BusView";
 
 export const metadata = pageInfo(tabs.bus);
 
-// Temporary page, so the tab has somewhere to go. The real screen comes later.
-export default function BusPage() {
-  return <h1 className="font-poster text-title uppercase">{tabs.bus}</h1>;
+// The emergency card here is the short one. All the numbers go on The Local (6.6).
+const SHOWN_HERE = ["112", "108"];
+
+export default async function BusPage() {
+  const [routes, contacts] = await Promise.all([
+    getBusRoutes(),
+    getEmergencyContacts(),
+  ]);
+
+  return (
+    <BusView
+      routes={routes}
+      helplines={contacts.filter(({ number }) => SHOWN_HERE.includes(number))}
+    />
+  );
 }
