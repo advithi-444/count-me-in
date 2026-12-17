@@ -18,7 +18,6 @@ const LOGO_LINES = ["COUNT", "ME IN"]; // the same name, split in two for the ro
 export const app = {
   name: APP_NAME,
   logoLines: LOGO_LINES,
-  tagline: "Your city. Your gang. Your plan.",
   description: "A city guide for college students in Mangalore and Manipal.",
 };
 

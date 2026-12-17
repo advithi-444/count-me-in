@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import Link from "@/components/Link";
-import { Loading } from "@/components/Loading";
-import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import NotFound from "@/app/not-found";
 import { buttonStyle } from "@/components/Button";
 import { CategoryTiles, tilesFor } from "@/components/CategoryTiles";
+import Link from "@/components/Link";
+import { Loading } from "@/components/Loading";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ShowCity } from "@/components/ShowCity";
 import { areaText, buttons, headings } from "@/content/text";
 import { getArea, getAreas, getCategories, getPlaces } from "@/data";
 import { googleMapsLink } from "@/lib/links";
-import { pageInfo } from "@/lib/pageInfo";
+import { notFoundInfo, pageInfo } from "@/lib/pageInfo";
 
 // One page for every area in the data
 export async function generateStaticParams() {
@@ -21,21 +21,31 @@ export async function generateMetadata({
   params,
 }: PageProps<"/areas/[id]">): Promise<Metadata> {
   const area = await getArea((await params).id);
-  return area ? pageInfo(area.name, area.vibe) : pageInfo(headings.notFound.title);
+  return area ? pageInfo(area.name, area.vibe) : notFoundInfo();
 }
 
 // The page behind "See what's here" on the Home map
 export default function AreaPage({ params }: PageProps<"/areas/[id]">) {
   return (
-    <>
-      <Link href="/" className={`${buttonStyle({ size: "back" })} mb-stack`}>
-        ← {buttons.backToMap}
-      </Link>
-      {/* The page opens at once, and the area's details follow a moment later */}
-      <Suspense fallback={<Loading />}>
-        <AreaDetails params={params} />
-      </Suspense>
-    </>
+    // The page opens at once, and the area's details follow a moment later
+    <Suspense
+      fallback={
+        <>
+          <BackToMap />
+          <Loading />
+        </>
+      }
+    >
+      <AreaDetails params={params} />
+    </Suspense>
+  );
+}
+
+function BackToMap() {
+  return (
+    <Link href="/" className={`${buttonStyle({ size: "back" })} mb-stack`}>
+      ← {buttons.backToMap}
+    </Link>
   );
 }
 
@@ -43,7 +53,8 @@ async function AreaDetails({
   params,
 }: Pick<PageProps<"/areas/[id]">, "params">) {
   const area = await getArea((await params).id);
-  if (!area) notFound();
+  // Not Next's own notFound(): inside a Suspense, it logs a hidden error when someone leaves
+  if (!area) return <NotFound />;
 
   const [places, categories] = await Promise.all([
     getPlaces(area.city),
@@ -57,6 +68,7 @@ async function AreaDetails({
 
   return (
     <>
+      <BackToMap />
       <ShowCity city={area.city} />
       <section className="mb-section">
         <SectionHeading main title={area.name} />

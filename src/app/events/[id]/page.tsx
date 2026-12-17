@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import NotFound from "@/app/not-found";
 import { AreaLink } from "@/components/AreaLink";
 import { BackButton } from "@/components/BackButton";
-import { Loading } from "@/components/Loading";
 import { Card } from "@/components/Card";
 import { Detail, DetailList } from "@/components/Detail";
 import { EventButtons } from "@/components/EventButtons";
+import { Loading } from "@/components/Loading";
 import { PlacePicture } from "@/components/PlacePicture";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ShowCity } from "@/components/ShowCity";
@@ -14,12 +14,11 @@ import {
   cities,
   eventText,
   eventTypes,
-  headings,
   messages,
 } from "@/content/text";
 import { getArea, getEvent, getEvents } from "@/data";
 import { longDate } from "@/lib/dates";
-import { pageInfo } from "@/lib/pageInfo";
+import { notFoundInfo, pageInfo } from "@/lib/pageInfo";
 
 // One page for every event in the data
 export async function generateStaticParams() {
@@ -30,7 +29,7 @@ export async function generateMetadata({
   params,
 }: PageProps<"/events/[id]">): Promise<Metadata> {
   const event = await getEvent((await params).id);
-  if (!event) return pageInfo(headings.notFound.title);
+  if (!event) return notFoundInfo();
 
   const area = await getArea(event.areaId);
   return pageInfo(
@@ -46,13 +45,17 @@ export async function generateMetadata({
 // Not in the design. It copies the place pages until our teammate approves it.
 export default function EventPage({ params }: PageProps<"/events/[id]">) {
   return (
-    <>
-      <BackButton fallback="/events" />
-      {/* The page opens at once, and the event's details follow a moment later */}
-      <Suspense fallback={<Loading />}>
-        <EventDetails params={params} />
-      </Suspense>
-    </>
+    // The page opens at once, and the event's details follow a moment later
+    <Suspense
+      fallback={
+        <>
+          <BackButton fallback="/events" />
+          <Loading />
+        </>
+      }
+    >
+      <EventDetails params={params} />
+    </Suspense>
   );
 }
 
@@ -60,12 +63,14 @@ async function EventDetails({
   params,
 }: Pick<PageProps<"/events/[id]">, "params">) {
   const event = await getEvent((await params).id);
-  if (!event) notFound();
+  // Not Next's own notFound(): inside a Suspense, it logs a hidden error when someone leaves
+  if (!event) return <NotFound />;
 
   const area = await getArea(event.areaId);
 
   return (
     <>
+      <BackButton fallback="/events" />
       <ShowCity city={event.city} />
       <SectionHeading main title={event.name} />
       <div className="relative mt-6.5 tape -rotate-[0.8deg]">

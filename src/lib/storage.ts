@@ -22,7 +22,6 @@ type Stored = {
   saved: string[];
   plans: Record<City, string[]>; // the day plan for each city, in order
   stamps: string[];
-  going: string[];
   reported: string[];
   contacts: Contact[];
 };
@@ -32,7 +31,6 @@ const DEFAULTS: Stored = {
   saved: [],
   plans: { mangalore: [], manipal: [] },
   stamps: [],
-  going: [],
   reported: [],
   contacts: [],
 };
@@ -73,7 +71,6 @@ function read(): Stored {
         manipal: cleanIds(data.plans?.manipal, MAX_STOPS),
       },
       stamps: cleanIds(data.stamps),
-      going: cleanIds(data.going),
       reported: cleanIds(data.reported),
       contacts: cleanContacts(data.contacts),
     };
@@ -151,7 +148,7 @@ export function useCity() {
 
 // ---------- Simple lists: in if it was out, out if it was in ----------
 
-function toggle(list: "saved" | "stamps" | "going" | "reported", id: string) {
+function toggle(list: "saved" | "stamps" | "reported", id: string) {
   const ids = getStored()[list];
   update({
     [list]: ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id],
@@ -160,7 +157,6 @@ function toggle(list: "saved" | "stamps" | "going" | "reported", id: string) {
 
 export const toggleSaved = (placeId: string) => toggle("saved", placeId);
 export const toggleStamp = (placeId: string) => toggle("stamps", placeId);
-export const toggleGoing = (eventId: string) => toggle("going", eventId);
 export const toggleReported = (placeId: string) => toggle("reported", placeId);
 
 // ---------- Day plan ----------
