@@ -152,6 +152,29 @@ export const busText = {
   call: (number: string) => `Call ${number}`,
 };
 
+// The wall calendar
+export const calendarText = {
+  previous: "Previous month",
+  next: "Next month",
+  food: "Food",
+  publicHoliday: "Public holiday",
+  festival: "Festival",
+  longWeekend: "Long weekend",
+  leave: "leave?", // on a day to take off for a long weekend
+  samples:
+    "Event and holiday dates are samples. Check them with your college.",
+  // Read aloud after the day's number, such as "25, Christmas, long weekend"
+  day: (marks: { events: number; holiday?: string; longWeekend: boolean }) =>
+    [
+      marks.events > 0 && `${marks.events} ${marks.events === 1 ? "event" : "events"}`,
+      marks.holiday,
+      marks.longWeekend && "long weekend",
+    ]
+      .filter(Boolean)
+      .map((words) => `, ${words}`)
+      .join(""),
+};
+
 // The day postcard
 export const planText = {
   title: (stops: number) =>
@@ -226,6 +249,22 @@ export const dates = {
     "Thursday",
     "Friday",
     "Saturday",
+  ],
+  // Our calendar starts on Monday
+  weekdaysFromMonday: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+  months: [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
   ],
   shortMonths: [
     "Jan",

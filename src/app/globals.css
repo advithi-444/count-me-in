@@ -21,6 +21,10 @@
   --color-holiday: #ab3b34; /* Sundays and public holidays */
   --color-today: #ad4038; /* ring around today */
   --color-calendar: #e5ddca; /* calendar paper */
+  --color-calendar-line: rgba(28, 27, 25, 0.4); /* lines between the days */
+  --color-weekend: rgba(30, 117, 104, 0.09); /* Saturdays and Sundays */
+  --color-long-weekend: rgba(198, 191, 172, 0.6);
+  --color-smiley: #d7ceb9; /* the smiley sticker */
   --color-cream: #faf7ee; /* passport page, place menu, typewriter paper */
   --color-typewriter: #8b2822; /* typewriter, light end */
   --color-typewriter-dark: #581b17; /* typewriter, dark end */
@@ -89,6 +93,12 @@
   /* Text sizes */
   --text-title: 36px; /* section headings */
   --text-title--line-height: 1;
+  --text-month: clamp(38px, 12.5vw, 56px); /* the month on the calendar */
+  --text-month--line-height: 1;
+  --text-month-long: clamp(38px, 11vw, 56px); /* long names, to fit between the arrows */
+  --text-month-long--line-height: 1;
+  --text-day: 20px; /* days on the calendar */
+  --text-day--line-height: 1;
   --text-date: 34px; /* the big day number on event cards */
   --text-date--line-height: 1;
   --text-hand: 24px; /* handwritten notes */
@@ -120,7 +130,7 @@
   --text-small: 13px;
   --text-tiny: 12px; /* bottom tab names, small badges */
   --text-star: 28px; /* the star on the postage stamp */
-  --text-postmark: 9px; /* the round postmark, only decoration */
+  --text-postmark: 9px; /* the round postmark, the "long weekend" strip */
   --text-postmark--line-height: 1.1;
   --text-mini: 11px; /* letters on the typewriter keys */
 
@@ -129,6 +139,7 @@
   --tracking-poster: 0.05em;
   --tracking-postcard: 0.16em;
   --tracking-typed: 0.08em; /* the moods on the typewriter paper */
+  --tracking-calendar: 0.14em; /* MON, TUE, WED and the year */
   --tracking-window: 0.12em; /* title bars of old computer windows */
   --tracking-button: 0.07em; /* space between letters on buttons */
   --tracking-button-small: 0.02em;
@@ -195,8 +206,12 @@
   --shadow-badge:
     0 0 0 2px var(--color-card), 2px 3px 0 2px rgba(28, 27, 25, 0.3);
   --drop-shadow-cover: 6px 8px 8px rgba(28, 27, 25, 0.35); /* passport */
+  --shadow-long-weekend: 0 1px 0 rgba(28, 27, 25, 0.3);
+  --shadow-spiral-hole: inset 0 2px 2px #000;
+  --drop-shadow-sticker: 2px 3px 0 rgba(28, 27, 25, 0.35);
   --drop-shadow-stamp: 1px 2px 0 rgba(28, 27, 25, 0.35);
   --text-shadow-picture: 3px 3px 0 var(--color-ink);
+  --text-shadow-month: 3px 3px 0 var(--color-gold), 6px 6px 0 var(--color-gold);
   --text-shadow-title: 2px 2px 0 var(--color-gold);
 
   /* The 3px line around the phone frame on a laptop */
@@ -232,6 +247,35 @@
   }
 
   /* Pop-ups slide up from the bottom */
+  /* The calendar: days fade in one by one, the ring around today is drawn,
+     and the old page tears off */
+  --animate-day-in: day-in 0.35s both;
+  @keyframes day-in {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+  }
+  --animate-ring-draw: ring-draw 0.7s 0.3s ease-out both;
+  @keyframes ring-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  --animate-page-tear: page-tear 0.8s ease-in forwards;
+  @keyframes page-tear {
+    20% {
+      transform: rotate(-3deg) translateY(-5px);
+    }
+    100% {
+      transform: translate(34px, 130%) rotate(16deg);
+      opacity: 0;
+    }
+  }
+
   --animate-sheet-up: sheet-up 0.35s ease-out;
   @keyframes sheet-up {
     from {
@@ -466,5 +510,47 @@ html::after {
     0deg,
     #0000 0 27px,
     rgba(28, 27, 25, 0.07) 27px 28px
+  );
+}
+
+/* A page of the wall calendar: old paper, with a torn edge at the top and more pages below */
+@utility calendar-paper {
+  border-top: 2px dashed rgba(28, 27, 25, 0.35);
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      #0000 55%,
+      rgba(94, 90, 83, 0.3) 100%
+    ),
+    repeating-linear-gradient(
+      97deg,
+      rgba(98, 94, 86, 0.06) 0 2px,
+      #0000 2px 9px
+    ),
+    var(--color-calendar);
+  box-shadow:
+    0 3px 0 #ddd5bf,
+    0 6px 0 -1px #c7bfad;
+}
+
+/* One metal ring of the calendar's spiral */
+@utility spiral-wire {
+  background: linear-gradient(90deg, #777, #eee 45%, #666);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* The small star on Saturdays */
+@utility saturday-star {
+  clip-path: polygon(
+    50% 0,
+    61% 35%,
+    98% 35%,
+    68% 57%,
+    79% 91%,
+    50% 70%,
+    21% 91%,
+    32% 57%,
+    2% 35%,
+    39% 35%
   );
 }

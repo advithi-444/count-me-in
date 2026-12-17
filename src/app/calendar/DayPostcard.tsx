@@ -33,7 +33,6 @@ export function DayPostcard({
   return (
     <section className="mb-section">
       <SectionHeading
-        main
         title={headings.plan.title}
         subtitle={headings.plan.subtitle}
       />
@@ -42,9 +41,9 @@ export function DayPostcard({
         className={`relative writing-lines -rotate-[0.5deg] border-8 border-gold bg-card p-4.5 shadow-hard-rust ${ready ? "" : "invisible"}`}
       >
         <PostageStamp />
-        <h2 className="pr-19 font-poster text-heading tracking-poster uppercase">
+        <h3 className="pr-19 font-poster text-heading tracking-poster uppercase">
           {planText.title(stops.length)}
-        </h2>
+        </h3>
         {stops.length > 0 ? (
           <ol>
             {stops.map(({ id, name }, index) => (

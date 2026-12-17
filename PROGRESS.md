@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 6.2 Bus timings and last-bus reminder
-- **Next task:** 6.3 Calendar with holidays and long weekends (the rest of Phase 5 waits for my teammate)
+- **Last finished task:** 6.3 step 1, the wall calendar
+- **Next task:** 6.3 step 2, the ticket that opens when you tap a marked day
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 17 December 2026
 
@@ -96,7 +96,7 @@ Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase
 
 - [ ] 6.1 More menu sheet (NOT NEEDED for now: the design has no More tab)
 - [x] 6.2 Bus timings and last-bus helper
-- [ ] 6.3 Calendar with holidays and long weekends
+- [ ] 6.3 Calendar with holidays and long weekends (step 1, the wall calendar, is done. Step 2, the ticket, is next)
 - [ ] 6.4 Passport stamps with Undo
 - [ ] 6.5 Bill splitting (**WAITING:** design)
 - [ ] 6.6 Emergency contacts and add-your-own
@@ -143,6 +143,7 @@ Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase
 - Keeping the design's tabs and areas instead of the PRD's
 - The 2-box suggest form for now (6.7)
 - Who will give us the real places, events and bus timings
+- The calendar's key shows Food, as in v63, but no event is of the type Food. Keep it? (6.3)
 - The names of the bus stops, so the Bus screen can have its "Directions" button (6.2)
 - Area pages leave out events and workshops, as in the design (3.5). For example, Lalbagh has a pottery workshop, but its page only shows Food. Is that on purpose?
 - Can the design's two sample pictures (beach and crowd) be used in the public app? (4.1)
@@ -175,7 +176,7 @@ These words are hard to read in design v63. Small text should score at least 4.5
 | Gold on pale | "Long weekend" line on the calendar ticket | 1.87 | Not yet |
 | Red on black | The chosen Sunrise, Sunset or Night button | 2.51 | Yes |
 | Red on red | The number on the Calendar tab while that tab is open. The white digit is easy to read, but its red circle disappears. | 1 | Yes |
-| Red on grey | Sunday numbers in the calendar | 3.81 to 4.09 | Not yet |
+| Red on grey | Sunday numbers in the calendar | 3.81 to 4.09 | Yes |
 
 ---
 
@@ -226,7 +227,9 @@ Earlier notes:
 - The "page not found" screen is still the plain Next.js one (7.5).
 - "This weekend" uses the real date, and hides when there are no events. Event cards say "Time coming soon" until we have real times.
 - The tab bar is `src/components/TabBar.tsx`. The number on Calendar is how many stops are in this city's day plan.
-- The day postcard is `src/app/calendar/DayPostcard.tsx` (5.1). The calendar goes above it later (6.3).
+- The day postcard is `src/app/calendar/DayPostcard.tsx` (5.1). The calendar is above it.
+- The wall calendar is `WallCalendar.tsx` and `MonthPage.tsx` in `src/app/calendar/` (6.3). The date sums and the long weekend rules are in `src/lib/calendar.ts`. Our changes from v63: it opens on the current month, "I'm going" is not in the key, "leave?" is not cut off, and long month names are a little smaller so they do not touch the arrow.
+- The page-turning movement is off on phones and laptops that ask for less movement. This laptop does (Windows Settings, Accessibility, Visual effects, Animation effects).
 - The Bus screen is `src/app/bus/` (6.2). "Remind me 30 min before" opens Google Calendar with today's time, or tomorrow's if it has passed. "Directions" is left out until we have the stop names, because in v63 it goes to the first stop in the day plan. The 112 and 108 numbers come from the sample emergency contacts, and someone must check them before launch.
 - The browser tab name and the preview under a shared link come from `src/lib/pageInfo.ts` (5.6). Preview pictures need the app's real web address, so add them when it is online.
 - A Places link with filters but no area also names the city, such as `/places?category=food&city=manipal` (5.6). Links to the main screens open in the friend's own city.
