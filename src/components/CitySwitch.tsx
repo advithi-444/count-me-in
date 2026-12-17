@@ -14,6 +14,8 @@ export function CitySwitch() {
   function choose(id: City) {
     setCity(id);
     if (pathname.startsWith("/areas/")) router.push("/");
+    // A place page goes to the list for the new city.
+    if (pathname.startsWith("/places/")) router.push("/places");
     if (pathname === "/places")
       window.history.replaceState(null, "", "/places");
   }

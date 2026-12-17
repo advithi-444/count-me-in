@@ -79,6 +79,16 @@ export const placeText = {
     other: "New this week (sample)",
   },
   notVerified: "Not verified yet",
+  // The facts on a place's own page
+  details: {
+    category: "Category",
+    area: "Area",
+    distance: "Distance",
+    price: "Price",
+    tags: "Good to know",
+    hours: "Timings",
+  },
+  hoursComing: "Timings coming soon",
 };
 
 // Names written on the maps

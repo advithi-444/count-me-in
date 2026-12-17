@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 3.2 Mood picker and Surprise me (Phase 3 is finished)
-- **Next task:** 4.2 Place detail
+- **Last finished task:** 4.2 Place detail
+- **Next task:** 4.4 Filters and Clear filters (4.3 is waiting for a layout)
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 17 December 2026
 
@@ -61,7 +61,7 @@ Paste these three things into the new chat:
 ### Phase 4: Places and Events
 
 - [x] 4.1 Places list and cards
-- [ ] 4.2 Place detail (image, description, category, area, timings, Open in Google Maps, heart)
+- [x] 4.2 Place detail (image, description, category, area, timings, Open in Google Maps, heart)
 - [ ] 4.3 Categories including PG rentals and hotels (**WAITING:** layout)
 - [ ] 4.4 Filters (area, category, Open now, Tonight, This weekend, under ₹200, veg friendly, wifi and study, good for groups) and Clear filters
 - [ ] 4.5 Search
@@ -124,10 +124,10 @@ Paste these three things into the new chat:
 - Day and night mode (7.1)
 - Sharing the day plan as a postcard picture (5.5). The design shares text only. We build text sharing first and add the picture if they approve.
 - How the auto itinerary should work (5.7)
-- The look of the place and event pages (4.2 and 4.7)
+- The look of the place pages, which are built now (4.2), and of the event pages (4.7). Neither is in the design.
 - Keeping the design's tabs and areas instead of the PRD's
 - The 2-box suggest form for now (6.7)
-- Who will give us the real places, events, photos and bus timings
+- Who will give us the real places, events, photos, descriptions, opening hours and bus timings
 - Colour contrast (7.3): cream words on the rust tab button measure 3.94. The usual standard for small text is 4.5. Using the card colour for the words would give 4.61.
 - Area pages leave out events and workshops, as in the design (3.5). For example, Lalbagh has a pottery workshop, but its page only shows Food. Is that on purpose?
 - Colour contrast (7.3): the small cream count on the green Dessert tile measures about 3.5. The usual standard for small text is 4.5.
@@ -163,6 +163,8 @@ Earlier notes:
 - The Home screen is built. The maps are in `src/components/map/`, and their tint follows the clock, as in the design. Events, Calendar and Bus are still placeholders.
 - Area pages are built (3.5). Their tiles open Places with the area and category in the link, such as `/places?area=mangalore-kadri&category=food`. Places reads them from the link.
 - Changing city on an area page goes back to Home, as in the design. Opening an area link moves the city switch to that area's city (our addition).
+- Every place has a page, such as `/places/mangalore-kadri-park`. Tap the picture or name on a card to open it. No place has opening hours, a description or a real photo yet. Add `hours`, `description` or `photo` to the data and they show up by themselves.
+- Changing city on a place page goes to the Places list.
 - Place cards do not have "I've been here" (6.4) or the "⋯" menu (6.7) yet. The labels on them, such as "New this week (sample)", are made up. They are in `src/content/text.ts`.
 - `/suggest` is a placeholder page until the form is built (6.7).
 - The "page not found" screen is still the plain Next.js one (7.5).
