@@ -229,7 +229,7 @@ export function PlacesView({
             </Chip>
             <Button
               colour="gold"
-              className="flex-none snap-start"
+              className="flex-none"
               onClick={surprise}
             >
               {buttons.surprise}

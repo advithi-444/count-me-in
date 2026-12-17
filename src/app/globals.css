@@ -111,6 +111,7 @@
   --spacing-top-bar: 62px; /* height of the top bar */
   --spacing-top-bar-small: 56px; /* on narrow phones */
   --spacing-results: 112px; /* space kept above the results, for the top bar and filter strip */
+  --spacing-chip-edge: 60px; /* where the fade under an arrow ends */
   --spacing-bar-button: 32px; /* Clear button on the filter strip */
   --spacing-picture: 170px; /* height of the picture on a place card */
   --spacing-tile: 76px; /* smallest height of a category tile */
@@ -204,6 +205,30 @@ body {
       0 / 20px 30px repeat-x,
     var(--color-ink);
   box-shadow: 0 3px 0 rgba(51, 35, 26, 0.25);
+}
+
+/* Fades out the end of a row of chips, under its arrow */
+@utility fade-left {
+  --fade-left: linear-gradient(
+    to right,
+    transparent 44px,
+    black var(--spacing-chip-edge)
+  );
+  mask-image:
+    var(--fade-left, linear-gradient(black, black)),
+    var(--fade-right, linear-gradient(black, black));
+  mask-composite: intersect;
+}
+@utility fade-right {
+  --fade-right: linear-gradient(
+    to left,
+    transparent 44px,
+    black var(--spacing-chip-edge)
+  );
+  mask-image:
+    var(--fade-left, linear-gradient(black, black)),
+    var(--fade-right, linear-gradient(black, black));
+  mask-composite: intersect;
 }
 
 /* A strip of gold tape holding a place card */

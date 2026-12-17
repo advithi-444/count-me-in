@@ -132,6 +132,7 @@ Paste these three things into the new chat:
 - Colour contrast (7.3): the small cream count on the green Dessert tile measures about 3.5. The usual standard for small text is 4.5.
 - Can the design's two sample pictures (beach and crowd) be used in the public app? (4.1)
 - When you open Places from an area tile, the typewriter comes first and the matching places are below it, as in the design. Should it go straight to the places? (3.2)
+- The filter rows on Places have arrow buttons and fading edges (4.4). The design has neither, so the buttons looked cut off, and a mouse could not slide them. Is the look OK?
 - Price signs are a guess, as in the design: ₹ if a place is tagged "under ₹200", ₹₹ for the rest. Can we get real prices? (4.1)
 - "Not verified yet" replaces "Last verified [DATE]" on place cards (4.1).
 - "This weekend" follows the real date, and "Time coming soon" replaces `[TIME]` (3.1). Both are small differences from the design.
