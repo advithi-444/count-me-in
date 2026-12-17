@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 3.5 Neighbourhood pages
-- **Next task:** 3.6 Check the info card never covers pins. (3.2 is done later, together with 4.1.)
+- **Last finished task:** 3.6 Check the info card never covers pins
+- **Next task:** 4.1 Places list and cards, together with 3.2 Mood picker and Surprise me
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 17 December 2026
 
@@ -56,7 +56,7 @@ Paste these three things into the new chat:
 - [x] 3.3 Hand-drawn SVG map for each city
 - [x] 3.4 Area pins, selected state, info card
 - [x] 3.5 Neighbourhood pages
-- [ ] 3.6 Check the info card never covers pins
+- [x] 3.6 Check the info card never covers pins
 
 ### Phase 4: Places and Events
 
