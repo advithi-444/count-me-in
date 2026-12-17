@@ -2,31 +2,35 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { addToDay } from "@/components/AddToDayButton";
 import { Button, buttonStyle } from "@/components/Button";
 import { Chip, ChipRow } from "@/components/Chip";
 import { EmptyState } from "@/components/EmptyState";
+import { EventCard } from "@/components/EventCard";
 import { FilterBar } from "@/components/FilterBar";
 import { MoodPicker } from "@/components/MoodPicker";
 import { PlaceCard } from "@/components/PlaceCard";
+import { SearchBox } from "@/components/SearchBox";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ShowCity } from "@/components/ShowCity";
 import {
   buttons,
+  eventTypes,
   headings,
   messages,
   moods,
   placeText,
   type Mood,
 } from "@/content/text";
-import type { Area, Category, Place, Tag } from "@/data";
+import type { Area, Category, CityEvent, Place, Tag } from "@/data";
 import { isOpenAt } from "@/lib/places";
 import { useStored } from "@/lib/storage";
-import { useHour } from "@/lib/today";
+import { useHour, useToday } from "@/lib/today";
 
 type Data = {
   places: Place[];
+  events: CityEvent[];
   areas: Area[];
   categories: Category[];
   tags: Tag[];
@@ -104,13 +108,16 @@ export function PlacesFromLink(data: Data) {
 
 export function PlacesView({
   places,
+  events,
   areas,
   categories,
   tags,
   filters = {},
-}: Data & { filters?: Filters }) {
+  loading = false,
+}: Data & { filters?: Filters; loading?: boolean }) {
   const stored = useStored();
   const hour = useHour();
+  const today = useToday();
   const results = useRef<HTMLDivElement>(null);
   const justChose = useRef(false);
 
@@ -126,25 +133,53 @@ export function PlacesView({
   const linkCity = (area ?? backTo)?.city;
   const city = linkCity ?? stored.city;
   const here = places.filter((place) => place.city === city);
+  const areaName = (id: string | null) =>
+    areas.find((area) => area.id === id)?.name ?? "";
+  const categoryName = (id?: string) =>
+    categories.find((category) => category.id === id)?.name;
+
+  // What is typed in the search box. Changing city empties it.
+  const [search, setSearch] = useState({ city, text: "" });
+  if (search.city !== city) setSearch({ city, text: "" });
+  const typed = search.text.trim().toLowerCase();
+  const matches = (...words: (string | undefined)[]) =>
+    words.join(" ").toLowerCase().includes(typed);
+
   const shown = here.filter(
     (place) =>
       (!area || place.areaId === area.id) &&
       (!mood || place.category === mood) &&
       chosenTags.every(({ id }) => place.tags.includes(id)) &&
       (!filters.now || hour === null || isOpenAt(place, hour)) &&
-      (!filters.tonight || place.tags.includes("open-late")),
+      (!filters.tonight || place.tags.includes("open-late")) &&
+      matches(place.name, areaName(place.areaId), categoryName(place.category)),
   );
+  // Search also finds events that are not over yet. The filters do not change these.
+  const eventsFound = typed
+    ? events.filter(
+        (event) =>
+          event.city === city &&
+          (!today || event.date >= today) &&
+          matches(event.name, eventTypes[event.type], areaName(event.areaId)),
+      )
+    : [];
   // Only areas that have something to show
   const areaChips = areas.filter(({ id }) =>
     here.some((place) => place.areaId === id),
   );
   const switchedOn = [
-    categories.find(({ id }) => id === mood)?.name,
+    categoryName(mood),
     area?.name,
     ...chosenTags.map(({ name }) => name),
     filters.now && placeText.openNow,
     filters.tonight && placeText.tonight,
+    typed ? `“${search.text.trim()}”` : undefined,
   ].filter((name) => name !== undefined);
+
+  function clearAll() {
+    clear();
+    setSearch({ city, text: "" });
+  }
 
   function chooseMood(next?: Mood) {
     justChose.current = next !== undefined;
@@ -173,7 +208,7 @@ export function PlacesView({
     <>
       {linkCity && <ShowCity city={linkCity} />}
       {switchedOn.length > 0 && (
-        <FilterBar filters={switchedOn} onClear={clear} />
+        <FilterBar filters={switchedOn} onClear={clearAll} />
       )}
       {backTo && (
         <Link
@@ -196,7 +231,15 @@ export function PlacesView({
           title={headings.places.title}
           subtitle={headings.places.subtitle}
         />
-        <div className="mb-2.5 flex flex-col gap-2.5">
+        <SearchBox
+          label={placeText.search}
+          placeholder={placeText.searchHint}
+          value={search.text}
+          // Words typed before the screen is ready would be lost
+          disabled={loading}
+          onChange={(text) => setSearch({ city, text })}
+        />
+        <div className="mt-1 mb-2.5 flex flex-col gap-2.5">
           <ChipRow label={placeText.areaRow}>
             <Chip chosen={!area} onClick={() => change(() => ({ area: "" }))}>
               {placeText.allAreas}
@@ -247,10 +290,13 @@ export function PlacesView({
               <p className="sr-only">{placeText.count(shown.length)}</p>
             )
           )}
+          {eventsFound.length > 0 && (
+            <p className="sr-only">{placeText.eventCount(eventsFound.length)}</p>
+          )}
         </div>
-        {shown.length === 0 && (
+        {shown.length === 0 && eventsFound.length === 0 && (
           <EmptyState message={messages.noMatches}>
-            <Button colour="gold" onClick={clear}>
+            <Button colour="gold" onClick={clearAll}>
               {buttons.clearFilters}
             </Button>
             <Link href="/suggest" className={buttonStyle()}>
@@ -269,6 +315,22 @@ export function PlacesView({
             />
           ))}
         </ul>
+        {eventsFound.length > 0 && (
+          <>
+            <h2 className="mt-6.5 mb-2.5 font-poster text-heading tracking-poster uppercase">
+              {placeText.eventsFound}
+            </h2>
+            <ul className="flex flex-col gap-stack">
+              {eventsFound.map((event) => (
+                <EventCard
+                  key={event.id}
+                  event={event}
+                  areaName={areaName(event.areaId)}
+                />
+              ))}
+            </ul>
+          </>
+        )}
       </section>
     </>
   );

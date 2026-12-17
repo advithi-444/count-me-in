@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { app, tabs } from "@/content/text";
-import { getAreas, getCategories, getPlaces, getTags } from "@/data";
+import {
+  getAreas,
+  getCategories,
+  getEvents,
+  getPlaces,
+  getTags,
+} from "@/data";
 import { PlacesFromLink, PlacesView } from "./PlacesView";
 
 export const metadata: Metadata = {
@@ -9,17 +15,18 @@ export const metadata: Metadata = {
 };
 
 export default async function PlacesPage() {
-  const [places, areas, categories, tags] = await Promise.all([
+  const [places, events, areas, categories, tags] = await Promise.all([
     getPlaces(),
+    getEvents(),
     getAreas(),
     getCategories(),
     getTags(),
   ]);
-  const data = { places, areas, categories, tags };
+  const data = { places, events, areas, categories, tags };
 
   return (
     // The full list shows at once, and the link's filters follow a moment later
-    <Suspense fallback={<PlacesView {...data} />}>
+    <Suspense fallback={<PlacesView {...data} loading />}>
       <PlacesFromLink {...data} />
     </Suspense>
   );

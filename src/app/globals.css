@@ -96,6 +96,7 @@
   --spacing-inner: 16px; /* inside a card */
   --spacing-row: 8px; /* between buttons in a row */
   --spacing-tap: 44px; /* smallest button height */
+  --spacing-input: 48px; /* height of a box you type in */
   --spacing-tap-small: 40px; /* top bar buttons on narrow phones */
   --spacing-logo: 46px;
   --spacing-logo-small: 38px; /* on narrow phones */

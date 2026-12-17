@@ -61,6 +61,11 @@ export const placeText = {
   count: (count: number) => `${count} ${count === 1 ? "place" : "places"}`,
   results: (mood: string, count: number) =>
     `${mood} · ${count} ${count === 1 ? "place" : "places"}`,
+  search: "Search",
+  searchHint: "Search places and events",
+  eventsFound: "Events",
+  eventCount: (count: number) =>
+    `${count} ${count === 1 ? "event" : "events"}`,
   // The two rows of filter buttons. The row names are read aloud, not shown.
   areaRow: "Areas",
   filterRow: "Filters",

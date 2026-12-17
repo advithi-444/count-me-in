@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 4.4 Filters and Clear filters
-- **Next task:** 4.5 Search
+- **Last finished task:** 4.5 Search
+- **Next task:** 4.6 Events list and cards
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 17 December 2026
 
@@ -64,7 +64,7 @@ Paste these three things into the new chat:
 - [x] 4.2 Place detail (image, description, category, area, timings, Open in Google Maps, heart)
 - [ ] 4.3 Hotels and lodges category (NOT NEEDED for now: on the later list)
 - [x] 4.4 Filters (area, category, Open now, Tonight, under ₹200, veg friendly, wifi and study, good for groups) and Clear filters. "This weekend" is about events, so it comes with 4.6.
-- [ ] 4.5 Search
+- [x] 4.5 Search
 - [ ] 4.6 Events list (Events, Party, Workshops) and cards
 - [ ] 4.7 Event detail with Add to Google Calendar ("Count me in" for events is on the later list)
 - [ ] 4.8 Saved items and Saved view
@@ -133,6 +133,7 @@ Paste these three things into the new chat:
 - Can the design's two sample pictures (beach and crowd) be used in the public app? (4.1)
 - When you open Places from an area tile, the typewriter comes first and the matching places are below it, as in the design. Should it go straight to the places? (3.2)
 - The filter rows on Places have arrow buttons and fading edges (4.4). The design has neither, so the buttons looked cut off, and a mouse could not slide them. Is the look OK?
+- The sample events, such as "[Open mic]", are in the design's places list too, so searching shows them twice: as a place and as an event (4.5). Should events be only in Events?
 - Price signs are a guess, as in the design: ₹ if a place is tagged "under ₹200", ₹₹ for the rest. Can we get real prices? (4.1)
 - "Not verified yet" replaces "Last verified [DATE]" on place cards (4.1).
 - "This weekend" follows the real date, and "Time coming soon" replaces `[TIME]` (3.1). Both are small differences from the design.
@@ -175,6 +176,8 @@ Earlier notes:
 - Place cards do not have "I've been here" (6.4) or the "⋯" menu (6.7) yet. The labels on them, such as "New this week (sample)", are made up. They are in `src/content/text.ts`.
 - "Open now" is the design's guess until we have real opening hours: 10 am to 10 pm, or until 2 am for "open late" places. The rule is in `src/lib/places.ts`. "Tonight" shows the "open late" places.
 - The strip at the top of Places also names the chosen tags, such as "under ₹200". The design leaves them out.
+- The search box on Places looks at names, areas and categories. It also finds events that are not over yet. It works together with the filters, but the filters do not change which events it finds, as in the design.
+- The search box is locked until the screen is ready. Without that, words typed in the first moment were lost.
 - `/suggest` is a placeholder page until the form is built (6.7).
 - The "page not found" screen is still the plain Next.js one (7.5).
 - "This weekend" uses the real date, and hides when there are no events. Event cards say "Time coming soon" until we have real times.
