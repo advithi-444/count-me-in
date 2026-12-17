@@ -34,6 +34,7 @@ export const mapFrame = {
 export const mapText = {
   label: (city: string) => `Map of ${city} areas. Not to scale.`, // read aloud
   times: "Time of day on the map", // read aloud, not shown
+  window: "area.exe", // title of the window under the map
   tapPin: "Tap a pin to see what’s here",
   fromCampus: (minutes: number) => `About ${minutes} min from campus`,
 };

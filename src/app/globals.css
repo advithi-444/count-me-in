@@ -131,6 +131,7 @@
   --tracking-passport: 0.14em;
   --tracking-passport-line: 0.18em;
   --tracking-typed: 0.08em; /* the moods on the typewriter paper */
+  --tracking-window: 0.12em; /* title bars of old computer windows */
   --tracking-button: 0.07em; /* space between letters on buttons */
   --tracking-button-small: 0.02em;
 
@@ -180,7 +181,9 @@
   --shadow-hard-rust: 8px 8px 0 var(--color-rust);
   --shadow-hard-gold: 5px 6px 0 var(--color-gold);
 
-  --shadow-hard-gold-small: 4px 4px 0 var(--color-gold);
+  --shadow-window: 5px 5px 0 var(--color-ink); /* old computer windows */
+  --shadow-window-button:
+    inset 1px 1px 0 white, inset -1px -1px 0 rgba(28, 27, 25, 0.4);
   /* Raised buttons: light edge, dark edge, then a solid shadow. They sink in when pressed. */
   --shadow-raised:
     inset 2px 2px 0 rgba(255, 255, 255, 0.5),

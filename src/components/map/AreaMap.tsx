@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type MouseEvent } from "react";
 import { MapFrame } from "@/components/MapFrame";
 import { cities, mapText, mapTimes } from "@/content/text";
 import type { Area } from "@/data";
@@ -23,6 +23,7 @@ export function AreaMap({ areas }: { areas: Area[] }) {
   const [picked, setPicked] = useState<DayPart | null>(null);
   const time = picked ?? clock ?? "sunrise";
   const [choice, setChoice] = useState({ city, id: "" });
+  const map = useRef<SVGSVGElement>(null);
 
   // Changing city clears the chosen pin
   if (choice.city !== city) setChoice({ city, id: "" });
@@ -30,11 +31,21 @@ export function AreaMap({ areas }: { areas: Area[] }) {
   const here = areas.filter((area) => area.city === city);
   const chosen = here.find((area) => area.id === choice.id);
 
+  // Closing the window clears the pin, and puts the keyboard back on it
+  function close(event: MouseEvent) {
+    const pins = map.current?.querySelectorAll<SVGGElement>("[role=button]");
+    const tapped = event.detail > 0; // a key press counts as 0 taps
+    if (chosen)
+      pins?.[here.indexOf(chosen)]?.focus({ preventScroll: tapped });
+    setChoice({ city, id: "" });
+  }
+
   return (
     <MapFrame
       className={COLOURS[time]}
       map={
         <svg
+          ref={map}
           viewBox="0 0 340 480"
           role="group"
           aria-label={mapText.label(cities[city])}
@@ -77,7 +88,7 @@ export function AreaMap({ areas }: { areas: Area[] }) {
           );
         })}
       </div>
-      <AreaInfo area={chosen} />
+      <AreaInfo area={chosen} onClose={close} />
     </MapFrame>
   );
 }

@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** R3 Redraw both maps
-- **Next task:** R4 Area info card as a computer window
+- **Last finished task:** R4 Area info card as a computer window
+- **Next task:** R5 New passport cover on Home
 - **After R6:** 4.7 Event detail
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 17 December 2026
@@ -29,7 +29,7 @@ Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase
 - [x] R1 New colours everywhere, except inside the maps (R3) and on the passport cover (R5)
 - [x] R2 Buttons, city switch and filter rows. Keep our arrows and "This weekend".
 - [x] R3 Redraw both maps, with the colour key and the Sunrise, Sunset and Night buttons
-- [ ] R4 Area info card as an old computer window, with an × to close it
+- [x] R4 Area info card as an old computer window, with an × to close it
 - [ ] R5 New passport cover on Home
 - [ ] R6 Check every finished screen against v63
 
@@ -167,7 +167,7 @@ These words are hard to read in design v63. Small text should score at least 4.5
 | Pale on gold | FOOD, SWEET and MAKE pictures (a dark shadow helps) | 1.55 | Yes |
 | Black on red | Party tile on area pages | 2.51 | Yes |
 | Pale on gold | "Share with the gang", "Open passport" on the saved page | 1.55 | Not yet |
-| Pale on gold | Window title bars: area.exe, ticket.exe, options | 1.87 | Not yet |
+| Pale on gold | Window title bars: area.exe, ticket.exe, options | 1.87 | Yes, area.exe |
 | Gold on pale | "Long weekend" line on the calendar ticket | 1.87 | Not yet |
 | Red on black | The chosen Sunrise, Sunset or Night button | 2.51 | Yes |
 | Red on grey | Sunday numbers in the calendar | 3.81 to 4.09 | Not yet |
@@ -181,6 +181,7 @@ Decided on 17 December 2026:
 - Design v63 is the main design. Its screens, places, events and bus times are the same as in v37. The look is different.
 - The maps are redrawn (R3). They follow the clock: sunrise from 5 am, sunset from 4 pm, night from 7 pm. Someone can pick another time, and it lasts until they refresh. The colours are in `globals.css`: the normal set is sunrise, and `map-sunset` and `map-night` change it.
 - Buttons are raised or flat, as in v63 (R2). Use `raised` on `Button` or `buttonStyle()` for the raised ones. The Back button is 44px high, not 40 as in v63, so it is easier to tap.
+- The title bar of the old computer windows is `src/components/WindowBar.tsx` (R4). Use it again for the calendar ticket (6.3) and the place menu (6.7).
 - The last two old colours are for the passport cover. They are in `globals.css`. Delete them in R5.
 - The paper picture is off, as in v63. The file `public/paper.jpg` is still there but not used.
 - PG rentals are not in this version. They are on the later list in `DECISIONS.md`. The PRD (v2) still lists them as a must-have (R7), so skip that in 8.4.
