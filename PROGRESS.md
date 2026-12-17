@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 5.1 Day plan inside the Calendar tab
-- **Next task:** 5.5 Share the day plan as text (5.3 waits for my teammate)
+- **Last finished task:** 5.5 Share the day plan as text
+- **Next task:** 5.6 Shareable page links (5.3 waits for my teammate)
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 17 December 2026
 
@@ -87,7 +87,7 @@ Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase
 - [x] 5.2 Add to my day buttons on cards (built with 4.1)
 - [ ] 5.3 Postcard view (the order and Remove were built with 5.1. Reorder is **WAITING:** teammate)
 - [ ] 5.4 Watermark (**WAITING:** design)
-- [ ] 5.5 Share the day plan as text to WhatsApp, with copy as the fallback. Build this first. (Postcard picture **WAITING:** teammate approval)
+- [x] 5.5 Share the day plan as text: WhatsApp, Telegram, Copy invite and Google Calendar. (Sharing it as a postcard picture is still **WAITING:** teammate approval)
 - [ ] 5.6 Shareable page links
 - [ ] 5.7 Auto itinerary (**WAITING:** ask teammate how it should work)
 - [ ] 5.8 Invite a friend card and Copy invite (**WAITING:** envelope design)
@@ -128,6 +128,7 @@ Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase
 - Invite envelope card (5.8)
 - Bill splitting screen (6.5)
 - How reordering stops on the postcard should look (5.3)
+- What should the "Count me in" button on the day postcard do? In v63 it only changes to "You're in!" and tells nobody, so we left it out (5.5).
 - On the day postcard, the postage stamp covers the corner of the first Remove button, as in v63 (5.1). Is that OK?
 
 **Needs an answer or approval**
@@ -168,7 +169,7 @@ These words are hard to read in design v63. Small text should score at least 4.5
 | Pale on gold | Dessert tile on area pages | 1.45 | Yes |
 | Pale on gold | FOOD, SWEET and MAKE pictures (a dark shadow helps) | 1.55 | Yes |
 | Black on red | Party tile on area pages | 2.51 | Yes |
-| Pale on gold | "Share with the gang", "Open passport" on the saved page | 1.55 | Yes, Open passport |
+| Pale on gold | "Share with the gang", "Open passport" on the saved page | 1.55 | Yes |
 | Pale on gold | Window title bars: area.exe, ticket.exe, options | 1.87 | Yes, area.exe |
 | Gold on pale | "Long weekend" line on the calendar ticket | 1.87 | Not yet |
 | Red on black | The chosen Sunrise, Sunset or Night button | 2.51 | Yes |
@@ -224,7 +225,8 @@ Earlier notes:
 - The "page not found" screen is still the plain Next.js one (7.5).
 - "This weekend" uses the real date, and hides when there are no events. Event cards say "Time coming soon" until we have real times.
 - The tab bar is `src/components/TabBar.tsx`. The number on Calendar is how many stops are in this city's day plan.
-- The day postcard is `src/app/calendar/DayPostcard.tsx` (5.1). Its "Count me in" and "Share with the gang" buttons come with sharing (5.5), and the calendar goes above it later (6.3).
+- The day postcard is `src/app/calendar/DayPostcard.tsx` (5.1). The calendar goes above it later (6.3).
+- Sharing is `src/app/calendar/SharePanel.tsx` (5.5). Every way of sharing uses the same message, with the times. Copy invite and Add to Google Calendar have their own rows, because in v63 they run off the edge of the phone. Copying only works on localhost or a secure (https) site.
 - The top bar is `src/components/TopBar.tsx`. Passport is a placeholder page. The number on the heart is `src/components/SavedCount.tsx`.
 - A wrong or old link shows `src/app/not-found.tsx` (4.9). Known quirk for 7.6: leaving a wrong place, area or event link logs a hidden browser message (React #419). It also did before 4.9, and the app works normally after it.
 - The saved page is `src/app/the-local` (4.8). Our two changes from v63: a saved name opens its page, and the list and the number count only the city you are in. Emergency contacts go between its Passport card and its last card (6.6).

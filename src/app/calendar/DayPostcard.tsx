@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { removeFromDay } from "@/components/AddToDayButton";
 import { Button, buttonStyle } from "@/components/Button";
 import { SectionHeading } from "@/components/SectionHeading";
 import { buttons, cities, headings, planText } from "@/content/text";
 import type { Place } from "@/data";
 import { removeStop, useReady, useStored } from "@/lib/storage";
+import { SharePanel } from "./SharePanel";
 
 // The day plan for this city, written on a postcard
 export function DayPostcard({
@@ -17,6 +18,7 @@ export function DayPostcard({
 }) {
   const { city, plans } = useStored();
   const ready = useReady();
+  const [sharing, setSharing] = useState(false);
   const stops = plans[city].flatMap(
     (id) => places.find((place) => place.id === id) ?? [],
   );
@@ -72,13 +74,26 @@ export function DayPostcard({
         <p className="my-stack inline-block rotate-4 border-4 border-dotted border-rust px-3.5 py-1.5 font-poster text-tile tracking-poster text-rust uppercase">
           {cities[city]}
         </p>
-        {stops.length === 0 && (
-          <Link
-            href="/places"
-            className={buttonStyle({ colour: "gold", full: true })}
+        <div className="flex flex-col gap-stack">
+          <Button
+            colour="paleGold"
+            full
+            aria-expanded={sharing}
+            onClick={() => setSharing(!sharing)}
           >
-            {buttons.browsePlaces}
-          </Link>
+            {sharing ? buttons.closeShare : buttons.shareDay}
+          </Button>
+          {stops.length === 0 && (
+            <Link
+              href="/places"
+              className={buttonStyle({ colour: "gold", full: true })}
+            >
+              {buttons.browsePlaces}
+            </Link>
+          )}
+        </div>
+        {sharing && (
+          <SharePanel city={city} stops={stops.map(({ name }) => name)} />
         )}
       </div>
     </section>

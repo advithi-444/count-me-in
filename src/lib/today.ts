@@ -56,3 +56,10 @@ export function weekendFrom(today: string) {
   const add = (days: number) => toText(new Date(year, month - 1, day + days));
   return weekday === 0 ? [today] : [add(6 - weekday), add(7 - weekday)];
 }
+
+// The next Saturday. On a Saturday it is the one a week later, as in the design.
+export function nextSaturday(today: string) {
+  const [year, month, day] = today.split("-").map(Number);
+  const weekday = new Date(year, month - 1, day).getDay(); // 0 is Sunday
+  return toText(new Date(year, month - 1, day + (6 - weekday || 7)));
+}

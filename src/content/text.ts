@@ -152,6 +152,20 @@ export const planText = {
   stops: "in your day plan", // read aloud after the number on the Calendar tab
 };
 
+// Sharing the day plan
+export const shareText = {
+  // Such as "My day in Mangalore: 11:00 Kadri Park, 14:00 Mukka Beach. Count me in?"
+  message: (city: string, stops: string[]) => {
+    const plan = stops.map((stop, i) => `${planText.times[i]} ${stop}`);
+    return `My day in ${city}: ${plan.join(", ") || "help me pick a spot"}. Count me in?`;
+  },
+  calendarTitle: (city: string) => `My day in ${city}`,
+  whatsApp: "WhatsApp",
+  telegram: "Telegram",
+  copied: "Copied",
+  copyBlocked: "Copy blocked here",
+};
+
 // The Local: saved places
 export const savedText = {
   saved: "saved", // read aloud after the number on the heart
@@ -310,6 +324,10 @@ export const buttons = {
   remove: "Remove",
   clear: "Clear",
   browsePlaces: "Browse places",
+  shareDay: "Share with the gang",
+  closeShare: "Close share",
+  copyInvite: "Copy invite",
+  addToGoogleCalendar: "Add to Google Calendar",
   clearFilters: "Clear filters",
   suggestOne: "Suggest one",
   surprise: "Surprise me",
