@@ -93,8 +93,8 @@
   --text-date--line-height: 1;
   --text-hand: 24px; /* handwritten notes */
   --text-hand--line-height: 1.15;
-  --text-saved: 28px; /* saved places on The Local */
-  --text-saved--line-height: 1.15;
+  --text-hand-large: 28px; /* saved places, the blank postcard */
+  --text-hand-large--line-height: 1.15;
   --text-hand-big: 26px; /* the handwritten line on area pages */
   --text-hand-big--line-height: 1.15;
   --text-note: 22px; /* the handwritten line on place cards */
@@ -119,6 +119,9 @@
   --text-toast: 14px; /* short messages */
   --text-small: 13px;
   --text-tiny: 12px; /* bottom tab names, small badges */
+  --text-star: 28px; /* the star on the postage stamp */
+  --text-postmark: 9px; /* the round postmark, only decoration */
+  --text-postmark--line-height: 1.1;
   --text-mini: 11px; /* letters on the typewriter keys */
 
   /* Space between letters */
@@ -455,4 +458,13 @@ html::after {
   opacity: 0.14;
   mix-blend-mode: multiply;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Faint ruled lines to write on, like the back of a postcard */
+@utility writing-lines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    #0000 0 27px,
+    rgba(28, 27, 25, 0.07) 27px 28px
+  );
 }

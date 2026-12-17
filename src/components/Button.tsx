@@ -12,6 +12,7 @@ const COLOURS = {
 const SIZES = {
   normal: "px-inner text-button",
   small: "px-2 text-small", // for buttons inside place cards
+  tiny: "px-3 text-tiny", // for "Remove" on the day postcard
   back: "px-inner text-small", // for the "← Back" button at the top of a page
 };
 

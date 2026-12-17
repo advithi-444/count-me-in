@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 4.9 Empty states. Phase 4 is done.
-- **Next task:** 5.1 Day plan inside the Calendar tab
+- **Last finished task:** 5.1 Day plan inside the Calendar tab
+- **Next task:** 5.5 Share the day plan as text (5.3 waits for my teammate)
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 17 December 2026
 
@@ -83,9 +83,9 @@ Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase
 
 ### Phase 5: Plan and share
 
-- [ ] 5.1 Day plan inside the Calendar tab: add/remove stops, max 4, day-full message, Undo
+- [x] 5.1 Day plan inside the Calendar tab: add/remove stops, max 4, day-full message, Undo
 - [x] 5.2 Add to my day buttons on cards (built with 4.1)
-- [ ] 5.3 Postcard view (order, edit, reorder)
+- [ ] 5.3 Postcard view (the order and Remove were built with 5.1. Reorder is **WAITING:** teammate)
 - [ ] 5.4 Watermark (**WAITING:** design)
 - [ ] 5.5 Share the day plan as text to WhatsApp, with copy as the fallback. Build this first. (Postcard picture **WAITING:** teammate approval)
 - [ ] 5.6 Shareable page links
@@ -128,6 +128,7 @@ Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase
 - Invite envelope card (5.8)
 - Bill splitting screen (6.5)
 - How reordering stops on the postcard should look (5.3)
+- On the day postcard, the postage stamp covers the corner of the first Remove button, as in v63 (5.1). Is that OK?
 
 **Needs an answer or approval**
 
@@ -171,6 +172,7 @@ These words are hard to read in design v63. Small text should score at least 4.5
 | Pale on gold | Window title bars: area.exe, ticket.exe, options | 1.87 | Yes, area.exe |
 | Gold on pale | "Long weekend" line on the calendar ticket | 1.87 | Not yet |
 | Red on black | The chosen Sunrise, Sunset or Night button | 2.51 | Yes |
+| Red on red | The number on the Calendar tab while that tab is open. The white digit is easy to read, but its red circle disappears. | 1 | Yes |
 | Red on grey | Sunday numbers in the calendar | 3.81 to 4.09 | Not yet |
 
 ---
@@ -208,7 +210,7 @@ Earlier notes:
 - On 15 December 2026 I chose to keep those decisions where my task list was different. This changed the wording of 1.5, 3.2, 4.7, 5.1, 5.5, 6.1 and 6.5.
 - The starter's automatic dark mode was removed. Day and night mode is task 7.1 and needs teammate approval.
 - The phone frame is `src/components/AppShell.tsx`. It includes the grain from the design.
-- The Home screen is built. The maps are in `src/components/map/`. Calendar and Bus are still placeholders.
+- The Home screen is built. The maps are in `src/components/map/`. Bus is still a placeholder.
 - Area pages are built (3.5). Their tiles open Places with the area and category in the link, such as `/places?area=mangalore-kadri&category=food&from=mangalore-kadri`. Places keeps all its filters in the link. `from` is the area page to go back to.
 - Changing city on an area page goes back to Home, as in the design. Opening an area link moves the city switch to that area's city (our addition).
 - Every place has a page, such as `/places/mangalore-kadri-park`. Tap the picture or name on a card to open it. No place has opening hours, a description or a real photo yet. Add `hours`, `description` or `photo` to the data and they show up by themselves.
@@ -221,7 +223,8 @@ Earlier notes:
 - `/suggest` is a placeholder page until the form is built (6.7).
 - The "page not found" screen is still the plain Next.js one (7.5).
 - "This weekend" uses the real date, and hides when there are no events. Event cards say "Time coming soon" until we have real times.
-- The tab bar is `src/components/TabBar.tsx`. The number badge on Calendar comes with the day plan (5.1).
+- The tab bar is `src/components/TabBar.tsx`. The number on Calendar is how many stops are in this city's day plan.
+- The day postcard is `src/app/calendar/DayPostcard.tsx` (5.1). Its "Count me in" and "Share with the gang" buttons come with sharing (5.5), and the calendar goes above it later (6.3).
 - The top bar is `src/components/TopBar.tsx`. Passport is a placeholder page. The number on the heart is `src/components/SavedCount.tsx`.
 - A wrong or old link shows `src/app/not-found.tsx` (4.9). Known quirk for 7.6: leaving a wrong place, area or event link logs a hidden browser message (React #419). It also did before 4.9, and the app works normally after it.
 - The saved page is `src/app/the-local` (4.8). Our two changes from v63: a saved name opens its page, and the list and the number count only the city you are in. Emergency contacts go between its Passport card and its last card (6.6).

@@ -3,7 +3,9 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { tabs } from "@/content/text";
+import { CountBadge } from "@/components/CountBadge";
+import { planText, tabs } from "@/content/text";
+import { useStored } from "@/lib/storage";
 
 // The five buttons, in the design's order. The icon drawings are copied from the design file.
 const TABS: { href: string; label: string; icon: ReactNode }[] = [
@@ -74,6 +76,7 @@ function isCurrent(pathname: string, href: string) {
 
 export function TabBar() {
   const pathname = usePathname();
+  const { city, plans } = useStored();
 
   return (
     <nav
@@ -87,7 +90,7 @@ export function TabBar() {
             key={href}
             href={href}
             aria-current={current ? "page" : undefined}
-            className={`flex min-h-tab flex-col items-center justify-center gap-0.5 rounded-button text-tiny font-bold tracking-button text-paper uppercase focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-gold motion-safe:active:translate-0.5 ${current ? "bg-rust" : ""}`}
+            className={`relative flex min-h-tab flex-col items-center justify-center gap-0.5 rounded-button text-tiny font-bold tracking-button text-paper uppercase focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-gold motion-safe:active:translate-0.5 ${current ? "bg-rust" : ""}`}
           >
             <svg
               viewBox="0 0 24 24"
@@ -97,6 +100,13 @@ export function TabBar() {
               {icon}
             </svg>
             {label}
+            {href === "/calendar" && (
+              <CountBadge
+                count={plans[city].length}
+                meaning={planText.stops}
+                className="top-0.5 right-2.5"
+              />
+            )}
           </Link>
         );
       })}

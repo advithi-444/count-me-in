@@ -140,6 +140,18 @@ export const passport = {
   why: "Sign up to save your passport stamps.",
 };
 
+// The day postcard
+export const planText = {
+  title: (stops: number) =>
+    stops > 0
+      ? `Day plan: ${stops} ${stops === 1 ? "stop" : "stops"}`
+      : "Your day",
+  times: ["11:00", "14:00", "17:00", "20:00"], // one for each stop
+  blank: "Blank postcard. Add a spot from Places and it lands here.",
+  postmark: "DAY · PLAN",
+  stops: "in your day plan", // read aloud after the number on the Calendar tab
+};
+
 // The Local: saved places
 export const savedText = {
   saved: "saved", // read aloud after the number on the heart
@@ -297,6 +309,7 @@ export const buttons = {
   undo: "Undo",
   remove: "Remove",
   clear: "Clear",
+  browsePlaces: "Browse places",
   clearFilters: "Clear filters",
   suggestOne: "Suggest one",
   surprise: "Surprise me",

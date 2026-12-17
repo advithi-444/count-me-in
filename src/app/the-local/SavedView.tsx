@@ -38,7 +38,7 @@ export function SavedView({
                 <li key={id}>
                   <Link
                     href={`/places/${id}`}
-                    className="flex min-h-tap items-center font-hand text-saved underline decoration-1 underline-offset-4"
+                    className="flex min-h-tap items-center font-hand text-hand-large underline decoration-1 underline-offset-4"
                   >
                     {name}
                   </Link>
