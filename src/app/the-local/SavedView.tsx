@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { buttonStyle } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -11,8 +12,10 @@ import { useReady, useStored } from "@/lib/storage";
 // The places someone saved in this city, in the order they saved them
 export function SavedView({
   places,
+  children,
 }: {
   places: Pick<Place, "id" | "city" | "name">[];
+  children: ReactNode; // goes between the passport and the last card
 }) {
   const { city, saved, plans, stamps } = useStored();
   const ready = useReady();
@@ -67,6 +70,7 @@ export function SavedView({
           </Link>
         </Card>
       </section>
+      {children}
       <section className="mb-section">
         <Card>
           <h2 className="mb-1.5 font-poster text-heading tracking-poster uppercase">

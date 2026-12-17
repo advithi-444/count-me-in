@@ -124,6 +124,10 @@
   --text-tile-small--line-height: 1.5;
   --text-heading: 24px; /* card headings */
   --text-heading--line-height: 1.1;
+  --text-helpline: 30px; /* the big number on a helpline button */
+  --text-helpline--line-height: 1;
+  --text-contact: 20px; /* names in My contacts */
+  --text-contact--line-height: 1.4;
   --text-ticket: 19px; /* holidays and events on the ticket */
   --text-ticket--line-height: 1.2;
   --text-stub: 44px; /* the day on the ticket */

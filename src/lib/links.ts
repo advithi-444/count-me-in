@@ -61,3 +61,8 @@ export function calendarReminderLink(title: string, start: Date) {
   });
   return `https://calendar.google.com/calendar/render?${params}`;
 }
+
+// Opens the phone's calling screen with the number filled in
+export function phoneLink(phone: string) {
+  return `tel:${phone.replace(/[^\d+]/g, "")}`;
+}

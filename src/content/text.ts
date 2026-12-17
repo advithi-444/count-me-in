@@ -169,6 +169,23 @@ export const busText = {
   call: (number: string) => `Call ${number}`,
 };
 
+// Emergency contacts, on The Local
+export const emergencyText = {
+  helplines: "Helplines (India)",
+  callHelpline: (number: string, name: string) => `Call ${number}: ${name}`,
+  mine: "My contacts",
+  none: "No contacts yet. Add someone you trust, like a parent or a close friend.",
+  call: "Call",
+  name: "Name",
+  phone: "Phone number",
+  add: "Add contact",
+  added: "Contact saved on this phone",
+  removed: "Contact removed",
+  notValid: "Add a name and a valid phone number.",
+  full: (most: number) =>
+    `You can save up to ${most} contacts. Remove one to add another.`,
+};
+
 // The wall calendar
 export const calendarText = {
   previous: "Previous month",

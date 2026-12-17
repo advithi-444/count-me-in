@@ -198,12 +198,15 @@ export function isValidContact({ name, phone }: Contact) {
   );
 }
 
-// Returns false if it is not valid, or there are already 5
-export function addContact(contact: Contact) {
+// Returns false if it is not valid, or there are already 5.
+// For Undo, pass the position it had.
+export function addContact(contact: Contact, position?: number) {
   const { contacts } = getStored();
   if (!isValidContact(contact) || contacts.length >= MAX_CONTACTS) return false;
   const clean = { name: contact.name.trim(), phone: contact.phone.trim() };
-  update({ contacts: [...contacts, clean] });
+  update({
+    contacts: contacts.toSpliced(position ?? contacts.length, 0, clean),
+  });
   return true;
 }
 

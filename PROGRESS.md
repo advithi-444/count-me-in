@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 6.4 Passport stamps with Undo
-- **Next task:** 6.6 Emergency contacts
+- **Last finished task:** 6.6 Emergency contacts
+- **Next task:** 6.7 Suggest a place, "Missing a spot?" and Report outdated
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 17 December 2026
 
@@ -99,7 +99,7 @@ Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase
 - [x] 6.3 Calendar with holidays and long weekends
 - [x] 6.4 Passport stamps with Undo
 - [ ] 6.5 Bill splitting (**WAITING:** design)
-- [ ] 6.6 Emergency contacts and add-your-own
+- [x] 6.6 Emergency contacts and add-your-own
 - [ ] 6.7 Suggest a place form, the "Missing a spot?" card at the end of Places, and Report outdated (frontend only, ends with "Sent for review")
 
 ### Phase 7: Polish and QA
@@ -239,7 +239,8 @@ Earlier notes:
 - Sharing is `src/app/calendar/SharePanel.tsx` (5.5). Every way of sharing uses the same message, with the times. Copy invite and Add to Google Calendar have their own rows, because in v63 they run off the edge of the phone. Copying only works on localhost or a secure (https) site.
 - The top bar is `src/components/TopBar.tsx`. Passport is a placeholder page. The number on the heart is `src/components/SavedCount.tsx`.
 - A wrong or old link shows `src/app/not-found.tsx` (4.9). Known quirk for 7.6: leaving a wrong place, area or event link logs a hidden browser message (React #419). It also did before 4.9, and the app works normally after it.
-- The saved page is `src/app/the-local` (4.8). Our two changes from v63: a saved name opens its page, and the list and the number count only the city you are in. Emergency contacts go between its Passport card and its last card (6.6).
+- The saved page is `src/app/the-local` (4.8). Our two changes from v63: a saved name opens its page, and the list and the number count only the city you are in. The emergency contacts are in the same folder: `EmergencyContacts.tsx` has the helplines, and `MyContacts.tsx` has the ones people add (6.6). Those stay on the phone and are never sent anywhere. Our change from v63: removing a contact offers Undo.
+- `src/components/TextField.tsx` is a box to type in, with its name above it. Use it for the suggest form too (6.7).
 - `src/lib/storage.ts` remembers the city, saved places, day plans, stamps, "going" events, reported places and my contacts. It stays in that browser only, and clearing the browser data erases it.
 - The reusable pieces are in `src/components/`. Try them at localhost:3000/pieces. That page is temporary.
 - Pop-ups that slide up from the bottom use `src/components/Popup.tsx`, which does the opening and closing. `Sheet.tsx` is the plain one, and `src/app/calendar/Ticket.tsx` is the calendar ticket (6.3). Our changes from v63 on the ticket: an event's name opens its page, and a past event says it is over instead of "Add to calendar".

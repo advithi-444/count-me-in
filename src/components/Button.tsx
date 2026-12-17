@@ -15,7 +15,8 @@ const COLOURS = {
 const SIZES = {
   normal: "px-inner text-button",
   small: "px-2 text-small", // for buttons inside place cards
-  square: "w-11 flex-none text-button", // for the arrows on the calendar
+  square: "w-11 flex-none text-button", // for the arrows on the calendar, and ✕
+  call: "px-3.5 text-button", // for "Call" beside a contact
   tiny: "px-3 text-tiny", // for "Remove" on the day postcard
   back: "px-inner text-small", // for the "← Back" button at the top of a page
 };
