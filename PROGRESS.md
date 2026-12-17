@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 4.8 Saved items and Saved view
-- **Next task:** 4.9 Empty states
+- **Last finished task:** 4.9 Empty states. Phase 4 is done.
+- **Next task:** 5.1 Day plan inside the Calendar tab
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 17 December 2026
 
@@ -79,7 +79,7 @@ Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase
 - [x] 4.6 Events list (Events, Party, Workshops) and cards, with a "This weekend" button
 - [x] 4.7 Event detail with Add to Google Calendar ("Count me in" for events is on the later list)
 - [x] 4.8 Saved items and Saved view
-- [ ] 4.9 Empty states
+- [x] 4.9 Empty states
 
 ### Phase 5: Plan and share
 
@@ -137,6 +137,7 @@ Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase
 - Sharing the day plan as a postcard picture (5.5). The design shares text only. We build text sharing first and add the picture if they approve.
 - How the auto itinerary should work (5.7)
 - The look of the event pages (4.7). They are not in the design.
+- The look of the "Page not found" screen (4.9). It is not in the design.
 - Keeping the design's tabs and areas instead of the PRD's
 - The 2-box suggest form for now (6.7)
 - Who will give us the real places, events and bus timings
@@ -222,6 +223,7 @@ Earlier notes:
 - "This weekend" uses the real date, and hides when there are no events. Event cards say "Time coming soon" until we have real times.
 - The tab bar is `src/components/TabBar.tsx`. The number badge on Calendar comes with the day plan (5.1).
 - The top bar is `src/components/TopBar.tsx`. Passport is a placeholder page. The number on the heart is `src/components/SavedCount.tsx`.
+- A wrong or old link shows `src/app/not-found.tsx` (4.9). Known quirk for 7.6: leaving a wrong place, area or event link logs a hidden browser message (React #419). It also did before 4.9, and the app works normally after it.
 - The saved page is `src/app/the-local` (4.8). Our two changes from v63: a saved name opens its page, and the list and the number count only the city you are in. Emergency contacts go between its Passport card and its last card (6.6).
 - `src/lib/storage.ts` remembers the city, saved places, day plans, stamps, "going" events, reported places and my contacts. It stays in that browser only, and clearing the browser data erases it.
 - The reusable pieces are in `src/components/`. Try them at localhost:3000/pieces. That page is temporary.

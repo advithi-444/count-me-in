@@ -290,10 +290,10 @@ export function PlacesView({
         </div>
         {shown.length === 0 && eventsFound.length === 0 && (
           <EmptyState message={messages.noMatches}>
-            <Button colour="gold" onClick={clearAll}>
+            <Button colour="gold" raised onClick={clearAll}>
               {buttons.clearFilters}
             </Button>
-            <Link href="/suggest" className={buttonStyle()}>
+            <Link href="/suggest" className={buttonStyle({ raised: true })}>
               {buttons.suggestOne}
             </Link>
           </EmptyState>

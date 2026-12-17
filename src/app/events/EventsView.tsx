@@ -131,11 +131,11 @@ export function EventsView({
       {today && shown.length === 0 && (
         <EmptyState message={messages.noMatches}>
           {switchedOn.length > 0 && (
-            <Button colour="gold" onClick={clear}>
+            <Button colour="gold" raised onClick={clear}>
               {buttons.clearFilters}
             </Button>
           )}
-          <Link href="/suggest" className={buttonStyle()}>
+          <Link href="/suggest" className={buttonStyle({ raised: true })}>
             {buttons.suggestOne}
           </Link>
         </EmptyState>

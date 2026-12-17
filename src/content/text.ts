@@ -226,6 +226,9 @@ export const tabs = {
 
 // Big title and small subtitle of each section
 export const headings = {
+  notFound: {
+    title: "Page not found",
+  },
   map: {
     title: "Pick your area",
     subtitle: "Tap a pin to see what’s around.",
@@ -308,6 +311,7 @@ export const messages = {
   removed: "Removed from your day",
   dayFull: "Day is full. Remove one first.",
   noMatches: "Nothing matches yet.",
+  notFound: "We can’t find that page.",
   signUpSoon: "Sign-ups open soon. Your stamps will be saved to your account.",
   timeComing: "Time coming soon",
 };
