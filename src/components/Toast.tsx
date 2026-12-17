@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { messages } from "@/content/text";
 
 /*
   SHORT MESSAGES ABOVE THE TAB BAR
@@ -11,7 +12,8 @@ import { useSyncExternalStore } from "react";
 */
 
 type Action = { label: string; onClick: () => void };
-type Message = { id: number; text: string; action?: Action };
+// A message that stays is only taken away by whoever showed it
+type Message = { id: number; text: string; action?: Action; stays?: boolean };
 
 // The design's timings, in milliseconds
 const SHORT = 2200;
@@ -29,6 +31,7 @@ function set(next: Message | null) {
 
 function startTimer() {
   clearTimeout(timer);
+  if (message?.stays) return;
   timer = setTimeout(() => set(null), message?.action ? WITH_BUTTON : SHORT);
 }
 
@@ -36,6 +39,19 @@ export function showToast(text: string, action?: Action) {
   count += 1;
   set({ id: count, text, action });
   startTimer();
+}
+
+// For slow pages. Call the function it gives back when the page has opened.
+export function showLoading() {
+  // Never cover an Undo button
+  if (message?.action) return () => {};
+  count += 1;
+  const mine: Message = { id: count, text: messages.loading, stays: true };
+  set(mine);
+  startTimer();
+  return () => {
+    if (message === mine) set(null);
+  };
 }
 
 function subscribe(listener: () => void) {

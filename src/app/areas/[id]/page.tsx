@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
+import { Loading } from "@/components/Loading";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { buttonStyle } from "@/components/Button";
@@ -31,7 +32,7 @@ export default function AreaPage({ params }: PageProps<"/areas/[id]">) {
         ← {buttons.backToMap}
       </Link>
       {/* The page opens at once, and the area's details follow a moment later */}
-      <Suspense>
+      <Suspense fallback={<Loading />}>
         <AreaDetails params={params} />
       </Suspense>
     </>

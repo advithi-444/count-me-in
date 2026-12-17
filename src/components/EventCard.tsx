@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { buttonStyle } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { CategoryIcon } from "@/components/CategoryIcon";

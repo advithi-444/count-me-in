@@ -320,6 +320,14 @@
     }
   }
 
+  /* "Loading" shows only if the wait is longer than a moment */
+  --animate-show-late: show-late 1ms 0.4s backwards;
+  @keyframes show-late {
+    from {
+      visibility: hidden;
+    }
+  }
+
   /* Pop-ups slide up from the bottom */
   --animate-sheet-up: sheet-up 0.35s ease-out;
   @keyframes sheet-up {

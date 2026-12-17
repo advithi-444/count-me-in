@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { usePathname } from "next/navigation";
 import { CitySwitch } from "@/components/CitySwitch";
 import { SavedCount } from "@/components/SavedCount";

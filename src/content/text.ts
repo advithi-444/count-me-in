@@ -373,6 +373,9 @@ export const headings = {
   notFound: {
     title: "Page not found",
   },
+  error: {
+    title: "Something went wrong",
+  },
   map: {
     title: "Pick your area",
     subtitle: "Tap a pin to see what’s around.",
@@ -454,6 +457,7 @@ export const buttons = {
   suggestOne: "Suggest one",
   surprise: "Surprise me",
   close: "Close",
+  tryAgain: "Try again",
   back: "Back",
 };
 
@@ -468,6 +472,8 @@ export const messages = {
   stampRemoved: "Stamp removed",
   noMatches: "Nothing matches yet.",
   notFound: "We can’t find that page.",
+  error: "This page didn’t load properly. Please try again.",
+  loading: `Loading ${APP_NAME}…`,
   signUpSoon: "Sign-ups open soon. Your stamps will be saved to your account.",
   timeComing: "Time coming soon",
 };

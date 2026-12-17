@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { AreaLink } from "@/components/AreaLink";
 import { BackButton } from "@/components/BackButton";
+import { Loading } from "@/components/Loading";
 import { Card } from "@/components/Card";
 import { Detail, DetailList } from "@/components/Detail";
 import { PlaceButtons } from "@/components/PlaceButtons";
@@ -38,7 +39,7 @@ export default function PlacePage({ params }: PageProps<"/places/[id]">) {
     <>
       <BackButton fallback="/places" />
       {/* The page opens at once, and the place's details follow a moment later */}
-      <Suspense>
+      <Suspense fallback={<Loading />}>
         <PlaceDetails params={params} />
       </Suspense>
     </>

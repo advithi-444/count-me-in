@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useRef } from "react";
 import { Button, buttonStyle } from "@/components/Button";
 import { showToast } from "@/components/Toast";

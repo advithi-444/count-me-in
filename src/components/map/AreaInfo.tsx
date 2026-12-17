@@ -1,5 +1,5 @@
 import type { MouseEvent } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { buttonStyle } from "@/components/Button";
 import { WindowBar } from "@/components/WindowBar";
 import { buttons, mapText } from "@/content/text";

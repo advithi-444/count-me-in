@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { ReactNode } from "react";
 import { buttonStyle } from "@/components/Button";
 import { Card } from "@/components/Card";

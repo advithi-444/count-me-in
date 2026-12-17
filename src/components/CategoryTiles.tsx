@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { areaText } from "@/content/text";
 import type { Category, CategoryId, Place } from "@/data";
 

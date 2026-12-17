@@ -2,10 +2,10 @@
 
 ## Where I am now
 
-- **Last finished task:** 7.4 Check the colours, data and design tokens
-- **Next task:** 7.5 Check empty, loading and error states (the rest of Phases 5 and 6, and 7.1, wait for my teammate)
+- **Last finished task:** 7.5 Empty, loading and error states
+- **Next task:** 7.6 Fix leftover issues (the rest of Phases 5 and 6, and 7.1, wait for my teammate)
 - **Pushed to GitHub:** nothing yet
-- **Last updated:** 17 December 2026
+- **Last updated:** 18 December 2026
 
 ### How to resume in a new chat
 
@@ -108,7 +108,7 @@ Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase
 - [x] 7.2 Check widths 360, 390, 412 (every screen, in both cities. Calendar days are 41 px wide at 360, because seven must fit. They are 72 px tall, so they are easy to tap)
 - [x] 7.3 Accessibility check and the colour-tweak list for my teammate
 - [x] 7.4 Check: no hard-coded hex, no direct data imports, and the design tokens still match the design
-- [ ] 7.5 Empty, loading and error states
+- [x] 7.5 Empty, loading and error states
 - [ ] 7.6 Fix leftover issues, and delete the temporary page `src/app/pieces`. When `/pieces` goes, also delete what only it uses: `Sheet.tsx` and `toggleGoing` in `storage.ts`. Nothing uses `app.tagline` in `text.ts` either (found in 7.4)
 
 ### Phase 8: Handover
@@ -140,6 +140,9 @@ Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase
 - How the auto itinerary should work (5.7)
 - The look of the event pages (4.7). They are not in the design.
 - The look of the "Page not found" screen (4.9). It is not in the design.
+- The look and words of the "Something went wrong" screen (7.5). It is not in the design.
+- The "Loading Count Me In…" message on slow connections (7.5). The words are from v63, and it uses our message bar.
+- With no internet, a new page shows the phone's own "no internet" page (7.5). Making the app work offline would be a new feature. Do we want it?
 - Keeping the design's tabs and areas instead of the PRD's
 - The 2-box suggest form for now (6.7)
 - Who will give us the real places, events and bus timings
@@ -244,6 +247,9 @@ Earlier notes:
 - A Places link with filters but no area also names the city, such as `/places?category=food&city=manipal` (5.6). Links to the main screens open in the friend's own city.
 - Sharing is `src/app/calendar/SharePanel.tsx` (5.5). Every way of sharing uses the same message, with the times. Copy invite and Add to Google Calendar have their own rows, because in v63 they run off the edge of the phone. Copying only works on localhost or a secure (https) site.
 - The top bar is `src/components/TopBar.tsx`. Passport is a placeholder page. The number on the heart is `src/components/SavedCount.tsx`.
+- If a page breaks, people see `src/app/error.tsx`. If the top bar or tabs break, they see `src/app/global-error.tsx`. Both use `ErrorScreen.tsx` (7.5). The fonts moved to `src/lib/fonts.ts` so both can use them.
+- For links inside the app, use `src/components/Link.tsx`, not `next/link`. It says "Loading" when a page is slow (7.5).
+- If a place's photo cannot load, its card shows the gold block from v63 (7.5).
 - A wrong or old link shows `src/app/not-found.tsx` (4.9). Known quirk for 7.6: leaving a wrong place, area or event link logs a hidden browser message (React #419). It also did before 4.9, and the app works normally after it.
 - The saved page is `src/app/the-local` (4.8). Our two changes from v63: a saved name opens its page, and the list and the number count only the city you are in. The emergency contacts are in the same folder: `EmergencyContacts.tsx` has the helplines, and `MyContacts.tsx` has the ones people add (6.6). Those stay on the phone and are never sent anywhere. Our change from v63: removing a contact offers Undo.
 - `src/components/TextField.tsx` is a box to type in, with its name above it. The suggest form uses it too (6.7).

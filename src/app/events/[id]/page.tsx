@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { AreaLink } from "@/components/AreaLink";
 import { BackButton } from "@/components/BackButton";
+import { Loading } from "@/components/Loading";
 import { Card } from "@/components/Card";
 import { Detail, DetailList } from "@/components/Detail";
 import { EventButtons } from "@/components/EventButtons";
@@ -48,7 +49,7 @@ export default function EventPage({ params }: PageProps<"/events/[id]">) {
     <>
       <BackButton fallback="/events" />
       {/* The page opens at once, and the event's details follow a moment later */}
-      <Suspense>
+      <Suspense fallback={<Loading />}>
         <EventDetails params={params} />
       </Suspense>
     </>

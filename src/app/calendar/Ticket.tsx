@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useId, type ReactNode } from "react";
 import { Button, buttonStyle } from "@/components/Button";
 import { Badge, CategoryIcon } from "@/components/CategoryIcon";

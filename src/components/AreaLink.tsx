@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { Area } from "@/data";
 
 // An area's name in the facts. It is taller than it looks, so it is easy to tap.
