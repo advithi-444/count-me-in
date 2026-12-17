@@ -161,9 +161,15 @@ export const calendarText = {
   festival: "Festival",
   longWeekend: "Long weekend",
   leave: "leave?", // on a day to take off for a long weekend
+  // The ticket that opens when you tap a marked day
+  window: "ticket.exe",
+  daysToGo: (days: number) => `${days} ${days === 1 ? "day" : "days"} to go`,
+  onNow: "on now!",
+  over: "already over",
+  takeOff: (date: string) => `take ${date} off`,
   samples:
     "Event and holiday dates are samples. Check them with your college.",
-  // Read aloud after the day's number, such as "25, Christmas, long weekend"
+  // Read aloud after the date, such as "Fri 25 Dec, Christmas, long weekend"
   day: (marks: { events: number; holiday?: string; longWeekend: boolean }) =>
     [
       marks.events > 0 && `${marks.events} ${marks.events === 1 ? "event" : "events"}`,

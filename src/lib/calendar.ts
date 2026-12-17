@@ -27,6 +27,10 @@ export function daysIn(month: string) {
   return days;
 }
 
+export function daysBetween(from: string, to: string) {
+  return Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000);
+}
+
 export type LongWeekend = {
   start: string;
   end: string;

@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 6.3 step 1, the wall calendar
-- **Next task:** 6.3 step 2, the ticket that opens when you tap a marked day
+- **Last finished task:** 6.3 Calendar with holidays and long weekends
+- **Next task:** 6.4 Passport stamps
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 17 December 2026
 
@@ -96,7 +96,7 @@ Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase
 
 - [ ] 6.1 More menu sheet (NOT NEEDED for now: the design has no More tab)
 - [x] 6.2 Bus timings and last-bus helper
-- [ ] 6.3 Calendar with holidays and long weekends (step 1, the wall calendar, is done. Step 2, the ticket, is next)
+- [x] 6.3 Calendar with holidays and long weekends
 - [ ] 6.4 Passport stamps with Undo
 - [ ] 6.5 Bill splitting (**WAITING:** design)
 - [ ] 6.6 Emergency contacts and add-your-own
@@ -172,8 +172,8 @@ These words are hard to read in design v63. Small text should score at least 4.5
 | Pale on gold | FOOD, SWEET and MAKE pictures (a dark shadow helps) | 1.55 | Yes |
 | Black on red | Party tile on area pages | 2.51 | Yes |
 | Pale on gold | "Share with the gang", "Open passport" on the saved page | 1.55 | Yes |
-| Pale on gold | Window title bars: area.exe, ticket.exe, options | 1.87 | Yes, area.exe |
-| Gold on pale | "Long weekend" line on the calendar ticket | 1.87 | Not yet |
+| Pale on gold | Window title bars: area.exe, ticket.exe, options | 1.87 | Yes, area.exe and ticket.exe |
+| Gold on pale | "Long weekend" line on the calendar ticket | 1.87 | Yes |
 | Red on black | The chosen Sunrise, Sunset or Night button | 2.51 | Yes |
 | Red on red | The number on the Calendar tab while that tab is open. The white digit is easy to read, but its red circle disappears. | 1 | Yes |
 | Red on grey | Sunday numbers in the calendar | 3.81 to 4.09 | Yes |
@@ -187,7 +187,7 @@ Decided on 17 December 2026:
 - Design v63 is the main design. Its screens, places, events and bus times are the same as in v37. The look is different.
 - The maps are redrawn (R3). They follow the clock: sunrise from 5 am, sunset from 4 pm, night from 7 pm. Someone can pick another time, and it lasts until they refresh. The colours are in `globals.css`: the normal set is sunrise, and `map-sunset` and `map-night` change it.
 - Buttons are raised or flat, as in v63 (R2). Use `raised` on `Button` or `buttonStyle()` for the raised ones. The Back button is 44px high, not 40 as in v63, so it is easier to tap.
-- The title bar of the old computer windows is `src/components/WindowBar.tsx` (R4). Use it again for the calendar ticket (6.3) and the place menu (6.7).
+- The title bar of the old computer windows is `src/components/WindowBar.tsx` (R4). The calendar ticket uses it too (6.3). Use it again for the place menu (6.7).
 - Small differences from v63 that we keep (R6): the filter rows line up with the page edge instead of starting 16px further left, place names have a taller area to tap, and our own additions (arrows, "This weekend", "Time coming soon", "Not verified yet").
 - `scroll-padding` in `globals.css` keeps whatever the keyboard is on clear of the top and bottom bars (R6).
 - The passport cover is a picture, `public/passport-cover.jpg` (R5). The name "Count Me In" is part of it, so a new app name would need a new picture.
@@ -239,7 +239,7 @@ Earlier notes:
 - The saved page is `src/app/the-local` (4.8). Our two changes from v63: a saved name opens its page, and the list and the number count only the city you are in. Emergency contacts go between its Passport card and its last card (6.6).
 - `src/lib/storage.ts` remembers the city, saved places, day plans, stamps, "going" events, reported places and my contacts. It stays in that browser only, and clearing the browser data erases it.
 - The reusable pieces are in `src/components/`. Try them at localhost:3000/pieces. That page is temporary.
-- The pop-up is plain for now. The ticket look with the date comes with the calendar (6.3).
+- Pop-ups that slide up from the bottom use `src/components/Popup.tsx`, which does the opening and closing. `Sheet.tsx` is the plain one, and `src/app/calendar/Ticket.tsx` is the calendar ticket (6.3). Our changes from v63 on the ticket: an event's name opens its page, and a past event says it is over instead of "Add to calendar".
 - Pages ask for data with the functions in `src/data/index.ts`. The code check fails if a page opens the sample data directly.
 - Sample data is in `src/data/sample/`, copied from the design. 20 of the 30 places, all events and all bus timings are made up (`isSample: true`).
 - Event pages are `src/app/events/[id]/page.tsx` (4.7). Tap an event's name to open one. Open in Maps shows the event's area, because events have no exact address yet. When an event is over, "This event is over." takes the place of Add to calendar. Events can have a `description`, which stays hidden until the real data has one.

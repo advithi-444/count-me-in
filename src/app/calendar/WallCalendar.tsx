@@ -3,11 +3,12 @@
 import { useEffect, useRef, useState, type ComponentProps } from "react";
 import { Button } from "@/components/Button";
 import { calendarText } from "@/content/text";
-import type { CityEvent, Holiday } from "@/data";
+import type { Area, CityEvent, Holiday } from "@/data";
 import { addMonths, longWeekendsFrom } from "@/lib/calendar";
 import { useCity } from "@/lib/storage";
 import { useToday } from "@/lib/today";
 import { MonthPage } from "./MonthPage";
+import { Ticket, type TicketDay } from "./Ticket";
 
 // Only holds the space until the phone knows the date. Nobody sees it.
 const BEFORE_READY = "2026-12";
@@ -15,9 +16,11 @@ const BEFORE_READY = "2026-12";
 export function WallCalendar({
   events,
   holidays,
+  areas,
 }: {
   events: CityEvent[];
   holidays: Holiday[];
+  areas: Pick<Area, "id" | "name">[];
 }) {
   const { city } = useCity();
   const today = useToday();
@@ -27,6 +30,7 @@ export function WallCalendar({
     turn: number; // goes up with every tap
     from?: number; // the page that is falling away
   }>({ offset: 0, turn: 0 });
+  const [ticket, setTicket] = useState<TicketDay>();
   const paper = useRef<HTMLDivElement>(null);
   const goingBack = useRef(false);
 
@@ -89,6 +93,7 @@ export function WallCalendar({
           <MonthPage
             {...marks}
             ref={paper}
+            onOpen={setTicket}
             month={addMonths(thisMonth, page.offset)}
             before={
               <Arrow
@@ -108,6 +113,14 @@ export function WallCalendar({
         <Stickers />
       </div>
       <p className="text-small leading-[1.4]">{calendarText.samples}</p>
+      {today && (
+        <Ticket
+          day={ticket}
+          today={today}
+          areas={areas}
+          onClose={() => setTicket(undefined)}
+        />
+      )}
     </section>
   );
 }

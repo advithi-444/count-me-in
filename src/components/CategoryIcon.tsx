@@ -77,13 +77,36 @@ export function CategoryDrawing({
 }
 
 // The little round badge next to an event's name
-export function CategoryIcon({ type }: { type: CityEvent["type"] }) {
+export function CategoryIcon({
+  type,
+  size,
+}: {
+  type: CityEvent["type"];
+  size?: "ticket";
+}) {
+  return (
+    <Badge size={size} className={ICONS[type].ring}>
+      <CategoryDrawing type={type} className="size-5" />
+    </Badge>
+  );
+}
+
+// The round badge on its own. Use className for the colour of the ring.
+export function Badge({
+  size,
+  className,
+  children,
+}: {
+  size?: "ticket"; // a little bigger
+  className: string;
+  children: ReactNode;
+}) {
   return (
     <span
       aria-hidden="true"
-      className={`mr-2.5 inline-grid size-badge -rotate-5 place-items-center rounded-full border-[3.5px] bg-card align-middle shadow-badge ${ICONS[type].ring}`}
+      className={`mr-2.5 inline-grid ${size ? "size-badge-ticket" : "size-badge"} flex-none -rotate-5 place-items-center rounded-full border-[3.5px] bg-card align-middle shadow-badge ${className}`}
     >
-      <CategoryDrawing type={type} className="size-5" />
+      {children}
     </span>
   );
 }

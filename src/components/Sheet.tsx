@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { Button } from "@/components/Button";
+import { Popup } from "@/components/Popup";
 import { buttons } from "@/content/text";
 
-// A pop-up that slides up from the bottom.
-// It closes with the Close button, the Esc key, or a tap outside it.
+// A plain pop-up with a title and a Close button
 export function Sheet({
   open,
   onClose,
@@ -17,25 +17,14 @@ export function Sheet({
   title: string;
   children: ReactNode;
 }) {
-  const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
-  // The browser's own pop-up keeps the keyboard inside and puts it back afterwards
-  useEffect(() => {
-    if (open && !dialog.current?.open) dialog.current?.showModal();
-    if (!open && dialog.current?.open) dialog.current.close();
-  }, [open]);
-
   return (
-    <dialog
-      ref={dialog}
-      aria-labelledby={titleId}
+    <Popup
+      open={open}
       onClose={onClose}
-      onClick={(event) => {
-        // Only a tap on the dimmed area lands on the dialog itself
-        if (event.target === dialog.current) onClose();
-      }}
-      className="mx-auto mt-auto mb-0 max-h-[70dvh] w-full max-w-phone overflow-y-auto overscroll-contain bg-card text-ink backdrop:bg-ink/50 motion-safe:animate-sheet-up"
+      titleId={titleId}
+      className="max-h-[70dvh] overflow-y-auto"
     >
       <div className="p-inner pb-[calc(var(--spacing-inner)+env(safe-area-inset-bottom,0px))]">
         <h2 id={titleId} className="font-poster text-heading uppercase">
@@ -46,6 +35,6 @@ export function Sheet({
           {buttons.close}
         </Button>
       </div>
-    </dialog>
+    </Popup>
   );
 }

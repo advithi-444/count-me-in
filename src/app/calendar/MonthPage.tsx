@@ -3,7 +3,9 @@ import { CategoryDrawing } from "@/components/CategoryIcon";
 import { calendarText, dates, eventTypes } from "@/content/text";
 import type { CityEvent, Holiday } from "@/data";
 import { daysIn, weekdayOf, type LongWeekend } from "@/lib/calendar";
+import { shortDate } from "@/lib/dates";
 import { HolidayDrawing } from "./HolidayDrawing";
+import type { TicketDay } from "./Ticket";
 
 const MOST_DOTS = 8; // in one day, as in the design
 
@@ -18,6 +20,7 @@ type Marks = {
   events: CityEvent[];
   holidays: Holiday[];
   longWeekends: LongWeekend[];
+  onOpen?: (day: TicketDay) => void; // when someone taps a marked day
 };
 
 // One paper page of the wall calendar.
@@ -107,6 +110,7 @@ function Day({
   events,
   holidays,
   longWeekends,
+  onOpen,
 }: Marks & {
   date: string;
   order?: number; // its turn to fade in, or nothing to stay still
@@ -124,10 +128,12 @@ function Day({
       ? onThisDay.slice(0, MOST_DOTS - 1)
       : onThisDay;
   const moves = order !== undefined;
+  const marked = onThisDay.length > 0 || !!holiday || !!long;
+  const current = date === today ? "date" : undefined;
 
   return (
     <div
-      aria-current={date === today ? "date" : undefined}
+      aria-current={marked ? undefined : current}
       style={moves ? { animationDelay: `${order * 14}ms` } : undefined}
       className={`relative min-h-18 min-w-0 border-r border-b border-calendar-line px-1 pb-0.75 text-left font-poster text-day tracking-title ${long ? "bg-long-weekend pt-3.75" : `pt-0.75 ${weekday > 4 ? "bg-weekend" : ""}`} ${weekday === 6 ? "text-holiday" : ""} ${leave ? "outline-2 -outline-offset-3 outline-rust outline-dashed" : ""} ${moves ? "motion-safe:animate-day-in" : ""}`}
     >
@@ -139,21 +145,31 @@ function Day({
           {date === long.start && calendarText.longWeekend.toUpperCase()}
         </span>
       )}
-      {Number(date.slice(8))}
+      <span aria-hidden={marked}>{Number(date.slice(8))}</span>
       {weekday === 5 && (
         <span
           aria-hidden="true"
           className={`absolute right-1 size-2.5 saturday-star bg-gold ${long ? "top-4" : "top-1"}`}
         />
       )}
-      {/* What the little pictures mean, for screen readers */}
-      <span className="sr-only">
-        {calendarText.day({
-          events: onThisDay.length,
-          holiday: holiday?.name,
-          longWeekend: !!long,
-        })}
-      </span>
+      {marked && (
+        // The whole square can be tapped. Its label says what the little pictures mean.
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          aria-current={current}
+          aria-label={
+            shortDate(date) +
+            calendarText.day({
+              events: onThisDay.length,
+              holiday: holiday?.name,
+              longWeekend: !!long,
+            })
+          }
+          onClick={() => onOpen?.({ date, events: onThisDay, holiday, long })}
+          className="absolute inset-0 z-4 cursor-pointer"
+        />
+      )}
       {onThisDay.length > 0 && (
         <span
           aria-hidden="true"
@@ -175,7 +191,7 @@ function Day({
       {holiday ? (
         <HolidayDrawing
           icon={holiday.icon}
-          className={`absolute left-1 size-4.75 fill-current [fill-opacity:0.2] ${long ? "top-9.75" : "top-6.75"} ${holiday.kind === "public" ? "text-holiday" : "text-gold"}`}
+          className={`absolute left-1 size-4.75 fill-current stroke-[2.2] [fill-opacity:0.2] ${long ? "top-9.75" : "top-6.75"} ${holiday.kind === "public" ? "text-holiday" : "text-gold"}`}
         />
       ) : (
         leave && (
@@ -225,14 +241,14 @@ function Key() {
       <li className={item}>
         <HolidayDrawing
           icon="flag"
-          className="mr-0.75 size-3.5 fill-none text-holiday"
+          className="mr-0.75 size-3.5 fill-none stroke-[2.2] text-holiday"
         />
         {calendarText.publicHoliday}
       </li>
       <li className={item}>
         <HolidayDrawing
           icon="spark"
-          className="mr-0.75 size-3.5 fill-none text-gold"
+          className="mr-0.75 size-3.5 fill-none stroke-[2.2] text-gold"
         />
         {calendarText.festival}
       </li>

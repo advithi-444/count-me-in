@@ -116,6 +116,10 @@
   --text-tile-small--line-height: 1.5;
   --text-heading: 24px; /* card headings */
   --text-heading--line-height: 1.1;
+  --text-ticket: 19px; /* holidays and events on the ticket */
+  --text-ticket--line-height: 1.2;
+  --text-stub: 44px; /* the day on the ticket */
+  --text-stub--line-height: 1;
   --text-name: 22px; /* event names */
   --text-name--line-height: 1.1;
   --text-body: 18px; /* normal text */
@@ -162,6 +166,7 @@
   --spacing-tab-gap: 4px; /* left and right ends of the tab bar */
   --spacing-toast: 18px; /* gap between a short message and the tab bar */
   --spacing-toast-button: 30px;
+  --spacing-stub: 88px; /* the red part of the ticket */
   --spacing-passport: 175px; /* width of the passport on Home */
   --spacing-stamp: 54px; /* postage stamp on the map frame */
   --spacing-top-bar: 62px; /* height of the top bar */
@@ -174,6 +179,7 @@
   --spacing-tile-gap: 12px;
   --spacing-tile-gap-small: 10px; /* on narrow phones */
   --spacing-badge: 32px; /* round badge beside event names */
+  --spacing-badge-ticket: 34px; /* a little bigger on the calendar ticket */
   --spacing-page-top: 18px; /* above the first item on a page */
   --spacing-page-bottom: 96px; /* below the last item, so the tab bar never covers it */
   --container-typewriter: 360px; /* widest the typewriter gets */
@@ -553,4 +559,13 @@ html::after {
     2% 35%,
     39% 35%
   );
+}
+
+/* A round bite out of the top and bottom, where the red part of the ticket tears off */
+@utility ticket-notches {
+  mask:
+    radial-gradient(circle 11px at var(--spacing-stub) 0, #0000 97%, #000) top /
+      100% 51% no-repeat,
+    radial-gradient(circle 11px at var(--spacing-stub) 100%, #0000 97%, #000)
+      bottom / 100% 51% no-repeat;
 }
