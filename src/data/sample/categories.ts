@@ -1,7 +1,7 @@
 import type { Category, Tag } from "../types";
 
 // Copied from design-reference/Count_Me_In_calendar_v37.html.
-// Hotels and lodges are not in the design.
+// PG rentals, and hotels and lodges, are on the later list.
 export const categories: Category[] = [
   { id: "food", name: "Food" },
   { id: "dessert", name: "Dessert" },
@@ -9,7 +9,6 @@ export const categories: Category[] = [
   { id: "party", name: "Party" },
   { id: "events", name: "Events" },
   { id: "workshops", name: "Workshops" },
-  { id: "hotels", name: "Hotels and lodges" },
 ];
 
 // The small facts about a place, also used as filters

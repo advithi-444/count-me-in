@@ -2,7 +2,7 @@
 
 ## Where I am now
 
-- **Last finished task:** 4.3 Hotels and lodges
+- **Last finished task:** 4.4 Filters and Clear filters
 - **Next task:** 4.5 Search
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 17 December 2026
@@ -62,7 +62,7 @@ Paste these three things into the new chat:
 
 - [x] 4.1 Places list and cards
 - [x] 4.2 Place detail (image, description, category, area, timings, Open in Google Maps, heart)
-- [x] 4.3 Hotels and lodges category
+- [ ] 4.3 Hotels and lodges category (NOT NEEDED for now: on the later list)
 - [x] 4.4 Filters (area, category, Open now, Tonight, under ₹200, veg friendly, wifi and study, good for groups) and Clear filters. "This weekend" is about events, so it comes with 4.6.
 - [ ] 4.5 Search
 - [ ] 4.6 Events list (Events, Party, Workshops) and cards
@@ -123,7 +123,6 @@ Paste these three things into the new chat:
 - Day and night mode (7.1)
 - Sharing the day plan as a postcard picture (5.5). The design shares text only. We build text sharing first and add the picture if they approve.
 - How the auto itinerary should work (5.7)
-- The layout for hotels and lodges, which is built now (4.3): the same cards as places, a "Hotels and lodges" filter button and a teal tile on area pages. None of it is in the design.
 - The look of the event pages (4.7). They are not in the design.
 - Keeping the design's tabs and areas instead of the PRD's
 - The 2-box suggest form for now (6.7)
@@ -146,7 +145,8 @@ Paste these three things into the new chat:
 
 Decided on 17 December 2026:
 
-- PG rentals are not in this version. They are on the later list in `DECISIONS.md`. The PRD (v2) still lists them as a must-have (R7), so skip that in 8.4. Hotels and lodges stay.
+- PG rentals are not in this version. They are on the later list in `DECISIONS.md`. The PRD (v2) still lists them as a must-have (R7), so skip that in 8.4.
+- Hotels and lodges are not in this version either (R8 in the PRD, so skip that in 8.4 too). A first version was built and taken out again. It is in the Git history, in commit `8c0b77c`, "Add hotels and lodges".
 - The look of the place pages (4.2) is fine.
 - Opening hours, descriptions, photos and other place details will be collected and added through the backend.
 
@@ -174,7 +174,6 @@ Earlier notes:
 - Place cards do not have "I've been here" (6.4) or the "⋯" menu (6.7) yet. The labels on them, such as "New this week (sample)", are made up. They are in `src/content/text.ts`.
 - "Open now" is the design's guess until we have real opening hours: 10 am to 10 pm, or until 2 am for "open late" places. The rule is in `src/lib/places.ts`. "Tonight" shows the "open late" places.
 - The strip at the top of Places also names the chosen tags, such as "under ₹200". The design leaves them out.
-- Hotels and lodges only show when their own filter button is on. They have no "Add to my day" and no price, and are left out of Surprise me and the passport. The rule is `isStay` in `src/lib/places.ts`. All four are made up.
 - `/suggest` is a placeholder page until the form is built (6.7).
 - The "page not found" screen is still the plain Next.js one (7.5).
 - "This weekend" uses the real date, and hides when there are no events. Event cards say "Time coming soon" until we have real times.
@@ -184,7 +183,7 @@ Earlier notes:
 - The reusable pieces are in `src/components/`. Try them at localhost:3000/pieces. That page is temporary.
 - The pop-up is plain for now. The ticket look with the date comes with the calendar (6.3).
 - Pages ask for data with the functions in `src/data/index.ts`. The code check fails if a page opens the sample data directly.
-- Sample data is in `src/data/sample/`, copied from the design. 24 of the 34 places, all events and all bus timings are made up (`isSample: true`).
+- Sample data is in `src/data/sample/`, copied from the design. 20 of the 30 places, all events and all bus timings are made up (`isSample: true`).
 - The sample events are on 18, 19 and 20 December 2026, so "This weekend" is empty after that.
 - To rename the app, change the two name lines at the top of `src/content/text.ts`.
 - When using the keyboard, the outline on the top bar and tab buttons is gold (dark brown on the chosen city). The design uses teal, which is too dark to see on the brown bar (add to the 7.3 list).

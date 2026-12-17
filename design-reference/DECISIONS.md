@@ -17,7 +17,6 @@ Decided by Advithi on 15 December 2026, after comparing the PRD (version 1.0) wi
 | Study spots | The "wifi and study" filter, not a category | Yes. The PRD makes it a category. |
 | Place and event pages | Each place and event gets its own simple page, in the design's card style | No. They are not in the design, so the teammate should approve the look. |
 | Suggest a place form | 2 boxes for now: name, and why people should go | Yes. The PRD has 6 boxes. |
-| Hotels and lodges | Built in the place card style, with their own filter button, on 17 December 2026 | No. They are not in the design, so the teammate should approve the look. |
 | Missing designs | The teammate designs them. We build everything else first. | No |
 
 **Mangalore areas (8):** Hampankatta, MG Road, Lalbagh, Kadri, Bejai, Surathkal, Mukka, Panambur
@@ -49,7 +48,7 @@ Do not build these until the teammate has designed them:
 
 Ideas we are not doing now:
 
-- PG rentals. Moved here on 17 December 2026. The PRD has them as a must-have.
+- PG rentals, and hotels and lodges. Moved here on 17 December 2026. The PRD has them as must-haves.
 - A "Count me in" button for events. The design has an "I'm going" tick but no button for it.
 - "Surprise me" follows the chosen mood and filters.
 - Saved spots show the selected city only, and tapping a name opens the place.

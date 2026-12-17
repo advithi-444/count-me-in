@@ -55,7 +55,6 @@ async function PlaceDetails({
     getTags(),
   ]);
   const minutes = area?.minutesFromCampus ?? place.minutesFromCampus;
-  const price = priceSign(place);
   const tagNames = place.tags.map(
     (id) => tags.find((tag) => tag.id === id)?.name,
   );
@@ -88,7 +87,7 @@ async function PlaceDetails({
                 {mapText.fromCampus(minutes)}
               </Detail>
             )}
-            {price && <Detail name={placeText.details.price}>{price}</Detail>}
+            <Detail name={placeText.details.price}>{priceSign(place)}</Detail>
             {tagNames.length > 0 && (
               <Detail name={placeText.details.tags}>
                 {tagNames.join(", ")}
