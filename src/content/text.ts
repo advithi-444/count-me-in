@@ -133,12 +133,11 @@ export const mapNames = {
   manipalCoordinates: ["13.35° N", "74.79° E"] as [string, string],
 };
 
-// The passport card
+// The passport on Home
 export const passport = {
-  document: "Travel document",
-  count: (city: string, stamped: number, total: number) =>
-    `${city} · ${stamped} of ${total} stamped`,
-  why: "Sign up to keep your stamps on any phone.",
+  count: (stamped: number, total: number) =>
+    `${stamped} of ${total} places stamped`,
+  why: "Sign up to save your passport stamps.",
 };
 
 // The kinds of events

@@ -85,15 +85,10 @@
   --color-map-firefly: #f6ffb8;
   --color-map-firefly-glow: #e3edb0;
 
-  /* Old colours from design v37. Do not use them for anything new. */
-  --color-passport: #4b3123; /* passport cover, light end, until R5 */
-  --color-passport-dark: #2a1a12; /* passport cover, dark end, until R5 */
 
   /* Text sizes */
   --text-title: 36px; /* section headings */
   --text-title--line-height: 1;
-  --text-cover: 34px; /* the word on the passport */
-  --text-cover--line-height: 1.1;
   --text-date: 34px; /* the big day number on event cards */
   --text-date--line-height: 1;
   --text-hand: 24px; /* handwritten notes */
@@ -122,14 +117,11 @@
   --text-toast: 14px; /* short messages */
   --text-small: 13px;
   --text-tiny: 12px; /* bottom tab names, small badges */
-  --text-mini: 11px; /* the line at the top of the passport */
 
   /* Space between letters */
   --tracking-title: 0.04em;
   --tracking-poster: 0.05em;
   --tracking-postcard: 0.16em;
-  --tracking-passport: 0.14em;
-  --tracking-passport-line: 0.18em;
   --tracking-typed: 0.08em; /* the moods on the typewriter paper */
   --tracking-window: 0.12em; /* title bars of old computer windows */
   --tracking-button: 0.07em; /* space between letters on buttons */
@@ -153,8 +145,8 @@
   --spacing-tab-gap: 4px; /* left and right ends of the tab bar */
   --spacing-toast: 18px; /* gap between a short message and the tab bar */
   --spacing-toast-button: 30px;
+  --spacing-passport: 175px; /* width of the passport on Home */
   --spacing-stamp: 54px; /* postage stamp on the map frame */
-  --spacing-emblem: 58px; /* star on the passport */
   --spacing-top-bar: 62px; /* height of the top bar */
   --spacing-top-bar-small: 56px; /* on narrow phones */
   --spacing-results: 112px; /* space kept above the results, for the top bar and filter strip */
@@ -194,13 +186,12 @@
   --shadow-pressed: inset 3px 3px 0 rgba(28, 27, 25, 0.35);
   --shadow-typed-paper: 4px 0 0 rgba(28, 27, 25, 0.18);
   --shadow-key: 0 3px 0 rgba(0, 0, 0, 0.45);
-  --shadow-cover: 6px 8px 0 rgba(28, 27, 25, 0.3);
   --shadow-badge:
     0 0 0 2px var(--color-card), 2px 3px 0 2px rgba(28, 27, 25, 0.3);
+  --drop-shadow-cover: 6px 8px 8px rgba(28, 27, 25, 0.35); /* passport */
   --drop-shadow-stamp: 1px 2px 0 rgba(28, 27, 25, 0.35);
   --text-shadow-picture: 3px 3px 0 var(--color-ink);
   --text-shadow-title: 2px 2px 0 var(--color-gold);
-  --text-shadow-cover: 1px 1px 0 rgba(0, 0, 0, 0.35);
 
   /* The 3px line around the phone frame on a laptop */
   --shadow-frame: 0 0 0 3px var(--color-ink);
