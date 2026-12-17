@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 7.3 Accessibility check and the colour list
-- **Next task:** 7.4 Check the colours, data and design tokens (the rest of Phases 5 and 6, and 7.1, wait for my teammate)
+- **Last finished task:** 7.4 Check the colours, data and design tokens
+- **Next task:** 7.5 Check empty, loading and error states (the rest of Phases 5 and 6, and 7.1, wait for my teammate)
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 17 December 2026
 
@@ -107,9 +107,9 @@ Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase
 - [ ] 7.1 Day and night automatic (**WAITING:** teammate approval)
 - [x] 7.2 Check widths 360, 390, 412 (every screen, in both cities. Calendar days are 41 px wide at 360, because seven must fit. They are 72 px tall, so they are easy to tap)
 - [x] 7.3 Accessibility check and the colour-tweak list for my teammate
-- [ ] 7.4 Check: no hard-coded hex, no direct data imports, and the design tokens still match the design
+- [x] 7.4 Check: no hard-coded hex, no direct data imports, and the design tokens still match the design
 - [ ] 7.5 Empty, loading and error states
-- [ ] 7.6 Fix leftover issues, and delete the temporary page `src/app/pieces`
+- [ ] 7.6 Fix leftover issues, and delete the temporary page `src/app/pieces`. When `/pieces` goes, also delete what only it uses: `Sheet.tsx` and `toggleGoing` in `storage.ts`. Nothing uses `app.tagline` in `text.ts` either (found in 7.4)
 
 ### Phase 8: Handover
 
@@ -234,7 +234,6 @@ Earlier notes:
 - The search box on Places looks at names, areas and categories. It also finds events that are not over yet. It works together with the filters, but the filters do not change which events it finds, as in the design.
 - The search box is locked until the screen is ready. Without that, words typed in the first moment were lost.
 - The suggest form is `src/app/suggest/SuggestForm.tsx` (6.7). It sends nothing until there is a backend, and says so. Then change `suggestText.notSent` and `menuText.flagged` in `src/content/text.ts`.
-- The "page not found" screen is still the plain Next.js one (7.5).
 - "This weekend" uses the real date, and hides when there are no events. Event cards say "Time coming soon" until we have real times.
 - The tab bar is `src/components/TabBar.tsx`. The number on Calendar is how many stops are in this city's day plan.
 - The day postcard is `src/app/calendar/DayPostcard.tsx` (5.1). The calendar is above it.

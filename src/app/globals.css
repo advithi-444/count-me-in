@@ -99,7 +99,6 @@
   --color-map-firefly: #f6ffb8;
   --color-map-firefly-glow: #e3edb0;
 
-
   /* Text sizes */
   --text-title: 36px; /* section headings */
   --text-title--line-height: 1;
@@ -212,8 +211,6 @@
   /* Hard shadows with no blur */
   --shadow-hard: 5px 6px 0 rgba(28, 27, 25, 0.25);
   --shadow-hard-rust: 8px 8px 0 var(--color-rust);
-  --shadow-hard-gold: 5px 6px 0 var(--color-gold);
-
   --shadow-dots: 2px 2px 0 rgba(28, 27, 25, 0.35); /* the ⋯ button */
   --shadow-window: 5px 5px 0 var(--color-ink); /* old computer windows */
   --shadow-window-button:
@@ -275,7 +272,6 @@
     }
   }
 
-  /* Pop-ups slide up from the bottom */
   /* The calendar: days fade in one by one, the ring around today is drawn,
      and the old page tears off */
   --animate-day-in: day-in 0.35s both;
@@ -324,6 +320,7 @@
     }
   }
 
+  /* Pop-ups slide up from the bottom */
   --animate-sheet-up: sheet-up 0.35s ease-out;
   @keyframes sheet-up {
     from {
