@@ -58,8 +58,15 @@ export type Mood = keyof typeof moods;
 // Words on the Places screen and its cards
 export const placeText = {
   backTo: (area: string) => `Back to ${area}`,
+  count: (count: number) => `${count} ${count === 1 ? "place" : "places"}`,
   results: (mood: string, count: number) =>
     `${mood} · ${count} ${count === 1 ? "place" : "places"}`,
+  // The two rows of filter buttons. The row names are read aloud, not shown.
+  areaRow: "Areas",
+  filterRow: "Filters",
+  allAreas: "All areas",
+  openNow: "Open now",
+  tonight: "Tonight",
   cheap: "₹",
   notCheap: "₹₹",
   samplePicture: "Sample picture",

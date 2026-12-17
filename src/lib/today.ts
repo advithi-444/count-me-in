@@ -39,6 +39,15 @@ export function useDayPart() {
   return useSyncExternalStore(subscribe, dayPart, () => null);
 }
 
+// The hour on this phone, from 0 to 23. It is null until the page has loaded on the phone.
+export function useHour() {
+  return useSyncExternalStore(
+    subscribe,
+    () => new Date().getHours(),
+    () => null,
+  );
+}
+
 // What is left of this weekend: Saturday and Sunday, or only Sunday on a Sunday
 export function weekendFrom(today: string) {
   const [year, month, day] = today.split("-").map(Number);

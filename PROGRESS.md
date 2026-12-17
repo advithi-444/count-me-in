@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 4.2 Place detail
-- **Next task:** 4.4 Filters and Clear filters (4.3 is waiting for a layout)
+- **Last finished task:** 4.4 Filters and Clear filters
+- **Next task:** 4.3 Hotels and lodges
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 17 December 2026
 
@@ -63,7 +63,7 @@ Paste these three things into the new chat:
 - [x] 4.1 Places list and cards
 - [x] 4.2 Place detail (image, description, category, area, timings, Open in Google Maps, heart)
 - [ ] 4.3 Hotels and lodges category (**WAITING:** layout)
-- [ ] 4.4 Filters (area, category, Open now, Tonight, This weekend, under ₹200, veg friendly, wifi and study, good for groups) and Clear filters
+- [x] 4.4 Filters (area, category, Open now, Tonight, under ₹200, veg friendly, wifi and study, good for groups) and Clear filters. "This weekend" is about events, so it comes with 4.6.
 - [ ] 4.5 Search
 - [ ] 4.6 Events list (Events, Party, Workshops) and cards
 - [ ] 4.7 Event detail with Add to Google Calendar ("Count me in" for events is on the later list)
@@ -167,11 +167,13 @@ Earlier notes:
 - The starter's automatic dark mode was removed. Day and night mode is task 7.1 and needs teammate approval.
 - The phone frame is `src/components/AppShell.tsx`. It includes the paper texture and grain from the design.
 - The Home screen is built. The maps are in `src/components/map/`, and their tint follows the clock, as in the design. Events, Calendar and Bus are still placeholders.
-- Area pages are built (3.5). Their tiles open Places with the area and category in the link, such as `/places?area=mangalore-kadri&category=food`. Places reads them from the link.
+- Area pages are built (3.5). Their tiles open Places with the area and category in the link, such as `/places?area=mangalore-kadri&category=food&from=mangalore-kadri`. Places keeps all its filters in the link. `from` is the area page to go back to.
 - Changing city on an area page goes back to Home, as in the design. Opening an area link moves the city switch to that area's city (our addition).
 - Every place has a page, such as `/places/mangalore-kadri-park`. Tap the picture or name on a card to open it. No place has opening hours, a description or a real photo yet. Add `hours`, `description` or `photo` to the data and they show up by themselves.
 - Changing city on a place page goes to the Places list.
 - Place cards do not have "I've been here" (6.4) or the "⋯" menu (6.7) yet. The labels on them, such as "New this week (sample)", are made up. They are in `src/content/text.ts`.
+- "Open now" is the design's guess until we have real opening hours: 10 am to 10 pm, or until 2 am for "open late" places. The rule is in `src/lib/places.ts`. "Tonight" shows the "open late" places.
+- The strip at the top of Places also names the chosen tags, such as "under ₹200". The design leaves them out.
 - `/suggest` is a placeholder page until the form is built (6.7).
 - The "page not found" screen is still the plain Next.js one (7.5).
 - "This weekend" uses the real date, and hides when there are no events. Event cards say "Time coming soon" until we have real times.

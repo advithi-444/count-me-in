@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { addToDay } from "@/components/AddToDayButton";
 import { Button, buttonStyle } from "@/components/Button";
+import { Chip, ChipRow } from "@/components/Chip";
 import { EmptyState } from "@/components/EmptyState";
 import { FilterBar } from "@/components/FilterBar";
 import { MoodPicker } from "@/components/MoodPicker";
@@ -20,7 +21,9 @@ import {
   type Mood,
 } from "@/content/text";
 import type { Area, Category, Place, Tag } from "@/data";
+import { isOpenAt } from "@/lib/places";
 import { useStored } from "@/lib/storage";
+import { useHour } from "@/lib/today";
 
 type Data = {
   places: Place[];
@@ -30,33 +33,73 @@ type Data = {
 };
 
 /*
-  The filters live in the link, such as /places?area=mangalore-kadri&category=food,
+  The filters live in the link, such as
+  /places?area=mangalore-kadri&category=food&tags=open-late,under-200&now=yes
   so area pages can open this screen with them switched on.
-  "from" remembers which area page to go back to after the filters are cleared.
+  "from" is the area page to go back to.
 */
-type Filters = { area?: string; category?: string; from?: string };
+type FilterName = "area" | "category" | "tags" | "now" | "tonight" | "from";
+type Filters = Partial<Record<FilterName, string>>;
 
-function setFilters(filters: Filters) {
+const NAMES: FilterName[] = [
+  "area",
+  "category",
+  "tags",
+  "now",
+  "tonight",
+  "from",
+];
+
+function readFilters(params: URLSearchParams): Filters {
+  return Object.fromEntries(
+    NAMES.map((name) => [name, params.get(name) ?? undefined]),
+  );
+}
+
+// Changes some filters and leaves the others alone. It starts from the link
+// itself, so two quick taps never undo each other.
+function change(makeChanges: (now: Filters) => Filters) {
+  const now = readFilters(new URLSearchParams(window.location.search));
   const query = new URLSearchParams(
-    Object.entries(filters).filter(([, value]) => value),
-  ).toString();
+    Object.entries({ ...now, ...makeChanges(now) }).filter(
+      ([, value]) => value,
+    ),
+  )
+    .toString()
+    .replaceAll("%2C", ","); // keeps the link easy to read
   window.history.replaceState(null, "", query ? `/places?${query}` : "/places");
+}
+
+const clear = () =>
+  change(() => ({
+    area: "",
+    category: "",
+    tags: "",
+    now: "",
+    tonight: "",
+  }));
+
+const toggle = (name: "now" | "tonight") =>
+  change((now) => ({ [name]: now[name] ? "" : "yes" }));
+
+const toggleTag = (id: string) =>
+  change(({ tags }) => {
+    const on = tags?.split(",") ?? [];
+    return {
+      tags: (on.includes(id) ? on.filter((x) => x !== id) : [...on, id]).join(
+        ",",
+      ),
+    };
+  });
+
+// One item picked by luck, or undefined if the list is empty
+function anyOf<T>(list: T[]): T | undefined {
+  return list[Math.floor(Math.random() * list.length)];
 }
 
 // Reads the filters from the link
 export function PlacesFromLink(data: Data) {
-  const params = useSearchParams();
-
-  return (
-    <PlacesView
-      {...data}
-      filters={{
-        area: params.get("area") ?? undefined,
-        category: params.get("category") ?? undefined,
-        from: params.get("from") ?? undefined,
-      }}
-    />
-  );
+  return <PlacesView {...data} filters={readFilters(useSearchParams())} />;
 }
 
 export function PlacesView({
@@ -67,33 +110,45 @@ export function PlacesView({
   filters = {},
 }: Data & { filters?: Filters }) {
   const stored = useStored();
+  const hour = useHour();
   const results = useRef<HTMLDivElement>(null);
   const justChose = useRef(false);
 
   // Anything in the link that we do not know is ignored
   const area = areas.find(({ id }) => id === filters.area);
-  const backTo = area ?? areas.find(({ id }) => id === filters.from);
+  const backTo = areas.find(({ id }) => id === filters.from);
+  const tagIds = filters.tags?.split(",") ?? [];
+  const chosenTags = tags.filter(({ id }) => tagIds.includes(id));
   const mood = Object.hasOwn(moods, filters.category ?? "")
     ? (filters.category as Mood)
     : undefined;
 
-  const city = backTo?.city ?? stored.city;
-  const shown = places.filter(
+  const linkCity = (area ?? backTo)?.city;
+  const city = linkCity ?? stored.city;
+  const here = places.filter((place) => place.city === city);
+  const shown = here.filter(
     (place) =>
-      place.city === city &&
       (!area || place.areaId === area.id) &&
-      (!mood || place.category === mood),
+      (!mood || place.category === mood) &&
+      chosenTags.every(({ id }) => place.tags.includes(id)) &&
+      (!filters.now || hour === null || isOpenAt(place, hour)) &&
+      (!filters.tonight || place.tags.includes("open-late")),
+  );
+  // Only areas that have something to show
+  const areaChips = areas.filter(({ id }) =>
+    here.some((place) => place.areaId === id),
   );
   const switchedOn = [
     categories.find(({ id }) => id === mood)?.name,
     area?.name,
+    ...chosenTags.map(({ name }) => name),
+    filters.now && placeText.openNow,
+    filters.tonight && placeText.tonight,
   ].filter((name) => name !== undefined);
-
-  const clear = () => setFilters({ from: backTo?.id });
 
   function chooseMood(next?: Mood) {
     justChose.current = next !== undefined;
-    setFilters({ area: area?.id, category: next, from: filters.from });
+    change(() => ({ category: next ?? "" }));
   }
 
   // After choosing a mood, slide down to the places it found
@@ -107,17 +162,16 @@ export function PlacesView({
   // Adds any place in this city that is not in your day yet.
   // It ignores the mood and filters, as in the design.
   function surprise() {
-    const pool = places.filter(
-      (place) =>
-        place.city === city && !stored.plans[city].includes(place.id),
+    const pool = here.filter(
+      (place) => !stored.plans[city].includes(place.id),
     );
-    const pick = pool[Math.floor(Math.random() * pool.length)];
+    const pick = anyOf(pool);
     if (pick) addToDay(city, pick.id, messages.addedPlace(pick.name));
   }
 
   return (
     <>
-      {backTo && <ShowCity city={backTo.city} />}
+      {linkCity && <ShowCity city={linkCity} />}
       {switchedOn.length > 0 && (
         <FilterBar filters={switchedOn} onClear={clear} />
       )}
@@ -142,15 +196,56 @@ export function PlacesView({
           title={headings.places.title}
           subtitle={headings.places.subtitle}
         />
-        <Button colour="gold" className="mb-4.5" onClick={surprise}>
-          {buttons.surprise}
-        </Button>
+        <div className="mb-2.5 flex flex-col gap-2.5">
+          <ChipRow label={placeText.areaRow}>
+            <Chip chosen={!area} onClick={() => change(() => ({ area: "" }))}>
+              {placeText.allAreas}
+            </Chip>
+            {areaChips.map(({ id, name }) => (
+              <Chip
+                key={id}
+                chosen={id === area?.id}
+                onClick={() => change(() => ({ area: id }))}
+              >
+                {name}
+              </Chip>
+            ))}
+          </ChipRow>
+          <ChipRow label={placeText.filterRow}>
+            {tags.map(({ id, name }) => (
+              <Chip
+                key={id}
+                chosen={tagIds.includes(id)}
+                onClick={() => toggleTag(id)}
+              >
+                {name}
+              </Chip>
+            ))}
+            <Chip chosen={!!filters.now} onClick={() => toggle("now")}>
+              {placeText.openNow}
+            </Chip>
+            <Chip chosen={!!filters.tonight} onClick={() => toggle("tonight")}>
+              {placeText.tonight}
+            </Chip>
+            <Button
+              colour="gold"
+              className="flex-none snap-start"
+              onClick={surprise}
+            >
+              {buttons.surprise}
+            </Button>
+          </ChipRow>
+        </div>
         {/* Screen readers read the new number out loud */}
         <div ref={results} role="status" className="scroll-mt-results">
-          {mood && (
+          {mood ? (
             <h2 className="mt-stack mb-4.5 font-poster text-heading tracking-poster uppercase">
               {placeText.results(moods[mood], shown.length)}
             </h2>
+          ) : (
+            switchedOn.length > 0 && (
+              <p className="sr-only">{placeText.count(shown.length)}</p>
+            )
           )}
         </div>
         {shown.length === 0 && (
