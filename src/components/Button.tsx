@@ -9,7 +9,7 @@ const COLOURS = {
   dark: "border-ink bg-ink text-paper",
   // "I've been here", before and after the tap
   stamp: "border-dashed border-rust text-rust",
-  stamped: "border-rust bg-rust text-stamped",
+  stamped: "border-rust bg-rust text-cream",
 };
 
 const SIZES = {

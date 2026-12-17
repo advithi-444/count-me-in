@@ -133,11 +133,28 @@ export const mapNames = {
   manipalCoordinates: ["13.35° N", "74.79° E"] as [string, string],
 };
 
-// The passport on Home
+// The passport on Home and its own page
 export const passport = {
   count: (stamped: number, total: number) =>
     `${stamped} of ${total} places stamped`,
   why: "Sign up to save your passport stamps.",
+  stamped: (stamped: number, total: number) => `${stamped} of ${total} stamped`,
+  // Your title, from the most stamps to the fewest
+  ranks: [
+    { from: 8, name: "Local legend" },
+    { from: 5, name: "Knows the lanes" },
+    { from: 3, name: "Finding your feet" },
+    { from: 1, name: "Fresh off the bus" },
+    { from: 0, name: "No stamps yet" },
+  ],
+  // Read aloud for each stamp
+  stamp: (place: string, stamped: boolean) =>
+    `${place}, ${stamped ? "stamped" : "not stamped"}`,
+  how: "Stamp a place from its card in Places once you’ve been.",
+  keep: {
+    title: "Keep your passport",
+    text: "Sign up so your stamps follow you to any phone. Sign-ups open soon.",
+  },
 };
 
 // The Bus screen
@@ -377,6 +394,7 @@ export const buttons = {
   backToMap: "Back to map",
   openPassport: "Open passport",
   viewPassport: "View passport",
+  findPlace: "Go find a place",
   beenHere: "I’ve been here",
   stampedUndo: "Stamped ✓ · Undo",
   signUp: "Sign up",

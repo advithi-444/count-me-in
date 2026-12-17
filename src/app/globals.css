@@ -16,7 +16,6 @@
   --color-page: #dcd3bd; /* page background, film strip, logo */
   --color-paper: #e4dac1; /* boxes on the page, light words on dark */
   --color-card: #f3eee0; /* card background */
-  --color-stamped: #faf7ee; /* words on the "Stamped" button */
 
   /* Extra colours */
   --color-holiday: #ab3b34; /* Sundays and public holidays */
@@ -26,7 +25,14 @@
   --color-weekend: rgba(30, 117, 104, 0.09); /* Saturdays and Sundays */
   --color-long-weekend: rgba(198, 191, 172, 0.6);
   --color-smiley: #d7ceb9; /* the smiley sticker */
-  --color-cream: #faf7ee; /* passport page, place menu, typewriter paper */
+  --color-cream: #faf7ee; /* place menu, typewriter paper, words on "Stamped" */
+  --color-passport: #5a2a12; /* edges of the passport */
+  --color-passport-page: #fbf3df;
+  --color-stamp-teal: #04424f; /* passport stamps. The first one is rust. */
+  --color-stamp-amber: #b9781c;
+  --color-stamp-plum: #7a3b5e;
+  --color-stamp-olive: #4f6b2f;
+  --color-stamp-orange: #c2542d;
   --color-typewriter: #8b2822; /* typewriter, light end */
   --color-typewriter-dark: #581b17; /* typewriter, dark end */
   --color-key: #eee8d8; /* typewriter keys */
@@ -94,6 +100,7 @@
   /* Text sizes */
   --text-title: 36px; /* section headings */
   --text-title--line-height: 1;
+  --text-stamp: 11px; /* names on the passport stamps, which grow with the stamp */
   --text-month: clamp(38px, 12.5vw, 56px); /* the month on the calendar */
   --text-month--line-height: 1;
   --text-month-long: clamp(38px, 11vw, 56px); /* long names, to fit between the arrows */
@@ -183,6 +190,7 @@
   --spacing-badge-ticket: 34px; /* a little bigger on the calendar ticket */
   --spacing-page-top: 18px; /* above the first item on a page */
   --spacing-page-bottom: 96px; /* below the last item, so the tab bar never covers it */
+  --container-book: 350px; /* widest the open passport gets */
   --container-typewriter: 360px; /* widest the typewriter gets */
   --container-phone: 480px; /* widest the app gets */
   --breakpoint-roomy: 381px; /* wider than a narrow phone */
@@ -212,6 +220,10 @@
   --shadow-key: 0 3px 0 rgba(0, 0, 0, 0.45);
   --shadow-badge:
     0 0 0 2px var(--color-card), 2px 3px 0 2px rgba(28, 27, 25, 0.3);
+  --shadow-book-left: inset -16px 0 16px -12px rgba(90, 50, 20, 0.45);
+  --shadow-book-right:
+    inset 16px 0 16px -12px rgba(90, 50, 20, 0.45),
+    5px 7px 10px rgba(28, 27, 25, 0.25);
   --drop-shadow-cover: 6px 8px 8px rgba(28, 27, 25, 0.35); /* passport */
   --shadow-long-weekend: 0 1px 0 rgba(28, 27, 25, 0.3);
   --shadow-spiral-hole: inset 0 2px 2px #000;
@@ -280,6 +292,25 @@
     100% {
       transform: translate(34px, 130%) rotate(16deg);
       opacity: 0;
+    }
+  }
+
+  /* The closed passport slides to the side while its cover opens */
+  --animate-book-slide: book-slide 2.4s 1.05s cubic-bezier(0.45, 0, 0.25, 1)
+    backwards;
+  @keyframes book-slide {
+    from {
+      transform: translateX(-25%);
+    }
+  }
+  --animate-book-open: book-open 2.4s 1.05s cubic-bezier(0.45, 0, 0.25, 1)
+    backwards;
+  @keyframes book-open {
+    from {
+      transform: rotateY(0);
+    }
+    to {
+      transform: rotateY(-180deg);
     }
   }
 

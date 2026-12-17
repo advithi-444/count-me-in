@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 6.4 step 1, the "I've been here" button
-- **Next task:** 6.4 step 2, the passport book
+- **Last finished task:** 6.4 Passport stamps with Undo
+- **Next task:** 6.6 Emergency contacts
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 17 December 2026
 
@@ -97,7 +97,7 @@ Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase
 - [ ] 6.1 More menu sheet (NOT NEEDED for now: the design has no More tab)
 - [x] 6.2 Bus timings and last-bus helper
 - [x] 6.3 Calendar with holidays and long weekends
-- [ ] 6.4 Passport stamps with Undo (step 1, the "I've been here" button, is done. Step 2, the passport book, is next)
+- [x] 6.4 Passport stamps with Undo
 - [ ] 6.5 Bill splitting (**WAITING:** design)
 - [ ] 6.6 Emergency contacts and add-your-own
 - [ ] 6.7 Suggest a place form, the "Missing a spot?" card at the end of Places, and Report outdated (frontend only, ends with "Sent for review")
@@ -143,6 +143,7 @@ Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase
 - Keeping the design's tabs and areas instead of the PRD's
 - The 2-box suggest form for now (6.7)
 - Who will give us the real places, events and bus timings
+- The passport book has room for 16 stamps, and Mangalore already has 16 places (6.4). With more places the stamps get smaller. Should it get extra pages?
 - The calendar's key shows Food, as in v63, but no event is of the type Food. Keep it? (6.3)
 - The names of the bus stops, so the Bus screen can have its "Directions" button (6.2)
 - Area pages leave out events and workshops, as in the design (3.5). For example, Lalbagh has a pottery workshop, but its page only shows Food. Is that on purpose?
@@ -219,6 +220,7 @@ Earlier notes:
 - Every place has a page, such as `/places/mangalore-kadri-park`. Tap the picture or name on a card to open it. No place has opening hours, a description or a real photo yet. Add `hours`, `description` or `photo` to the data and they show up by themselves.
 - Changing city on a place page goes to the Places list.
 - The "I've been here" button is `src/components/BeenHereButton.tsx` (6.4). It is on place cards, as in v63, and on place pages (our addition). Undo is on the button itself.
+- The passport page is in `src/app/passport/` (6.4). `PassportBook.tsx` is the book, and `Stamp.tsx` has the drawings. A place gets its drawing from its position in the places list, as in the design, so add new places at the end of their city's list. The flying cover on Home is `src/lib/flyCover.ts`.
 - Place cards do not have the "⋯" menu (6.7) yet. The labels on them, such as "New this week (sample)", are made up. They are in `src/content/text.ts`.
 - "Open now" is the design's guess until we have real opening hours: 10 am to 10 pm, or until 2 am for "open late" places. The rule is in `src/lib/places.ts`. "Tonight" shows the "open late" places.
 - The strip at the top of Places also names the chosen tags, such as "under ₹200". The design leaves them out.
