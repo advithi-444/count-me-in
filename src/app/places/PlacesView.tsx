@@ -150,6 +150,7 @@ export function PlacesView({
       : undefined);
   const city = linkCity ?? stored.city;
   const here = places.filter((place) => place.city === city);
+  const cityPlaces = here.map(({ id }) => id);
   const areaName = (id: string | null) =>
     areas.find((area) => area.id === id)?.name ?? "";
   const categoryName = (id?: string) =>
@@ -320,6 +321,7 @@ export function PlacesView({
             <PlaceCard
               key={place.id}
               place={place}
+              cityPlaces={cityPlaces}
               area={areas.find(({ id }) => id === place.areaId)}
               categories={categories}
               tags={tags}

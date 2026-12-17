@@ -17,11 +17,13 @@ function label({ category, tags }: Place) {
 // One place. Put these inside a list, because each card is a list item.
 export function PlaceCard({
   place,
+  cityPlaces,
   area,
   categories,
   tags,
 }: {
   place: Place;
+  cityPlaces: string[]; // the ids of all places in this city
   area?: Area;
   categories: Category[];
   tags: Tag[];
@@ -59,7 +61,7 @@ export function PlaceCard({
         <p className="mt-1.5 mb-2.5 font-hand text-note text-rust">
           {place.note}
         </p>
-        <PlaceButtons place={place} />
+        <PlaceButtons place={place} cityPlaces={cityPlaces} />
         <p className="mt-2.5 font-typewriter text-typed">
           {smallLine.filter(Boolean).join(" · ")}
         </p>

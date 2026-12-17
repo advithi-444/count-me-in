@@ -51,10 +51,11 @@ async function PlaceDetails({
   const place = await getPlace((await params).id);
   if (!place) notFound();
 
-  const [area, categories, tags] = await Promise.all([
+  const [area, categories, tags, places] = await Promise.all([
     place.areaId ? getArea(place.areaId) : undefined,
     getCategories(),
     getTags(),
+    getPlaces(),
   ]);
   const minutes = area?.minutesFromCampus ?? place.minutesFromCampus;
   const tagNames = place.tags.map(
@@ -95,7 +96,12 @@ async function PlaceDetails({
           </DetailList>
           {place.description && <p className="mt-stack">{place.description}</p>}
           <div className="mt-stack">
-            <PlaceButtons place={place} />
+            <PlaceButtons
+              place={place}
+              cityPlaces={places
+                .filter(({ city }) => city === place.city)
+                .map(({ id }) => id)}
+            />
           </div>
           <p className="mt-2.5 font-typewriter text-typed">
             {placeText.notVerified}

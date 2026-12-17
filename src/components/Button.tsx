@@ -1,12 +1,15 @@
 import type { ComponentProps } from "react";
 
 const COLOURS = {
-  plain: "text-ink",
-  gold: "bg-gold text-ink",
+  plain: "border-ink text-ink",
+  gold: "border-ink bg-gold text-ink",
   // Hard to read, but it is what design v63 uses. Our teammate decides (PROGRESS.md).
-  paleGold: "bg-gold text-paper",
-  rust: "bg-rust text-paper",
-  dark: "bg-ink text-paper",
+  paleGold: "border-ink bg-gold text-paper",
+  rust: "border-ink bg-rust text-paper",
+  dark: "border-ink bg-ink text-paper",
+  // "I've been here", before and after the tap
+  stamp: "border-dashed border-rust text-rust",
+  stamped: "border-rust bg-rust text-stamped",
 };
 
 const SIZES = {
@@ -31,7 +34,7 @@ export function buttonStyle({
   full = false,
   raised = false,
 }: Look = {}) {
-  return `inline-flex min-h-tap cursor-pointer items-center justify-center gap-1.5 rounded-button border-2 border-ink font-bold tracking-button whitespace-nowrap uppercase ${raised ? "shadow-raised active:shadow-pressed motion-safe:active:translate-0.75" : "motion-safe:active:translate-0.5"} ${raised && colour === "plain" ? "bg-card" : ""} ${COLOURS[colour]} ${SIZES[size]} ${full ? "w-full" : ""}`;
+  return `inline-flex min-h-tap cursor-pointer items-center justify-center gap-1.5 rounded-button border-2 font-bold tracking-button whitespace-nowrap uppercase ${raised ? "shadow-raised active:shadow-pressed motion-safe:active:translate-0.75" : "motion-safe:active:translate-0.5"} ${raised && colour === "plain" ? "bg-card" : ""} ${COLOURS[colour]} ${SIZES[size]} ${full ? "w-full" : ""}`;
 }
 
 export function Button({
