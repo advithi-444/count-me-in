@@ -2,10 +2,10 @@
 
 ## Where I am now
 
-- **Last finished task:** 3.4 Area pins, selected state, info card
-- **Next task:** 3.5 Neighbourhood pages. (3.2 is done later, together with 4.1.)
+- **Last finished task:** 3.5 Neighbourhood pages
+- **Next task:** 3.6 Check the info card never covers pins. (3.2 is done later, together with 4.1.)
 - **Pushed to GitHub:** nothing yet
-- **Last updated:** 16 December 2026
+- **Last updated:** 17 December 2026
 
 ### How to resume in a new chat
 
@@ -55,7 +55,7 @@ Paste these three things into the new chat:
 - [ ] 3.2 Mood picker (Dessert, Food, Party, Outdoors) and Surprise me. These go on the Places screen, as in the design.
 - [x] 3.3 Hand-drawn SVG map for each city
 - [x] 3.4 Area pins, selected state, info card
-- [ ] 3.5 Neighbourhood pages
+- [x] 3.5 Neighbourhood pages
 - [ ] 3.6 Check the info card never covers pins
 
 ### Phase 4: Places and Events
@@ -129,6 +129,8 @@ Paste these three things into the new chat:
 - The 2-box suggest form for now (6.7)
 - Who will give us the real places, events, photos and bus timings
 - Colour contrast (7.3): cream words on the rust tab button measure 3.94. The usual standard for small text is 4.5. Using the card colour for the words would give 4.61.
+- Area pages leave out events and workshops, as in the design (3.5). For example, Lalbagh has a pottery workshop, but its page only shows Food. Is that on purpose?
+- Colour contrast (7.3): the small cream count on the green Dessert tile measures about 3.5. The usual standard for small text is 4.5.
 - "This weekend" follows the real date, and "Time coming soon" replaces `[TIME]` (3.1). Both are small differences from the design.
 - Undo on short messages (1.7). The PRD asks for it, but the design does not show it. It uses the style of the design's "View plan" button.
 - Who will check the holiday dates and the helpline numbers before launch. Both are copied from the design and not checked yet.
@@ -155,7 +157,10 @@ Earlier notes:
 - The starter's automatic dark mode was removed. Day and night mode is task 7.1 and needs teammate approval.
 - The phone frame is `src/components/AppShell.tsx`. It includes the paper texture and grain from the design.
 - The Home screen is built. The maps are in `src/components/map/`, and their tint follows the clock, as in the design. Events, Places, Calendar and Bus are still placeholders.
-- Area pages are simple placeholders until 3.5. The "page not found" screen is still the plain Next.js one (7.5).
+- Area pages are built (3.5). Their tiles open Places with the area and category in the link, such as `/places?area=mangalore-kadri&category=food`. Places starts using them in 4.1 and 4.4.
+- Changing city on an area page goes back to Home, as in the design. Opening an area link moves the city switch to that area's city (our addition).
+- `/suggest` is a placeholder page until the form is built (6.7).
+- The "page not found" screen is still the plain Next.js one (7.5).
 - "This weekend" uses the real date, and hides when there are no events. Event cards say "Time coming soon" until we have real times.
 - The tab bar is `src/components/TabBar.tsx`. The number badge on Calendar comes with the day plan (5.1).
 - The top bar is `src/components/TopBar.tsx`. Passport and The Local are placeholder pages. The number on the heart comes with saved items (4.8).

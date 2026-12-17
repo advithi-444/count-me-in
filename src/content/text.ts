@@ -40,6 +40,12 @@ export const mapText = {
   fromCampus: (minutes: number) => `About ${minutes} min from campus`,
 };
 
+// Words on the area pages
+export const areaText = {
+  listings: (count: number) => `${count} ${count === 1 ? "listing" : "listings"}`,
+  suggest: (area: string) => `Suggest a place in ${area}`,
+};
+
 // Names written on the maps
 export const mapNames = {
   highway: "NH 66",

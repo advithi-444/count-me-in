@@ -12,6 +12,7 @@ const COLOURS = {
 const SIZES = {
   normal: "px-inner text-button",
   small: "px-2 text-small", // for buttons inside place cards
+  back: "px-inner text-small", // for the "← Back" button at the top of a page
 };
 
 type Look = {

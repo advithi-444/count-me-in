@@ -44,6 +44,12 @@
   --text-date--line-height: 1;
   --text-hand: 24px; /* handwritten notes */
   --text-hand--line-height: 1.15;
+  --text-hand-big: 26px; /* the handwritten line on area pages */
+  --text-hand-big--line-height: 1.15;
+  --text-tile: 25px; /* category tiles */
+  --text-tile--line-height: 1.5;
+  --text-tile-small: 21px; /* on narrow phones */
+  --text-tile-small--line-height: 1.5;
   --text-heading: 24px; /* card headings */
   --text-heading--line-height: 1.1;
   --text-map-note: 22px; /* the line under the map */
@@ -89,6 +95,9 @@
   --spacing-toast-button: 30px;
   --spacing-stamp: 54px; /* postage stamp on the map frame */
   --spacing-emblem: 58px; /* star on the passport */
+  --spacing-tile: 76px; /* smallest height of a category tile */
+  --spacing-tile-gap: 12px;
+  --spacing-tile-gap-small: 10px; /* on narrow phones */
   --spacing-badge: 32px; /* round badge beside event names */
   --spacing-page-top: 18px; /* above the first item on a page */
   --spacing-page-bottom: 96px; /* below the last item, so the tab bar never covers it */

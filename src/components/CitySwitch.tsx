@@ -1,10 +1,19 @@
 "use client";
 
+import { usePathname, useRouter } from "next/navigation";
 import { cities, topBar, type City } from "@/content/text";
 import { useCity } from "@/lib/storage";
 
 export function CitySwitch() {
   const { city, setCity } = useCity();
+  const router = useRouter();
+  const onAreaPage = usePathname().startsWith("/areas/");
+
+  // An area belongs to one city, so from its page the switch goes back to the map
+  function choose(id: City) {
+    setCity(id);
+    if (onAreaPage) router.push("/");
+  }
 
   return (
     <div
@@ -19,7 +28,7 @@ export function CitySwitch() {
             key={id}
             type="button"
             aria-pressed={chosen}
-            onClick={() => setCity(id)}
+            onClick={() => choose(id)}
             className={`min-h-tap-small flex-1 cursor-pointer px-0.5 text-button-small font-bold tracking-button-small uppercase focus-visible:outline-3 focus-visible:-outline-offset-5 roomy:px-1.5 roomy:text-button roomy:tracking-button ${chosen ? "bg-gold text-ink focus-visible:outline-ink" : "text-paper focus-visible:outline-gold"}`}
           >
             {cities[id]}
