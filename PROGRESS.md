@@ -62,7 +62,7 @@ Paste these three things into the new chat:
 
 - [x] 4.1 Places list and cards
 - [x] 4.2 Place detail (image, description, category, area, timings, Open in Google Maps, heart)
-- [ ] 4.3 Categories including PG rentals and hotels (**WAITING:** layout)
+- [ ] 4.3 Hotels and lodges category (**WAITING:** layout)
 - [ ] 4.4 Filters (area, category, Open now, Tonight, This weekend, under ₹200, veg friendly, wifi and study, good for groups) and Clear filters
 - [ ] 4.5 Search
 - [ ] 4.6 Events list (Events, Party, Workshops) and cards
@@ -113,7 +113,7 @@ Paste these three things into the new chat:
 
 **Needs a design**
 
-- PG rentals, and hotels and lodges (4.3)
+- Hotels and lodges (4.3)
 - Watermark on the shared postcard (5.4)
 - Invite envelope card (5.8)
 - Bill splitting screen (6.5)
@@ -124,10 +124,10 @@ Paste these three things into the new chat:
 - Day and night mode (7.1)
 - Sharing the day plan as a postcard picture (5.5). The design shares text only. We build text sharing first and add the picture if they approve.
 - How the auto itinerary should work (5.7)
-- The look of the place pages, which are built now (4.2), and of the event pages (4.7). Neither is in the design.
+- The look of the event pages (4.7). They are not in the design.
 - Keeping the design's tabs and areas instead of the PRD's
 - The 2-box suggest form for now (6.7)
-- Who will give us the real places, events, photos, descriptions, opening hours and bus timings
+- Who will give us the real places, events and bus timings
 - Colour contrast (7.3): cream words on the rust tab button measure 3.94. The usual standard for small text is 4.5. Using the card colour for the words would give 4.61.
 - Area pages leave out events and workshops, as in the design (3.5). For example, Lalbagh has a pottery workshop, but its page only shows Food. Is that on purpose?
 - Colour contrast (7.3): the small cream count on the green Dessert tile measures about 3.5. The usual standard for small text is 4.5.
@@ -143,6 +143,12 @@ Paste these three things into the new chat:
 ---
 
 ## Notes and decisions
+
+Decided on 17 December 2026:
+
+- PG rentals are not in this version. They are on the later list in `DECISIONS.md`. The PRD (v2) still lists them as a must-have (R7), so skip that in 8.4. Hotels and lodges stay.
+- The look of the place pages (4.2) is fine.
+- Opening hours, descriptions, photos and other place details will be collected and added through the backend.
 
 Decided on 16 December 2026:
 

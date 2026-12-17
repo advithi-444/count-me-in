@@ -1,7 +1,7 @@
 import type { Category, Tag } from "../types";
 
 // Copied from design-reference/Count_Me_In_calendar_v37.html.
-// PG rentals, and hotels and lodges, are waiting for a design.
+// Hotels and lodges are waiting for a layout.
 export const categories: Category[] = [
   { id: "food", name: "Food" },
   { id: "dessert", name: "Dessert" },

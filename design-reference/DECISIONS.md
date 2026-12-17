@@ -37,12 +37,11 @@ Malpe is not an area, but Malpe Beach stays in Places.
 
 Do not build these until the teammate has designed them:
 
-1. PG rentals
-2. Hotels and lodges
-3. Watermark on the shared postcard
-4. Invite envelope card
-5. Day and night mode
-6. Bill splitting screen (the PRD says it is in v37, but no screen shows it)
+1. Hotels and lodges
+2. Watermark on the shared postcard
+3. Invite envelope card
+4. Day and night mode
+5. Bill splitting screen (the PRD says it is in v37, but no screen shows it)
 
 ---
 
@@ -50,6 +49,7 @@ Do not build these until the teammate has designed them:
 
 Ideas we are not doing now:
 
+- PG rentals. Moved here on 17 December 2026. The PRD has them as a must-have.
 - A "Count me in" button for events. The design has an "I'm going" tick but no button for it.
 - "Surprise me" follows the chosen mood and filters.
 - Saved spots show the selected city only, and tapping a name opens the place.
@@ -61,7 +61,7 @@ Ideas we are not doing now:
 
 ## 4. Questions for the teammate
 
-1. Can you design the six items in section 2?
+1. Can you design the five items in section 2?
 2. Are you OK with the simple place and event pages in your card style?
 3. Are you OK with keeping the design's bottom tabs instead of the PRD's Plan and More?
 4. Are you OK with using the design's areas, without Malpe?
