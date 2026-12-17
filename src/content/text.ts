@@ -46,6 +46,41 @@ export const areaText = {
   suggest: (area: string) => `Suggest a place in ${area}`,
 };
 
+// The four moods on Places, in the design's order
+export const moods = {
+  dessert: "Dessert spot",
+  food: "Food",
+  party: "Party",
+  outdoors: "Outdoors",
+};
+export type Mood = keyof typeof moods;
+
+// Words on the Places screen and its cards
+export const placeText = {
+  backTo: (area: string) => `Back to ${area}`,
+  results: (mood: string, count: number) =>
+    `${mood} · ${count} ${count === 1 ? "place" : "places"}`,
+  cheap: "₹",
+  notCheap: "₹₹",
+  samplePicture: "Sample picture",
+  // The big word on a card that has no picture yet
+  pictureWords: {
+    food: "Food",
+    dessert: "Sweet",
+    workshops: "Make",
+    outdoors: "",
+    party: "",
+    events: "",
+  },
+  // Made-up labels from the design. Replace them before launch.
+  labels: {
+    outdoors: "Student pick (sample)",
+    late: "Late-night (sample)",
+    other: "New this week (sample)",
+  },
+  notVerified: "Not verified yet",
+};
+
 // Names written on the maps
 export const mapNames = {
   highway: "NH 66",
@@ -169,6 +204,8 @@ export const headings = {
 // Words on buttons that appear on more than one screen
 export const buttons = {
   addToDay: "Add to my day",
+  addedUndo: "Added, undo",
+  dayFull: "Day is full",
   addToCalendar: "Add to calendar",
   openInMaps: "Open in Maps",
   seeArea: "See what’s here",

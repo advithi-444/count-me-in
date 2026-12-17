@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 3.6 Check the info card never covers pins
-- **Next task:** 4.1 Places list and cards, together with 3.2 Mood picker and Surprise me
+- **Last finished task:** 4.1 Places list and cards
+- **Next task:** 3.2 Mood picker and Surprise me
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 17 December 2026
 
@@ -60,7 +60,7 @@ Paste these three things into the new chat:
 
 ### Phase 4: Places and Events
 
-- [ ] 4.1 Places list and cards
+- [x] 4.1 Places list and cards
 - [ ] 4.2 Place detail (image, description, category, area, timings, Open in Google Maps, heart)
 - [ ] 4.3 Categories including PG rentals and hotels (**WAITING:** layout)
 - [ ] 4.4 Filters (area, category, Open now, Tonight, This weekend, under ₹200, veg friendly, wifi and study, good for groups) and Clear filters
@@ -73,7 +73,7 @@ Paste these three things into the new chat:
 ### Phase 5: Plan and share
 
 - [ ] 5.1 Day plan inside the Calendar tab: add/remove stops, max 4, day-full message, Undo
-- [ ] 5.2 Add to my day buttons on cards
+- [x] 5.2 Add to my day buttons on cards (built with 4.1)
 - [ ] 5.3 Postcard view (order, edit, reorder)
 - [ ] 5.4 Watermark (**WAITING:** design)
 - [ ] 5.5 Share the day plan as text to WhatsApp, with copy as the fallback. Build this first. (Postcard picture **WAITING:** teammate approval)
@@ -131,6 +131,9 @@ Paste these three things into the new chat:
 - Colour contrast (7.3): cream words on the rust tab button measure 3.94. The usual standard for small text is 4.5. Using the card colour for the words would give 4.61.
 - Area pages leave out events and workshops, as in the design (3.5). For example, Lalbagh has a pottery workshop, but its page only shows Food. Is that on purpose?
 - Colour contrast (7.3): the small cream count on the green Dessert tile measures about 3.5. The usual standard for small text is 4.5.
+- Can the design's two sample pictures (beach and crowd) be used in the public app? (4.1)
+- Price signs are a guess, as in the design: ₹ if a place is tagged "under ₹200", ₹₹ for the rest. Can we get real prices? (4.1)
+- "Not verified yet" replaces "Last verified [DATE]" on place cards (4.1).
 - "This weekend" follows the real date, and "Time coming soon" replaces `[TIME]` (3.1). Both are small differences from the design.
 - Undo on short messages (1.7). The PRD asks for it, but the design does not show it. It uses the style of the design's "View plan" button.
 - Who will check the holiday dates and the helpline numbers before launch. Both are copied from the design and not checked yet.
@@ -156,9 +159,10 @@ Earlier notes:
 - On 15 December 2026 I chose to keep those decisions where my task list was different. This changed the wording of 1.5, 3.2, 4.7, 5.1, 5.5, 6.1 and 6.5.
 - The starter's automatic dark mode was removed. Day and night mode is task 7.1 and needs teammate approval.
 - The phone frame is `src/components/AppShell.tsx`. It includes the paper texture and grain from the design.
-- The Home screen is built. The maps are in `src/components/map/`, and their tint follows the clock, as in the design. Events, Places, Calendar and Bus are still placeholders.
-- Area pages are built (3.5). Their tiles open Places with the area and category in the link, such as `/places?area=mangalore-kadri&category=food`. Places starts using them in 4.1 and 4.4.
+- The Home screen is built. The maps are in `src/components/map/`, and their tint follows the clock, as in the design. Events, Calendar and Bus are still placeholders.
+- Area pages are built (3.5). Their tiles open Places with the area and category in the link, such as `/places?area=mangalore-kadri&category=food`. Places reads them from the link.
 - Changing city on an area page goes back to Home, as in the design. Opening an area link moves the city switch to that area's city (our addition).
+- Place cards do not have "I've been here" (6.4) or the "⋯" menu (6.7) yet. The labels on them, such as "New this week (sample)", are made up. They are in `src/content/text.ts`.
 - `/suggest` is a placeholder page until the form is built (6.7).
 - The "page not found" screen is still the plain Next.js one (7.5).
 - "This weekend" uses the real date, and hides when there are no events. Event cards say "Time coming soon" until we have real times.

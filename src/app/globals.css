@@ -46,6 +46,9 @@
   --text-hand--line-height: 1.15;
   --text-hand-big: 26px; /* the handwritten line on area pages */
   --text-hand-big--line-height: 1.15;
+  --text-note: 22px; /* the handwritten line on place cards */
+  --text-note--line-height: 1.25;
+  --text-picture: 44px; /* the big word on a card with no picture */
   --text-tile: 25px; /* category tiles */
   --text-tile--line-height: 1.5;
   --text-tile-small: 21px; /* on narrow phones */
@@ -95,6 +98,10 @@
   --spacing-toast-button: 30px;
   --spacing-stamp: 54px; /* postage stamp on the map frame */
   --spacing-emblem: 58px; /* star on the passport */
+  --spacing-top-bar: 62px; /* height of the top bar */
+  --spacing-top-bar-small: 56px; /* on narrow phones */
+  --spacing-bar-button: 32px; /* Clear button on the filter strip */
+  --spacing-picture: 170px; /* height of the picture on a place card */
   --spacing-tile: 76px; /* smallest height of a category tile */
   --spacing-tile-gap: 12px;
   --spacing-tile-gap-small: 10px; /* on narrow phones */
@@ -119,6 +126,7 @@
   --shadow-badge:
     0 0 0 2px var(--color-card), 2px 3px 0 2px rgba(51, 35, 26, 0.3);
   --drop-shadow-stamp: 1px 2px 0 rgba(51, 35, 26, 0.35);
+  --text-shadow-picture: 3px 3px 0 var(--color-ink);
   --text-shadow-title: 2px 2px 0 var(--color-gold);
   --text-shadow-cover: 1px 1px 0 rgba(0, 0, 0, 0.35);
 
@@ -182,6 +190,22 @@ body {
       0 / 20px 30px repeat-x,
     var(--color-ink);
   box-shadow: 0 3px 0 rgba(51, 35, 26, 0.25);
+}
+
+/* A strip of gold tape holding a place card */
+@utility tape {
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: -11px;
+    left: calc(50% - 38px);
+    width: 76px;
+    height: 22px;
+    background: color-mix(in srgb, var(--color-gold) 70%, transparent);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    transform: rotate(-3deg);
+  }
 }
 
 /* The light dashes above and below the map */

@@ -7,12 +7,15 @@ import { useCity } from "@/lib/storage";
 export function CitySwitch() {
   const { city, setCity } = useCity();
   const router = useRouter();
-  const onAreaPage = usePathname().startsWith("/areas/");
+  const pathname = usePathname();
 
-  // An area belongs to one city, so from its page the switch goes back to the map
+  // An area belongs to one city, so from its page the switch goes back to the map.
+  // On Places, it clears the filters, which may name an area.
   function choose(id: City) {
     setCity(id);
-    if (onAreaPage) router.push("/");
+    if (pathname.startsWith("/areas/")) router.push("/");
+    if (pathname === "/places")
+      window.history.replaceState(null, "", "/places");
   }
 
   return (
