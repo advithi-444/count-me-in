@@ -34,13 +34,58 @@
   --color-tomato: #af453d; /* small red drawings */
   --color-shell: rgba(220, 211, 189, 0.55); /* see-through paper inside the phone frame */
 
+  /* The maps. These are the sunrise colours: map-sunset and map-night, below, change them. */
+  --color-map-land: #f2e8cb; /* the land fades from this... */
+  --color-map-land-far: #add1a4; /* ...to this */
+  --color-map-sand: #e3c68f;
+  --color-map-sea: #2e8c86;
+  --color-map-shallow: #94d1c2;
+  --color-map-park: #b4c593;
+  --color-map-highway: #d9995f;
+  --color-map-road: #fbf7ec;
+  --color-map-line: #3a2e24; /* dark edges */
+  --color-map-pin: #b4463b;
+  --color-map-words: #3a2e24; /* names on the land */
+  --color-map-outline: #f2e8cb; /* around those names */
+  --color-map-river-name: #2e8c86;
+  --color-map-road-name: rgba(28, 27, 25, 0.85);
+  --color-map-focus: #04424f; /* ring around a pin when using a keyboard */
+
+  /* The same at every time of day */
+  --color-map-foam: #fbf5e6; /* ripples, names on the water */
+  --color-map-light: #fff7e0; /* "Arabian Sea" */
+  --color-map-bridge: #c9b48a;
+  --color-map-shade: #33231a; /* shadows under trees */
+  --color-map-trunk: #8a6440;
+  --color-map-bark: #4a3220;
+  --color-map-branch: #6b4a2e;
+  --color-map-coconut: #7a5a2e;
+  --color-map-coconut-light: #9a7436;
+  --color-map-leaf-dark: #2f5e38;
+  --color-map-leaf: #48803f;
+  --color-map-leaf-light: #6fa04c;
+  --color-map-leaf-bright: #9cc065;
+  --color-map-palm-dark: #3f7443;
+  --color-map-palm: #4c8a4a;
+  --color-map-palm-light: #5c9a50;
+
+  /* The light on the maps */
+  --color-map-sunrise-wash: #e7b3a6;
+  --color-map-sunrise-glow: #f6d57e;
+  --color-map-sunrise-sun: #f4d488;
+  --color-map-sunset-wash: #c9807a;
+  --color-map-sunset-sun: #e08a55;
+  --color-map-sunset-glow: #efc184;
+  --color-map-moon: #fff4c2;
+  --color-map-moon-glow: #bfd8ff;
+  --color-map-crater: #e8d99b;
+  --color-map-star: #ffffff;
+  --color-map-lamp: #fff2b8;
+  --color-map-lamp-glow: #ebcf8e;
+  --color-map-firefly: #f6ffb8;
+  --color-map-firefly-glow: #e3edb0;
+
   /* Old colours from design v37. Do not use them for anything new. */
-  --color-teal: #1f5c57; /* sea on the map, until R3 */
-  --color-pink: #d9808a; /* map, until R3 */
-  --color-green: #4e8265; /* map, until R3 */
-  --color-sand: #e9cb84; /* map, until R3 */
-  --color-park: #a9b98b; /* map, until R3 */
-  --color-night: #16233f; /* map, until R3 */
   --color-passport: #4b3123; /* passport cover, light end, until R5 */
   --color-passport-dark: #2a1a12; /* passport cover, dark end, until R5 */
 
@@ -64,8 +109,6 @@
   --text-tile-small--line-height: 1.5;
   --text-heading: 24px; /* card headings */
   --text-heading--line-height: 1.1;
-  --text-map-note: 22px; /* the line under the map */
-  --text-map-note--line-height: 1;
   --text-name: 22px; /* event names */
   --text-name--line-height: 1.1;
   --text-body: 18px; /* normal text */
@@ -179,6 +222,15 @@
     }
   }
 
+  /* Stars, lamps on the water, and the glow around the sun and moon */
+  --animate-twinkle: twinkle 2.6s ease-in-out infinite;
+  --animate-glow: twinkle 5s ease-in-out infinite;
+  @keyframes twinkle {
+    50% {
+      opacity: 0.45;
+    }
+  }
+
   /* Pop-ups slide up from the bottom */
   --animate-sheet-up: sheet-up 0.35s ease-out;
   @keyframes sheet-up {
@@ -193,6 +245,8 @@
   --font-sans: var(--font-barlow-condensed), sans-serif; /* normal text */
   --font-poster: var(--font-anton), var(--font-barlow-condensed), sans-serif; /* headings */
   --font-hand: var(--font-caveat), cursive; /* handwriting */
+  --font-phone:
+    system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* area names on the maps */
   --font-typewriter:
     var(--font-special-elite), "Courier New", monospace; /* subtitles, badges */
 }
@@ -301,13 +355,56 @@ body {
   );
 }
 
-/* Keeps the map drawings in their old colours until they are redrawn (R3) */
-@utility old-map-colours {
-  --color-ink: #33231a;
-  --color-paper: #efe3c8;
-  --color-card: #fbf5e6;
-  --color-rust: #b5521b;
-  --color-gold: #e0a12e;
+/* The map at sunset */
+@utility map-sunset {
+  --color-map-land: #ebd3b4;
+  --color-map-land-far: #cdaf8c;
+  --color-map-sand: #d9ac7e;
+  --color-map-sea: #2f6b75;
+  --color-map-shallow: #86afa6;
+  --color-map-park: #a9a174;
+  --color-map-highway: #c57558;
+  --color-map-road: #f8eedd;
+  --color-map-line: #3a2a2c;
+  --color-map-pin: #a8414a;
+  --color-map-words: #3a2a2c;
+  --color-map-outline: #ebd3b4;
+  --color-map-river-name: #2f6b75;
+  --map-leaves: sepia(0.3) saturate(0.8);
+}
+
+/* The map at night */
+@utility map-night {
+  --color-map-land: #3f6b73;
+  --color-map-land-far: #35776a;
+  --color-map-sand: #94a2b5;
+  --color-map-sea: #10434f;
+  --color-map-shallow: #23807e;
+  --color-map-park: #4d766c;
+  --color-map-highway: #d9b26f;
+  --color-map-road: #d3dce6;
+  --color-map-line: #1d2436;
+  --color-map-pin: #cf6470;
+  --color-map-words: #fff7e0;
+  --color-map-outline: #1d2436;
+  --color-map-river-name: #bfe0ff;
+  --color-map-road-name: #fff7e0;
+  --color-map-focus: #fff7e0; /* our change: the design's dark ring is hard to see at night */
+  --map-leaves: saturate(0.7) hue-rotate(25deg);
+}
+
+/* Trees change a little with the light */
+@utility map-trees {
+  filter: var(--map-leaves, saturate(0.8));
+}
+
+/* The railway in the colour key */
+@utility map-key-railway {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-map-shade) 0 2px,
+    transparent 2px 5px
+  );
 }
 
 /* The light dashes above and below the map */

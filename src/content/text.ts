@@ -33,11 +33,27 @@ export const mapFrame = {
 // Words around the map
 export const mapText = {
   label: (city: string) => `Map of ${city} areas. Not to scale.`, // read aloud
-  day: "Daytime on the map",
-  evening: "Evening on the map",
-  night: "Night on the map",
+  times: "Time of day on the map", // read aloud, not shown
   tapPin: "Tap a pin to see what’s here",
   fromCampus: (minutes: number) => `About ${minutes} min from campus`,
+};
+
+// The buttons under the map
+export const mapTimes = {
+  sunrise: "Sunrise",
+  sunset: "Sunset",
+  night: "Night",
+};
+
+// What the colours on the map mean
+export const mapKey = {
+  pin: "Tap an area",
+  water: "Water",
+  shore: "Shore",
+  trees: "Trees",
+  mainRoad: "Main road",
+  road: "Road",
+  railway: "Railway",
 };
 
 // Words on the area pages

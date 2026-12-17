@@ -1,22 +1,19 @@
 import type { KeyboardEvent } from "react";
 import type { Area } from "@/data";
 
-// The pink star behind a chosen pin: 8 points, around the middle of the pin's head
+// The red star behind a chosen pin: 8 points, around the middle of the pin's head
 const STAR = Array.from({ length: 16 }, (_, i) => {
   const angle = (Math.PI * i) / 8 - Math.PI / 2;
   const radius = i % 2 ? 14 : 22;
   return `${(radius * Math.cos(angle)).toFixed(1)},${(-24 + radius * Math.sin(angle)).toFixed(1)}`;
 }).join(" ");
 
-// Each label leans a little differently, as if stuck on by hand
-const TILTS = [-2.5, 2, -1.5, 2.5, -2];
-
 // The numbers here are copied from the design file
 function layout(area: Area, chosen: boolean) {
   const { x, y, label } = area.pin;
   const scale = chosen ? 1.28 : 1;
-  const fontSize = chosen ? 19 : 16;
-  const width = Math.round(area.name.length * (chosen ? 7.4 : 6.4) + 28);
+  const fontSize = chosen ? 14 : 12.5;
+  const width = Math.round(area.name.length * (chosen ? 7.7 : 6.9) + 28);
   const height = chosen ? 27 : 23;
   const headY = y - 24 * scale;
   const sideways = 14 * scale + width / 2 + 3;
@@ -33,19 +30,19 @@ function layout(area: Area, chosen: boolean) {
     height,
     headY,
     // Keep the label inside the map
-    labelX: Math.max(width / 2 + 6, Math.min(334 - width / 2, labelX)),
-    labelY: Math.max(height / 2 + 6, labelY),
+    labelX: Math.round(
+      Math.max(width / 2 + 6, Math.min(334 - width / 2, labelX)),
+    ),
+    labelY: Math.round(Math.max(height / 2 + 6, labelY)),
   };
 }
 
 // The pin and its label. The map draws the chosen one last, so nothing covers it.
 export function PinDrawing({
   area,
-  index,
   chosen,
 }: {
   area: Area;
-  index: number;
   chosen: boolean;
 }) {
   const { scale, fontSize, width, height, labelX, labelY } = layout(
@@ -78,17 +75,17 @@ export function PinDrawing({
           strokeLinejoin="round"
         >
           {chosen && (
-            <polygon points={STAR} className="fill-pink" strokeWidth="1.6" />
+            <polygon points={STAR} className="fill-rust" strokeWidth="1.6" />
           )}
           <path
             d="M0 0C-3 -8 -12 -13 -12 -24A12 12 0 1 1 12 -24C12 -13 3 -8 0 0Z"
-            className={chosen ? "fill-gold" : "fill-rust"}
+            className={chosen ? "fill-card" : "fill-map-pin"}
             strokeWidth="2.6"
           />
           <circle
             cy="-24"
             r="4.8"
-            className={chosen ? "fill-ink" : "fill-paper"}
+            className={chosen ? "fill-ink" : "fill-page"}
             strokeWidth="1.4"
           />
           <path
@@ -101,30 +98,29 @@ export function PinDrawing({
           />
         </g>
       </g>
-      <g
-        transform={`translate(${labelX} ${labelY}) rotate(${TILTS[index % TILTS.length]})`}
-      >
+      <g transform={`translate(${labelX} ${labelY})`}>
         <rect
           x={-width / 2 + 2.5}
           y={-height / 2 + 3}
           width={width}
           height={height}
-          rx="5"
+          rx={height / 2}
           className="fill-ink"
+          opacity=".22"
         />
         <rect
           x={-width / 2}
           y={-height / 2}
           width={width}
           height={height}
-          rx="5"
-          className={`stroke-ink ${chosen ? "fill-rust" : "fill-card"}`}
+          rx={height / 2}
+          className={`stroke-ink ${chosen ? "fill-map-pin" : "fill-card"}`}
           strokeWidth="2"
         />
         <circle
           cx={-width / 2 + 8}
           r="2.3"
-          className="fill-paper stroke-ink"
+          className="fill-page stroke-ink"
           strokeWidth="1.3"
         />
         <text
@@ -132,7 +128,7 @@ export function PinDrawing({
           y={fontSize * 0.34}
           textAnchor="middle"
           fontSize={fontSize}
-          className={`font-hand font-bold ${chosen ? "fill-card" : "fill-ink"}`}
+          className={`font-phone font-bold ${chosen ? "fill-card" : "fill-ink"}`}
         >
           {area.name}
         </text>
@@ -144,12 +140,10 @@ export function PinDrawing({
 // The part you tap: the pin's head and its label
 export function AreaPin({
   area,
-  index,
   chosen,
   onChoose,
 }: {
   area: Area;
-  index: number;
   chosen: boolean;
   onChoose: () => void;
 }) {
@@ -179,14 +173,14 @@ export function AreaPin({
         fill="transparent"
       />
       <circle cx={area.pin.x} cy={headY} r={24 * scale} fill="transparent" />
-      {!chosen && <PinDrawing area={area} index={index} chosen={false} />}
+      {!chosen && <PinDrawing area={area} chosen={false} />}
       {/* The dashed ring that shows where the keyboard is */}
       <circle
         cx={area.pin.x}
         cy={headY}
         r={chosen ? 33 : 19}
         fill="none"
-        className="stroke-teal opacity-0 group-focus-visible/pin:opacity-100"
+        className="stroke-map-focus opacity-0 group-focus-visible/pin:opacity-100"
         strokeWidth="3"
         strokeDasharray="4 3"
       />

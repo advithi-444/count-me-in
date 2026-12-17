@@ -26,12 +26,13 @@ export function useToday() {
   );
 }
 
-// The design's times: evening from 5 pm, night from 7:30 pm to 5:30 am
-function dayPart() {
-  const now = new Date();
-  const hour = now.getHours() + now.getMinutes() / 60;
-  if (hour >= 19.5 || hour < 5.5) return "night";
-  return hour >= 17 ? "evening" : "day";
+export type DayPart = "sunrise" | "sunset" | "night";
+
+// The design's times: sunrise from 5 am, sunset from 4 pm, night from 7 pm
+function dayPart(): DayPart {
+  const hour = new Date().getHours();
+  if (hour >= 19 || hour < 5) return "night";
+  return hour >= 16 ? "sunset" : "sunrise";
 }
 
 // The time of day on this phone. It is null until the page has loaded on the phone.

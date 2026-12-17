@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** R2 Buttons, city switch and filter rows
-- **Next task:** R3 Redraw both maps
+- **Last finished task:** R3 Redraw both maps
+- **Next task:** R4 Area info card as a computer window
 - **After R6:** 4.7 Event detail
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 17 December 2026
@@ -28,7 +28,7 @@ Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase
 
 - [x] R1 New colours everywhere, except inside the maps (R3) and on the passport cover (R5)
 - [x] R2 Buttons, city switch and filter rows. Keep our arrows and "This weekend".
-- [ ] R3 Redraw both maps, with the colour key and the Sunrise, Sunset and Night buttons
+- [x] R3 Redraw both maps, with the colour key and the Sunrise, Sunset and Night buttons
 - [ ] R4 Area info card as an old computer window, with an × to close it
 - [ ] R5 New passport cover on Home
 - [ ] R6 Check every finished screen against v63
@@ -132,7 +132,9 @@ Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase
 
 **Needs an answer or approval**
 
-- Day and night mode (7.1)
+- Day and night mode (7.1). Design v63 has it for the map only (R3). Should the rest of the app change too?
+- The map says "Sunrise" from 5 am to 4 pm, as in v63 (R3). Would "Day" be clearer?
+- At night, the ring around a pin (for people using a keyboard) is light instead of the design's dark one, which was hard to see (R3). Is that OK?
 - Sharing the day plan as a postcard picture (5.5). The design shares text only. We build text sharing first and add the picture if they approve.
 - How the auto itinerary should work (5.7)
 - The look of the event pages (4.7). They are not in the design.
@@ -167,7 +169,7 @@ These words are hard to read in design v63. Small text should score at least 4.5
 | Pale on gold | "Share with the gang", "Open passport" on the saved page | 1.55 | Not yet |
 | Pale on gold | Window title bars: area.exe, ticket.exe, options | 1.87 | Not yet |
 | Gold on pale | "Long weekend" line on the calendar ticket | 1.87 | Not yet |
-| Red on black | The chosen Sunrise, Sunset or Night button | 2.51 | Not yet |
+| Red on black | The chosen Sunrise, Sunset or Night button | 2.51 | Yes |
 | Red on grey | Sunday numbers in the calendar | 3.81 to 4.09 | Not yet |
 
 ---
@@ -177,9 +179,9 @@ These words are hard to read in design v63. Small text should score at least 4.5
 Decided on 17 December 2026:
 
 - Design v63 is the main design. Its screens, places, events and bus times are the same as in v37. The look is different.
-- The maps still use the old v37 colours until R3. The class `old-map-colours` in `globals.css` keeps them. Remove it in R3.
+- The maps are redrawn (R3). They follow the clock: sunrise from 5 am, sunset from 4 pm, night from 7 pm. Someone can pick another time, and it lasts until they refresh. The colours are in `globals.css`: the normal set is sunrise, and `map-sunset` and `map-night` change it.
 - Buttons are raised or flat, as in v63 (R2). Use `raised` on `Button` or `buttonStyle()` for the raised ones. The Back button is 44px high, not 40 as in v63, so it is easier to tap.
-- The old colours left for R3 and R5 are in one group in `globals.css`. Delete each one when its task is done.
+- The last two old colours are for the passport cover. They are in `globals.css`. Delete them in R5.
 - The paper picture is off, as in v63. The file `public/paper.jpg` is still there but not used.
 - PG rentals are not in this version. They are on the later list in `DECISIONS.md`. The PRD (v2) still lists them as a must-have (R7), so skip that in 8.4.
 - Hotels and lodges are not in this version either (R8 in the PRD, so skip that in 8.4 too). A first version was built and taken out again. It is in the Git history, in commit `8c0b77c`, "Add hotels and lodges".
@@ -202,7 +204,7 @@ Earlier notes:
 - On 15 December 2026 I chose to keep those decisions where my task list was different. This changed the wording of 1.5, 3.2, 4.7, 5.1, 5.5, 6.1 and 6.5.
 - The starter's automatic dark mode was removed. Day and night mode is task 7.1 and needs teammate approval.
 - The phone frame is `src/components/AppShell.tsx`. It includes the grain from the design.
-- The Home screen is built. The maps are in `src/components/map/`, and their tint follows the clock, as in the design. Calendar and Bus are still placeholders.
+- The Home screen is built. The maps are in `src/components/map/`. Calendar and Bus are still placeholders.
 - Area pages are built (3.5). Their tiles open Places with the area and category in the link, such as `/places?area=mangalore-kadri&category=food&from=mangalore-kadri`. Places keeps all its filters in the link. `from` is the area page to go back to.
 - Changing city on an area page goes back to Home, as in the design. Opening an area link moves the city switch to that area's city (our addition).
 - Every place has a page, such as `/places/mangalore-kadri-park`. Tap the picture or name on a card to open it. No place has opening hours, a description or a real photo yet. Add `hours`, `description` or `photo` to the data and they show up by themselves.
