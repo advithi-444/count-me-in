@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense, type ReactNode } from "react";
+import { Suspense } from "react";
+import { AreaLink } from "@/components/AreaLink";
 import { BackButton } from "@/components/BackButton";
 import { Card } from "@/components/Card";
+import { Detail, DetailList } from "@/components/Detail";
 import { PlaceButtons } from "@/components/PlaceButtons";
 import { PlacePicture } from "@/components/PlacePicture";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -34,7 +35,7 @@ export async function generateMetadata({
 export default function PlacePage({ params }: PageProps<"/places/[id]">) {
   return (
     <>
-      <BackButton />
+      <BackButton fallback="/places" />
       {/* The page opens at once, and the place's details follow a moment later */}
       <Suspense>
         <PlaceDetails params={params} />
@@ -67,19 +68,13 @@ async function PlaceDetails({
       <div className="relative tape -rotate-[0.8deg]">
         <Card className="px-2.5 pt-2.5 pb-stack">
           <PlacePicture place={place} />
-          <dl className="mt-stack grid grid-cols-[auto_1fr] gap-x-stack gap-y-1.5">
+          <DetailList>
             <Detail name={placeText.details.category}>
               {categories.find(({ id }) => id === place.category)?.name}
             </Detail>
             {area && (
               <Detail name={placeText.details.area}>
-                {/* Taller than it looks, so it is easy to tap */}
-                <Link
-                  href={`/areas/${area.id}`}
-                  className="-my-2.5 inline-flex min-h-tap items-center underline underline-offset-3"
-                >
-                  {area.name}
-                </Link>
+                <AreaLink area={area} />
               </Detail>
             )}
             {minutes && (
@@ -96,7 +91,7 @@ async function PlaceDetails({
             <Detail name={placeText.details.hours}>
               {place.hours ?? placeText.hoursComing}
             </Detail>
-          </dl>
+          </DetailList>
           {place.description && <p className="mt-stack">{place.description}</p>}
           <div className="mt-stack">
             <PlaceButtons place={place} />
@@ -106,16 +101,6 @@ async function PlaceDetails({
           </p>
         </Card>
       </div>
-    </>
-  );
-}
-
-// One line of facts, such as "Area  Kadri"
-function Detail({ name, children }: { name: string; children: ReactNode }) {
-  return (
-    <>
-      <dt className="font-bold">{name}</dt>
-      <dd>{children}</dd>
     </>
   );
 }

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { buttonStyle } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { CategoryIcon } from "@/components/CategoryIcon";
@@ -26,8 +27,11 @@ export function EventCard({
         </p>
         <div>
           <h3 className="font-poster text-name tracking-title uppercase">
-            <CategoryIcon type={event.type} />
-            {event.name}
+            {/* The space around the name can be tapped too */}
+            <Link href={`/events/${event.id}`} className="-my-2.5 block py-2.5">
+              <CategoryIcon type={event.type} />
+              {event.name}
+            </Link>
           </h3>
           <p>
             {eventTypes[event.type]} · {areaName} ·{" "}

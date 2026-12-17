@@ -1,0 +1,14 @@
+import Link from "next/link";
+import type { Area } from "@/data";
+
+// An area's name in the facts. It is taller than it looks, so it is easy to tap.
+export function AreaLink({ area }: { area: Pick<Area, "id" | "name"> }) {
+  return (
+    <Link
+      href={`/areas/${area.id}`}
+      className="-my-2.5 inline-flex min-h-tap items-center underline underline-offset-3"
+    >
+      {area.name}
+    </Link>
+  );
+}

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function SuggestPage() {
   return (
     <>
-      <BackButton />
+      <BackButton fallback="/places" />
       <SectionHeading main title={headings.suggest.title} />
     </>
   );

@@ -65,6 +65,7 @@ export type CityEvent = {
   areaId: string;
   date: string; // year-month-day, such as 2026-12-18
   time?: string;
+  description?: string;
   isSample: boolean;
 };
 

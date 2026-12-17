@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** R6 Check every finished screen against v63. The redesign is done.
-- **Next task:** 4.7 Event detail
+- **Last finished task:** 4.7 Event pages
+- **Next task:** 4.8 Saved items and Saved view
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 17 December 2026
 
@@ -77,7 +77,7 @@ Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase
 - [x] 4.4 Filters (area, category, Open now, Tonight, under ₹200, veg friendly, wifi and study, good for groups) and Clear filters. "This weekend" is about events, so it comes with 4.6.
 - [x] 4.5 Search
 - [x] 4.6 Events list (Events, Party, Workshops) and cards, with a "This weekend" button
-- [ ] 4.7 Event detail with Add to Google Calendar ("Count me in" for events is on the later list)
+- [x] 4.7 Event detail with Add to Google Calendar ("Count me in" for events is on the later list)
 - [ ] 4.8 Saved items and Saved view
 - [ ] 4.9 Empty states
 
@@ -227,6 +227,7 @@ Earlier notes:
 - The pop-up is plain for now. The ticket look with the date comes with the calendar (6.3).
 - Pages ask for data with the functions in `src/data/index.ts`. The code check fails if a page opens the sample data directly.
 - Sample data is in `src/data/sample/`, copied from the design. 20 of the 30 places, all events and all bus timings are made up (`isSample: true`).
+- Event pages are `src/app/events/[id]/page.tsx` (4.7). Tap an event's name to open one. Open in Maps shows the event's area, because events have no exact address yet. When an event is over, "This event is over." takes the place of Add to calendar. Events can have a `description`, which stays hidden until the real data has one.
 - The sample events are on 18, 19 and 20 December 2026, so "This weekend" and the Events screen are empty after that. The Events screen hides events that are over.
 - To rename the app, change the two name lines at the top of `src/content/text.ts`.
 - When using the keyboard, the outline on the top bar and tab buttons is gold (dark brown on the chosen city). The design uses teal, which is too dark to see on the brown bar (add to the 7.3 list).

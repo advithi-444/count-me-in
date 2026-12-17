@@ -151,9 +151,27 @@ export const eventTypes = {
 export const eventText = {
   typeRow: "Types of event", // read aloud, not shown
   all: "All",
+  over: "This event is over.",
+  // The facts on an event's own page
+  details: {
+    date: "Date",
+    time: "Time",
+    type: "Type",
+    area: "Area",
+  },
 };
 
 export const dates = {
+  // Starts on Sunday, because that is how phones count the days
+  weekdays: [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+  ],
   shortMonths: [
     "Jan",
     "Feb",
