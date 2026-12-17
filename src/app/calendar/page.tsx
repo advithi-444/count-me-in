@@ -1,11 +1,9 @@
-import type { Metadata } from "next";
-import { app, tabs } from "@/content/text";
+import { tabs } from "@/content/text";
 import { getPlaces } from "@/data";
+import { pageInfo } from "@/lib/pageInfo";
 import { DayPostcard } from "./DayPostcard";
 
-export const metadata: Metadata = {
-  title: `${tabs.calendar} | ${app.name}`,
-};
+export const metadata = pageInfo(tabs.calendar);
 
 // The calendar itself comes above the postcard later (6.3)
 export default async function CalendarPage() {

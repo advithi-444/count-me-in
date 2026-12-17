@@ -9,7 +9,7 @@ import { PlaceButtons } from "@/components/PlaceButtons";
 import { PlacePicture } from "@/components/PlacePicture";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ShowCity } from "@/components/ShowCity";
-import { app, mapText, placeText } from "@/content/text";
+import { headings, mapText, placeText } from "@/content/text";
 import {
   getArea,
   getCategories,
@@ -17,6 +17,7 @@ import {
   getPlaces,
   getTags,
 } from "@/data";
+import { pageInfo } from "@/lib/pageInfo";
 import { priceSign } from "@/lib/places";
 
 // One page for every place in the data
@@ -28,7 +29,7 @@ export async function generateMetadata({
   params,
 }: PageProps<"/places/[id]">): Promise<Metadata> {
   const place = await getPlace((await params).id);
-  return { title: place ? `${place.name} | ${app.name}` : app.name };
+  return place ? pageInfo(place.name, place.note) : pageInfo(headings.notFound.title);
 }
 
 // Not in the design. It uses the place card's look until our teammate approves it.

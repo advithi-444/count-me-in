@@ -142,6 +142,9 @@ export function setCity(city: City) {
   update({ city });
 }
 
+// The city right now, for code that runs when someone taps. Screens use useCity().
+export const cityNow = () => getStored().city;
+
 export function useCity() {
   return { city: useStored().city, setCity };
 }

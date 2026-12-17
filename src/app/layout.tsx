@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from "next";
+import type { Viewport } from "next";
 import {
   Anton,
   Barlow_Condensed,
@@ -6,7 +6,7 @@ import {
   Special_Elite,
 } from "next/font/google";
 import { AppShell } from "@/components/AppShell";
-import { app } from "@/content/text";
+import { pageInfo } from "@/lib/pageInfo";
 import "./globals.css";
 
 // Big poster-style headings
@@ -37,10 +37,7 @@ const specialElite = Special_Elite({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: app.name,
-  description: app.description,
-};
+export const metadata = pageInfo();
 
 // Lets the app reach the edges of phones with a notch
 export const viewport: Viewport = {

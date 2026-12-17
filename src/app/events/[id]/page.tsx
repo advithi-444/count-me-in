@@ -9,9 +9,16 @@ import { EventButtons } from "@/components/EventButtons";
 import { PlacePicture } from "@/components/PlacePicture";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ShowCity } from "@/components/ShowCity";
-import { app, eventText, eventTypes, messages } from "@/content/text";
+import {
+  cities,
+  eventText,
+  eventTypes,
+  headings,
+  messages,
+} from "@/content/text";
 import { getArea, getEvent, getEvents } from "@/data";
 import { longDate } from "@/lib/dates";
+import { pageInfo } from "@/lib/pageInfo";
 
 // One page for every event in the data
 export async function generateStaticParams() {
@@ -22,7 +29,17 @@ export async function generateMetadata({
   params,
 }: PageProps<"/events/[id]">): Promise<Metadata> {
   const event = await getEvent((await params).id);
-  return { title: event ? `${event.name} | ${app.name}` : app.name };
+  if (!event) return pageInfo(headings.notFound.title);
+
+  const area = await getArea(event.areaId);
+  return pageInfo(
+    event.name,
+    eventText.preview(
+      eventTypes[event.type],
+      [area?.name, cities[event.city]].filter(Boolean).join(", "),
+      longDate(event.date),
+    ),
+  );
 }
 
 // Not in the design. It copies the place pages until our teammate approves it.

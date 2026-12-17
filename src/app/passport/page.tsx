@@ -1,9 +1,7 @@
-import type { Metadata } from "next";
-import { app, headings } from "@/content/text";
+import { headings } from "@/content/text";
+import { pageInfo } from "@/lib/pageInfo";
 
-export const metadata: Metadata = {
-  title: `${headings.passport.title} | ${app.name}`,
-};
+export const metadata = pageInfo(headings.passport.title);
 
 // Temporary page, so the button has somewhere to go. The real screen comes later.
 export default function PassportPage() {

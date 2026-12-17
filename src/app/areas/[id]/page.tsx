@@ -6,9 +6,10 @@ import { buttonStyle } from "@/components/Button";
 import { CategoryTiles, tilesFor } from "@/components/CategoryTiles";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ShowCity } from "@/components/ShowCity";
-import { app, areaText, buttons, headings } from "@/content/text";
+import { areaText, buttons, headings } from "@/content/text";
 import { getArea, getAreas, getCategories, getPlaces } from "@/data";
 import { googleMapsLink } from "@/lib/links";
+import { pageInfo } from "@/lib/pageInfo";
 
 // One page for every area in the data
 export async function generateStaticParams() {
@@ -19,7 +20,7 @@ export async function generateMetadata({
   params,
 }: PageProps<"/areas/[id]">): Promise<Metadata> {
   const area = await getArea((await params).id);
-  return { title: area ? `${area.name} | ${app.name}` : app.name };
+  return area ? pageInfo(area.name, area.vibe) : pageInfo(headings.notFound.title);
 }
 
 // The page behind "See what's here" on the Home map

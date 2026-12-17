@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 5.5 Share the day plan as text
-- **Next task:** 5.6 Shareable page links (5.3 waits for my teammate)
+- **Last finished task:** 5.6 Shareable page links
+- **Next task:** 6.2 Bus timings and last-bus helper (the rest of Phase 5 waits for my teammate)
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 17 December 2026
 
@@ -88,7 +88,7 @@ Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase
 - [ ] 5.3 Postcard view (the order and Remove were built with 5.1. Reorder is **WAITING:** teammate)
 - [ ] 5.4 Watermark (**WAITING:** design)
 - [x] 5.5 Share the day plan as text: WhatsApp, Telegram, Copy invite and Google Calendar. (Sharing it as a postcard picture is still **WAITING:** teammate approval)
-- [ ] 5.6 Shareable page links
+- [x] 5.6 Shareable page links
 - [ ] 5.7 Auto itinerary (**WAITING:** ask teammate how it should work)
 - [ ] 5.8 Invite a friend card and Copy invite (**WAITING:** envelope design)
 
@@ -226,6 +226,8 @@ Earlier notes:
 - "This weekend" uses the real date, and hides when there are no events. Event cards say "Time coming soon" until we have real times.
 - The tab bar is `src/components/TabBar.tsx`. The number on Calendar is how many stops are in this city's day plan.
 - The day postcard is `src/app/calendar/DayPostcard.tsx` (5.1). The calendar goes above it later (6.3).
+- The browser tab name and the preview under a shared link come from `src/lib/pageInfo.ts` (5.6). Preview pictures need the app's real web address, so add them when it is online.
+- A Places link with filters but no area also names the city, such as `/places?category=food&city=manipal` (5.6). Links to the main screens open in the friend's own city.
 - Sharing is `src/app/calendar/SharePanel.tsx` (5.5). Every way of sharing uses the same message, with the times. Copy invite and Add to Google Calendar have their own rows, because in v63 they run off the edge of the phone. Copying only works on localhost or a secure (https) site.
 - The top bar is `src/components/TopBar.tsx`. Passport is a placeholder page. The number on the heart is `src/components/SavedCount.tsx`.
 - A wrong or old link shows `src/app/not-found.tsx` (4.9). Known quirk for 7.6: leaving a wrong place, area or event link logs a hidden browser message (React #419). It also did before 4.9, and the app works normally after it.

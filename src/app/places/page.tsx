@@ -1,6 +1,5 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
-import { app, tabs } from "@/content/text";
+import { headings, tabs } from "@/content/text";
 import {
   getAreas,
   getCategories,
@@ -8,11 +7,10 @@ import {
   getPlaces,
   getTags,
 } from "@/data";
+import { pageInfo } from "@/lib/pageInfo";
 import { PlacesFromLink, PlacesView } from "./PlacesView";
 
-export const metadata: Metadata = {
-  title: `${tabs.places} | ${app.name}`,
-};
+export const metadata = pageInfo(tabs.places, headings.places.subtitle);
 
 export default async function PlacesPage() {
   const [places, events, areas, categories, tags] = await Promise.all([

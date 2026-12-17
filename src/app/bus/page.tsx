@@ -1,9 +1,7 @@
-import type { Metadata } from "next";
-import { app, tabs } from "@/content/text";
+import { tabs } from "@/content/text";
+import { pageInfo } from "@/lib/pageInfo";
 
-export const metadata: Metadata = {
-  title: `${tabs.bus} | ${app.name}`,
-};
+export const metadata = pageInfo(tabs.bus);
 
 // Temporary page, so the tab has somewhere to go. The real screen comes later.
 export default function BusPage() {

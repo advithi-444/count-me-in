@@ -16,16 +16,18 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { ShowCity } from "@/components/ShowCity";
 import {
   buttons,
+  cities,
+  type City,
   eventTypes,
   headings,
   messages,
+  type Mood,
   moods,
   placeText,
-  type Mood,
 } from "@/content/text";
 import type { Area, Category, CityEvent, Place, Tag } from "@/data";
 import { isOpenAt } from "@/lib/places";
-import { useStored } from "@/lib/storage";
+import { cityNow, useStored } from "@/lib/storage";
 import { useHour, useToday } from "@/lib/today";
 
 type Data = {
@@ -40,9 +42,17 @@ type Data = {
   The filters live in the link, such as
   /places?area=mangalore-kadri&category=food&tags=open-late,under-200&now=yes
   so area pages can open this screen with them switched on.
-  "from" is the area page to go back to.
+  "from" is the area page to go back to. "city" is added when the link has
+  no area, so a friend who opens it sees the same city.
 */
-type FilterName = "area" | "category" | "tags" | "now" | "tonight" | "from";
+type FilterName =
+  | "area"
+  | "category"
+  | "tags"
+  | "now"
+  | "tonight"
+  | "from"
+  | "city";
 type Filters = Partial<Record<FilterName, string>>;
 
 const NAMES: FilterName[] = [
@@ -52,6 +62,7 @@ const NAMES: FilterName[] = [
   "now",
   "tonight",
   "from",
+  "city",
 ];
 
 function readFilters(params: URLSearchParams): Filters {
@@ -64,10 +75,12 @@ function readFilters(params: URLSearchParams): Filters {
 // itself, so two quick taps never undo each other.
 function change(makeChanges: (now: Filters) => Filters) {
   const now = readFilters(new URLSearchParams(window.location.search));
+  const next: Filters = { ...now, ...makeChanges(now), city: "" };
+  // An area already tells us the city
+  if (Object.values(next).some(Boolean) && !next.area && !next.from)
+    next.city = cityNow();
   const query = new URLSearchParams(
-    Object.entries({ ...now, ...makeChanges(now) }).filter(
-      ([, value]) => value,
-    ),
+    Object.entries(next).filter(([, value]) => value),
   )
     .toString()
     .replaceAll("%2C", ","); // keeps the link easy to read
@@ -130,7 +143,11 @@ export function PlacesView({
     ? (filters.category as Mood)
     : undefined;
 
-  const linkCity = (area ?? backTo)?.city;
+  const linkCity =
+    (area ?? backTo)?.city ??
+    (Object.hasOwn(cities, filters.city ?? "")
+      ? (filters.city as City)
+      : undefined);
   const city = linkCity ?? stored.city;
   const here = places.filter((place) => place.city === city);
   const areaName = (id: string | null) =>

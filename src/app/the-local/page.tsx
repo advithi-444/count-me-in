@@ -1,11 +1,9 @@
-import type { Metadata } from "next";
-import { app, headings } from "@/content/text";
+import { headings } from "@/content/text";
 import { getPlaces } from "@/data";
+import { pageInfo } from "@/lib/pageInfo";
 import { SavedView } from "./SavedView";
 
-export const metadata: Metadata = {
-  title: `${headings.saved.title} | ${app.name}`,
-};
+export const metadata = pageInfo(headings.saved.title);
 
 export default async function TheLocalPage() {
   const places = await getPlaces();

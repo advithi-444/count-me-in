@@ -1,11 +1,9 @@
-import type { Metadata } from "next";
-import { app, tabs } from "@/content/text";
+import { headings, tabs } from "@/content/text";
 import { getAreas, getEvents } from "@/data";
+import { pageInfo } from "@/lib/pageInfo";
 import { EventsView } from "./EventsView";
 
-export const metadata: Metadata = {
-  title: `${tabs.events} | ${app.name}`,
-};
+export const metadata = pageInfo(tabs.events, headings.events.subtitle);
 
 export default async function EventsPage() {
   const [events, areas] = await Promise.all([getEvents(), getAreas()]);

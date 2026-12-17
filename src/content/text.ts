@@ -192,6 +192,9 @@ export const eventText = {
   typeRow: "Types of event", // read aloud, not shown
   all: "All",
   over: "This event is over.",
+  // Shown under a shared link, such as "Party · MG Road, Mangalore · Saturday 19 Dec 2026"
+  preview: (type: string, where: string, date: string) =>
+    `${type} · ${where} · ${date}`,
   // The facts on an event's own page
   details: {
     date: "Date",
