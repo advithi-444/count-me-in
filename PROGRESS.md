@@ -2,9 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** R5 New passport cover on Home
-- **Next task:** R6 Check every finished screen against v63
-- **After R6:** 4.7 Event detail
+- **Last finished task:** R6 Check every finished screen against v63. The redesign is done.
+- **Next task:** 4.7 Event detail
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 17 December 2026
 
@@ -31,7 +30,7 @@ Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase
 - [x] R3 Redraw both maps, with the colour key and the Sunrise, Sunset and Night buttons
 - [x] R4 Area info card as an old computer window, with an × to close it
 - [x] R5 New passport cover on Home
-- [ ] R6 Check every finished screen against v63
+- [x] R6 Check every finished screen against v63
 
 ### Phase 0: Setup
 
@@ -101,7 +100,7 @@ Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase
 - [ ] 6.4 Passport stamps with Undo
 - [ ] 6.5 Bill splitting (**WAITING:** design)
 - [ ] 6.6 Emergency contacts and add-your-own
-- [ ] 6.7 Suggest a place form and Report outdated (frontend only, ends with "Sent for review")
+- [ ] 6.7 Suggest a place form, the "Missing a spot?" card at the end of Places, and Report outdated (frontend only, ends with "Sent for review")
 
 ### Phase 7: Polish and QA
 
@@ -183,6 +182,8 @@ Decided on 17 December 2026:
 - The maps are redrawn (R3). They follow the clock: sunrise from 5 am, sunset from 4 pm, night from 7 pm. Someone can pick another time, and it lasts until they refresh. The colours are in `globals.css`: the normal set is sunrise, and `map-sunset` and `map-night` change it.
 - Buttons are raised or flat, as in v63 (R2). Use `raised` on `Button` or `buttonStyle()` for the raised ones. The Back button is 44px high, not 40 as in v63, so it is easier to tap.
 - The title bar of the old computer windows is `src/components/WindowBar.tsx` (R4). Use it again for the calendar ticket (6.3) and the place menu (6.7).
+- Small differences from v63 that we keep (R6): the filter rows line up with the page edge instead of starting 16px further left, place names have a taller area to tap, and our own additions (arrows, "This weekend", "Time coming soon", "Not verified yet").
+- `scroll-padding` in `globals.css` keeps whatever the keyboard is on clear of the top and bottom bars (R6).
 - The passport cover is a picture, `public/passport-cover.jpg` (R5). The name "Count Me In" is part of it, so a new app name would need a new picture.
 - The paper picture is off, as in v63. The file `public/paper.jpg` is still there but not used.
 - PG rentals are not in this version. They are on the later list in `DECISIONS.md`. The PRD (v2) still lists them as a must-have (R7), so skip that in 8.4.

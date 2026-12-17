@@ -274,7 +274,7 @@ export function PlacesView({
           </ChipRow>
         </div>
         {/* Screen readers read the new number out loud */}
-        <div ref={results} role="status" className="scroll-mt-results">
+        <div ref={results} role="status">
           {mood ? (
             <h2 className="mt-stack mb-4.5 font-poster text-heading tracking-poster uppercase">
               {placeText.results(moods[mood], shown.length)}

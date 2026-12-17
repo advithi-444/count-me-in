@@ -20,7 +20,7 @@ const KEY: { id: keyof typeof mapKey; look: string; only?: City }[] = [
 // What the colours on the map mean. Only what that city's map shows.
 export function MapKey({ city }: { city: City }) {
   return (
-    <ul className="mt-2.5 flex flex-wrap justify-center gap-x-3 gap-y-1.5 text-small font-bold tracking-typed uppercase">
+    <ul className="mt-2.5 flex flex-wrap justify-center gap-x-3 gap-y-1.5 text-small leading-[1.2] font-bold tracking-typed uppercase">
       {KEY.filter(({ only }) => !only || only === city).map(({ id, look }) => (
         <li key={id} className="flex items-center gap-1.25">
           <span aria-hidden="true" className={`border-ink ${look}`} />

@@ -97,7 +97,7 @@ export function EventsView({
                 chosen={id === type}
                 onClick={() => change({ type: id })}
               >
-                <CategoryDrawing type={id} className="size-4.5" />
+                <CategoryDrawing type={id} className="mr-0.75 size-4.5" />
                 {eventTypes[id]}
               </Chip>
             ))}

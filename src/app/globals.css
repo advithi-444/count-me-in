@@ -117,6 +117,7 @@
   --text-toast: 14px; /* short messages */
   --text-small: 13px;
   --text-tiny: 12px; /* bottom tab names, small badges */
+  --text-mini: 11px; /* letters on the typewriter keys */
 
   /* Space between letters */
   --tracking-title: 0.04em;
@@ -149,7 +150,7 @@
   --spacing-stamp: 54px; /* postage stamp on the map frame */
   --spacing-top-bar: 62px; /* height of the top bar */
   --spacing-top-bar-small: 56px; /* on narrow phones */
-  --spacing-results: 112px; /* space kept above the results, for the top bar and filter strip */
+  --spacing-results: 112px; /* space kept at the top when scrolling, for the top bar and filter strip */
   --spacing-chip-edge: 60px; /* where the fade under an arrow ends */
   --spacing-bar-button: 32px; /* Clear button on the filter strip */
   --spacing-picture: 170px; /* height of the picture on a place card */
@@ -243,6 +244,15 @@
     system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* area names on the maps */
   --font-typewriter:
     var(--font-special-elite), "Courier New", monospace; /* subtitles, badges */
+}
+
+/* Keeps whatever we scroll to clear of the top bar, filter strip and tab bar.
+   It matters most when someone moves through the page with a keyboard. */
+html {
+  scroll-padding: calc(
+      var(--spacing-results) + env(safe-area-inset-top, 0px)
+    )
+    0 calc(var(--spacing-page-bottom) + env(safe-area-inset-bottom, 0px));
 }
 
 body {
