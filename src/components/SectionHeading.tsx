@@ -13,7 +13,7 @@ export function SectionHeading({
 
   return (
     <>
-      <Tag className="mb-3 font-poster text-title tracking-title uppercase text-shadow-title">
+      <Tag className="mb-3 font-poster text-title tracking-title zoomed:text-heading uppercase text-shadow-title">
         {title}
       </Tag>
       {subtitle && (

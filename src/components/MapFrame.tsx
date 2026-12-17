@@ -63,7 +63,7 @@ export function MapFrame({
 
   return (
     <div className={`relative mt-7.5 border-3 border-ink bg-card px-3.5 pt-4.5 pb-3 shadow-hard-rust ${className}`}>
-      <p className="absolute -top-6 left-18 z-4 -rotate-2 border-3 border-ink bg-rust px-3.5 py-0.5 font-poster text-name leading-normal tracking-poster text-paper uppercase">
+      <p className="absolute -top-6 left-18 zoomed:left-4 z-4 -rotate-2 border-3 border-ink bg-rust px-3.5 py-0.5 font-poster text-name leading-normal tracking-poster text-paper uppercase">
         {cities[city]}
       </p>
       <div

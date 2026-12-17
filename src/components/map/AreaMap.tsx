@@ -81,7 +81,7 @@ export function AreaMap({ areas }: { areas: Area[] }) {
               type="button"
               aria-pressed={on}
               onClick={() => setPicked(id)}
-              className={`min-h-tap flex-1 cursor-pointer border-b-5 px-1.5 text-button font-bold tracking-button uppercase motion-safe:active:translate-0.5 ${on ? "border-rust bg-ink text-rust" : "border-transparent"}`}
+              className={`min-h-tap flex-1 cursor-pointer border-b-5 px-1.5 text-button font-bold tracking-button zoomed:px-0 zoomed:text-tiny zoomed:tracking-normal uppercase motion-safe:active:translate-0.5 ${on ? "border-rust bg-ink text-rust" : "border-transparent"}`}
             >
               {mapTimes[id]}
             </button>

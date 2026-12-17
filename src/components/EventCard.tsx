@@ -10,9 +10,11 @@ import { googleCalendarLink } from "@/lib/links";
 export function EventCard({
   event,
   areaName,
+  heading: Heading = "h3",
 }: {
   event: CityEvent;
   areaName: string;
+  heading?: "h2" | "h3"; // h2 when the list has no heading of its own
 }) {
   const [, month, day] = event.date.split("-").map(Number);
 
@@ -26,14 +28,14 @@ export function EventCard({
           </span>
         </p>
         <div>
-          <h3 className="font-poster text-name tracking-title uppercase">
+          <Heading className="zoomed:text-ticket font-poster text-name tracking-title uppercase">
             {/* The space around the name can be tapped too */}
             <Link href={`/events/${event.id}`} className="-my-2.5 block py-2.5">
               <CategoryIcon type={event.type} />
               {event.name}
             </Link>
-          </h3>
-          <p>
+          </Heading>
+          <p className="zoomed:wrap-anywhere">
             {eventTypes[event.type]} · {areaName} ·{" "}
             {event.time ?? messages.timeComing}
           </p>

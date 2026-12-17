@@ -72,7 +72,7 @@ function TopLink({
 
 export function TopBar({ places }: { places: Pick<Place, "id" | "city">[] }) {
   return (
-    <header className="sticky top-[env(safe-area-inset-top,0px)] z-20 flex items-center gap-1.5 bg-ink px-2.5 py-1.5 text-paper roomy:gap-2.5 roomy:px-3.5 roomy:py-2">
+    <header className="sticky top-[env(safe-area-inset-top,0px)] z-20 flex items-center gap-1.5 bg-ink px-2.5 py-1.5 text-paper zoomed:flex-wrap roomy:gap-2.5 roomy:px-3.5 roomy:py-2">
       <Logo />
       <CitySwitch />
       <TopLink href="/passport" label={headings.passport.title}>

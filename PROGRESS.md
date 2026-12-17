@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 7.2 Check widths 360, 390, 412
-- **Next task:** 7.3 Accessibility check (the rest of Phases 5 and 6, and 7.1, wait for my teammate)
+- **Last finished task:** 7.3 Accessibility check and the colour list
+- **Next task:** 7.4 Check the colours, data and design tokens (the rest of Phases 5 and 6, and 7.1, wait for my teammate)
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 17 December 2026
 
@@ -106,7 +106,7 @@ Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase
 
 - [ ] 7.1 Day and night automatic (**WAITING:** teammate approval)
 - [x] 7.2 Check widths 360, 390, 412 (every screen, in both cities. Calendar days are 41 px wide at 360, because seven must fit. They are 72 px tall, so they are easy to tap)
-- [ ] 7.3 Accessibility check and the colour-tweak list for my teammate
+- [x] 7.3 Accessibility check and the colour-tweak list for my teammate
 - [ ] 7.4 Check: no hard-coded hex, no direct data imports, and the design tokens still match the design
 - [ ] 7.5 Empty, loading and error states
 - [ ] 7.6 Fix leftover issues, and delete the temporary page `src/app/pieces`
@@ -173,11 +173,16 @@ These words are hard to read in design v63. Small text should score at least 4.5
 | Pale on gold | FOOD, SWEET and MAKE pictures (a dark shadow helps) | 1.55 | Yes |
 | Black on red | Party tile on area pages | 2.51 | Yes |
 | Pale on gold | "Share with the gang", "Open passport" on the saved page | 1.55 | Yes |
-| Pale on gold | Window title bars: area.exe, ticket.exe, options | 1.87 | Yes, area.exe and ticket.exe |
+| Pale on gold | Window title bars: area.exe, ticket.exe, options | 1.87 | Yes |
 | Gold on pale | "Long weekend" line on the calendar ticket | 1.87 | Yes |
 | Red on black | The chosen Sunrise, Sunset or Night button | 2.51 | Yes |
 | Red on red | The number on the Calendar tab while that tab is open. The white digit is easy to read, but its red circle disappears. | 1 | Yes |
 | Red on grey | Sunday numbers in the calendar | 3.81 to 4.09 | Yes |
+| Red on grey | "leave?" on the calendar | 4.25 | Yes |
+| Gold on pale | Festival drawings on the calendar (pictures need 3) | 1.6 | Yes |
+| Brown-yellow on cream | Names on the third and ninth passport stamps, and others in that ink | 3.29 | Yes |
+| Orange on cream | Names on the sixth passport stamp, and others in that ink | 4.13 | Yes |
+| Faded on cream | Passport stamps you do not have yet | About 1.3 | Yes |
 
 ---
 
@@ -213,6 +218,7 @@ Earlier notes:
 - All decisions, and the "later" list, are in `design-reference/DECISIONS.md`. Main rule for now: follow the design.
 - On 15 December 2026 I chose to keep those decisions where my task list was different. This changed the wording of 1.5, 3.2, 4.7, 5.1, 5.5, 6.1 and 6.5.
 - The starter's automatic dark mode was removed. Day and night mode is task 7.1 and needs teammate approval.
+- When someone zooms in a lot, the screen acts like one narrower than 320 px. Classes that start with `zoomed:` are only for that (7.3), so normal phones keep the design's look.
 - The phone frame is `src/components/AppShell.tsx`. It includes the grain from the design.
 - The Home screen is built. The maps are in `src/components/map/`.
 - Area pages are built (3.5). Their tiles open Places with the area and category in the link, such as `/places?area=mangalore-kadri&category=food&from=mangalore-kadri`. Places keeps all its filters in the link. `from` is the area page to go back to.

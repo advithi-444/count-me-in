@@ -35,7 +35,7 @@ export function buttonStyle({
   full = false,
   raised = false,
 }: Look = {}) {
-  return `inline-flex min-h-tap cursor-pointer items-center justify-center gap-1.5 rounded-button border-2 font-bold tracking-button whitespace-nowrap uppercase ${raised ? "shadow-raised active:shadow-pressed motion-safe:active:translate-0.75" : "motion-safe:active:translate-0.5"} ${raised && colour === "plain" ? "bg-card" : ""} ${COLOURS[colour]} ${SIZES[size]} ${full ? "w-full" : ""}`;
+  return `inline-flex min-h-tap cursor-pointer items-center justify-center gap-1.5 rounded-button border-2 font-bold tracking-button whitespace-nowrap uppercase zoomed:text-center zoomed:whitespace-normal ${raised ? "shadow-raised active:shadow-pressed motion-safe:active:translate-0.75" : "motion-safe:active:translate-0.5"} ${raised && colour === "plain" ? "bg-card" : ""} ${COLOURS[colour]} ${SIZES[size]} ${full ? "w-full" : ""}`;
 }
 
 export function Button({

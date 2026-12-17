@@ -41,7 +41,7 @@ export function DayPostcard({
         className={`relative writing-lines -rotate-[0.5deg] border-8 border-gold bg-card p-4.5 shadow-hard-rust ${ready ? "" : "invisible"}`}
       >
         <PostageStamp />
-        <h3 className="pr-19 font-poster text-heading tracking-poster uppercase">
+        <h3 className="pr-19 zoomed:pt-18 zoomed:pr-0 font-poster text-heading tracking-poster uppercase">
           {planText.title(stops.length)}
         </h3>
         {stops.length > 0 ? (
@@ -49,16 +49,17 @@ export function DayPostcard({
             {stops.map(({ id, name }, index) => (
               <li
                 key={id}
-                className="grid grid-cols-[auto_1fr_auto] items-center gap-2.5 border-b-2 border-dashed border-ink py-2"
+                className="grid grid-cols-[auto_1fr_auto] zoomed:grid-cols-1 zoomed:gap-1 items-center gap-2.5 border-b-2 border-dashed border-ink py-2"
               >
                 <b className="font-typewriter text-typed">
                   {planText.times[index]}
                 </b>
-                <span className="font-hand text-hand leading-[1.1]">
+                <span className="min-w-0 font-hand text-hand leading-[1.1] zoomed:wrap-anywhere">
                   {name}
                 </span>
                 <Button
                   size="tiny"
+                  className="zoomed:justify-self-start"
                   aria-label={`${buttons.remove}: ${name}`}
                   onClick={() => removeFromDay(city, id)}
                 >
@@ -70,7 +71,7 @@ export function DayPostcard({
         ) : (
           <p className="my-2.5 font-hand text-hand-large">{planText.blank}</p>
         )}
-        <p className="my-stack inline-block rotate-4 border-4 border-dotted border-rust px-3.5 py-1.5 font-poster text-tile tracking-poster text-rust uppercase">
+        <p className="my-stack inline-block rotate-4 border-4 border-dotted border-rust px-3.5 py-1.5 font-poster text-tile tracking-poster zoomed:px-1.5 zoomed:text-name text-rust uppercase">
           {cities[city]}
         </p>
         <div className="flex flex-col gap-stack">

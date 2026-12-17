@@ -53,12 +53,12 @@ export function PlaceCard({
           <PlacePicture place={place} />
         </Link>
         <PlaceMenu place={place} />
-        <h3 className="mt-3 mb-0.5 font-poster text-heading tracking-poster uppercase">
+        <h2 className="mt-3 mb-0.5 font-poster text-heading tracking-poster uppercase">
           {/* The space around the name can be tapped too */}
           <Link href={href} className="-my-2.5 block py-2.5">
             {place.name}
           </Link>
-        </h3>
+        </h2>
         <p>{details.filter(Boolean).join(" · ")}</p>
         <p className="mt-1.5 mb-2.5 font-hand text-note text-rust">
           {place.note}

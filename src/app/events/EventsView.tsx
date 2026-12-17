@@ -144,6 +144,7 @@ export function EventsView({
         {shown.map((event) => (
           <EventCard
             key={event.id}
+            heading="h2"
             event={event}
             areaName={areaName(event.areaId)}
           />

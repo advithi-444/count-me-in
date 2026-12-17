@@ -32,7 +32,7 @@ export function CategoryTiles({
   tiles: ReturnType<typeof tilesFor>;
 }) {
   return (
-    <div className="grid grid-cols-2 gap-tile-gap-small roomy:gap-tile-gap">
+    <div className="grid grid-cols-2 zoomed:grid-cols-1 gap-tile-gap-small roomy:gap-tile-gap">
       {tiles.map(({ id, look, name, count }, i) => (
         <Link
           key={id}

@@ -8,6 +8,9 @@
   Example: --color-rust gives the class names bg-rust, text-rust and border-rust.
 */
 
+/* Very narrow: someone has zoomed in to make everything bigger. Nothing may slide out of reach. */
+@custom-variant zoomed (@media (width < 320px));
+
 @theme static {
   /* Main colours */
   --color-ink: #1c1b19; /* black: text, borders, top and bottom bars */
@@ -101,9 +104,9 @@
   --text-title: 36px; /* section headings */
   --text-title--line-height: 1;
   --text-stamp: 11px; /* names on the passport stamps, which grow with the stamp */
-  --text-month: clamp(38px, 12.5vw, 56px); /* the month on the calendar */
+  --text-month: clamp(25px, min(12.5vw, (100vw - 174px) * 0.242), 56px); /* the month on the calendar */
   --text-month--line-height: 1;
-  --text-month-long: clamp(38px, 11vw, 56px); /* long names, to fit between the arrows */
+  --text-month-long: clamp(25px, min(11vw, (100vw - 174px) * 0.213), 56px); /* long names, to fit between the arrows */
   --text-month-long--line-height: 1;
   --text-day: 20px; /* days on the calendar */
   --text-day--line-height: 1;
@@ -144,7 +147,8 @@
   --text-button-small: 14px; /* city switch on narrow phones */
   --text-toast: 14px; /* short messages */
   --text-small: 13px;
-  --text-tiny: 12px; /* bottom tab names, small badges */
+  --text-tiny: 12px; /* small badges */
+  --text-tab: min(12px, 3.75vw); /* bottom tab names. They shrink a little if someone zooms in. */
   --text-star: 28px; /* the star on the postage stamp */
   --text-postmark: 9px; /* the round postmark, the "long weekend" strip */
   --text-postmark--line-height: 1.1;
@@ -530,6 +534,11 @@ body {
 
 /* The outline that shows where the keyboard is */
 @layer base {
+  main {
+    @variant zoomed {
+      overflow-wrap: break-word;
+    }
+  }
   :focus-visible {
     outline: 3px solid var(--color-rust);
     outline-offset: 2px;

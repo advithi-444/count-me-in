@@ -52,9 +52,9 @@ export function MyContacts() {
           {contacts.map((contact, index) => (
             <li
               key={`${index} ${contact.name}`}
-              className="mb-1.5 flex items-center gap-2 border-b-2 border-dotted border-ink/35 py-2"
+              className="mb-1.5 flex zoomed:flex-wrap items-center gap-2 border-b-2 border-dotted border-ink/35 py-2"
             >
-              <div className="min-w-0 flex-1">
+              <div className="min-w-0 flex-1 zoomed:basis-full">
                 <b className="block text-contact wrap-anywhere">
                   {contact.name}
                 </b>

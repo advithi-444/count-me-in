@@ -172,7 +172,6 @@ export const busText = {
 // Emergency contacts, on The Local
 export const emergencyText = {
   helplines: "Helplines (India)",
-  callHelpline: (number: string, name: string) => `Call ${number}: ${name}`,
   mine: "My contacts",
   none: "No contacts yet. Add someone you trust, like a parent or a close friend.",
   call: "Call",

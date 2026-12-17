@@ -12,7 +12,7 @@ export function MoodPicker({
 }) {
   return (
     <div className="mx-auto mb-1.5 max-w-typewriter">
-      <div className="mx-8.5 border-2 border-b-0 border-ink bg-cream px-3.5 pt-3.5 pb-4.5 shadow-typed-paper">
+      <div className="mx-8.5 zoomed:mx-2 border-2 border-b-0 border-ink bg-cream px-3.5 pt-3.5 pb-4.5 shadow-typed-paper">
         {(Object.keys(moods) as Mood[]).map((mood) => {
           const on = mood === chosen;
           return (
@@ -21,7 +21,7 @@ export function MoodPicker({
               type="button"
               aria-pressed={on}
               onClick={() => onChoose(on ? undefined : mood)}
-              className={`block min-h-tap w-full cursor-pointer px-0.5 py-1.5 text-left font-typewriter text-typed-line tracking-typed uppercase ${on ? "border-b-2 border-rust text-rust" : "border-b border-dashed border-ink/35"}`}
+              className={`block min-h-tap w-full cursor-pointer px-0.5 py-1.5 text-left font-typewriter text-typed-line zoomed:text-button tracking-typed uppercase ${on ? "border-b-2 border-rust text-rust" : "border-b border-dashed border-ink/35"}`}
             >
               <span aria-hidden="true" className="mr-2.5 whitespace-pre">
                 [{on ? "x" : "\u00a0"}]

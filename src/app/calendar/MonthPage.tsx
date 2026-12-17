@@ -54,13 +54,13 @@ export function MonthPage({
   return (
     <div
       ref={ref}
-      className="origin-top calendar-paper px-2 pt-8.5 pb-3 backface-hidden"
+      className="origin-top calendar-paper wrap-normal px-2 pt-8.5 pb-3 backface-hidden"
     >
-      <div className="mb-2 flex items-center justify-between gap-1">
+      <div className="mb-2 flex items-center justify-between gap-1 zoomed:flex-wrap">
         {before}
         <div
           aria-live={torn ? undefined : "polite"}
-          className="min-w-0 text-center"
+          className="min-w-0 text-center zoomed:order-first zoomed:basis-full"
         >
           <h2
             className={`font-poster ${size} tracking-poster text-rust uppercase text-shadow-month`}
@@ -81,7 +81,7 @@ export function MonthPage({
         {dates.weekdaysFromMonday.map((name, index) => (
           <div
             key={name}
-            className={`border-r border-b border-calendar-line py-1.25 text-small leading-[1.2] font-bold tracking-calendar uppercase ${index === 5 ? "text-rust" : index === 6 ? "text-holiday" : ""}`}
+            className={`border-r border-b border-calendar-line py-1.25 text-small zoomed:text-mini leading-[1.2] font-bold tracking-calendar zoomed:tracking-normal uppercase ${index === 5 ? "text-rust" : index === 6 ? "text-holiday" : ""}`}
           >
             {name}
           </div>
@@ -135,7 +135,7 @@ function Day({
     <div
       aria-current={marked ? undefined : current}
       style={moves ? { animationDelay: `${order * 14}ms` } : undefined}
-      className={`relative min-h-18 min-w-0 border-r border-b border-calendar-line px-1 pb-0.75 text-left font-poster text-day tracking-title ${long ? "bg-long-weekend pt-3.75" : `pt-0.75 ${weekday > 4 ? "bg-weekend" : ""}`} ${weekday === 6 ? "text-holiday" : ""} ${leave ? "outline-2 -outline-offset-3 outline-rust outline-dashed" : ""} ${moves ? "motion-safe:animate-day-in" : ""}`}
+      className={`relative min-h-18 min-w-0 border-r border-b border-calendar-line px-1 pb-0.75 text-left zoomed:px-0.5 font-poster text-day zoomed:text-toast tracking-title ${long ? "bg-long-weekend pt-3.75" : `pt-0.75 ${weekday > 4 ? "bg-weekend" : ""}`} ${weekday === 6 ? "text-holiday" : ""} ${leave ? "outline-2 -outline-offset-3 outline-rust outline-dashed" : ""} ${moves ? "motion-safe:animate-day-in" : ""}`}
     >
       {long && (
         <span
