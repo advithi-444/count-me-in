@@ -42,8 +42,8 @@ function Logo() {
   );
 }
 
-// A round button that turns gold while its screen is open
-function RoundLink({
+// A button that turns gold while its screen is open
+function TopLink({
   href,
   label,
   children,
@@ -60,7 +60,7 @@ function RoundLink({
       aria-label={label}
       title={label}
       aria-current={current ? "page" : undefined}
-      className={`flex h-tap w-tap-small flex-none items-center justify-center rounded-pill border-2 text-body font-bold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold motion-safe:active:translate-0.5 roomy:w-tap ${current ? "border-gold bg-gold text-ink" : "border-paper text-paper"}`}
+      className={`flex h-tap w-tap-small flex-none items-center justify-center rounded-button border-2 text-body font-bold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold motion-safe:active:translate-0.5 roomy:w-tap ${current ? "border-gold bg-gold text-ink" : "border-paper text-paper"}`}
     >
       {children}
     </Link>
@@ -72,7 +72,7 @@ export function TopBar() {
     <header className="sticky top-[env(safe-area-inset-top,0px)] z-20 flex items-center gap-1.5 bg-ink px-2.5 py-1.5 text-paper roomy:gap-2.5 roomy:px-3.5 roomy:py-2">
       <Logo />
       <CitySwitch />
-      <RoundLink href="/passport" label={headings.passport.title}>
+      <TopLink href="/passport" label={headings.passport.title}>
         <svg
           viewBox="0 0 24 24"
           aria-hidden="true"
@@ -83,11 +83,11 @@ export function TopBar() {
           <circle cx="13.8" cy="10" r="3.4" />
           <path d="M10.4 10h6.8M13.8 6.6c-1.6 1.8-1.6 5 0 6.8M13.8 6.6c1.6 1.8 1.6 5 0 6.8M11.5 17.5h4.6" />
         </svg>
-      </RoundLink>
-      <RoundLink href="/the-local" label={headings.saved.title}>
+      </TopLink>
+      <TopLink href="/the-local" label={headings.saved.title}>
         {/* The hidden character after the heart stops phones showing it as an emoji */}
         <span aria-hidden="true">{"♥︎"}</span>
-      </RoundLink>
+      </TopLink>
     </header>
   );
 }

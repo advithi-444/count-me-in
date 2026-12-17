@@ -66,7 +66,7 @@ export function ToastSpot() {
           onMouseLeave={startTimer}
           onFocus={() => clearTimeout(timer)}
           onBlur={startTimer}
-          className="pointer-events-auto flex max-w-9/10 items-center gap-2.5 rounded-pill bg-ink px-inner py-2.5 text-center text-toast font-bold text-paper shadow-hard"
+          className="pointer-events-auto flex max-w-9/10 items-center gap-2.5 rounded-toast bg-ink px-inner py-2.5 text-center text-toast font-bold text-paper shadow-hard"
         >
           {shown.text}
           {shown.action && (
@@ -77,7 +77,7 @@ export function ToastSpot() {
                 // Keep a new message if the button's own action showed one
                 if (message === shown) set(null);
               }}
-              className="min-h-toast-button flex-none cursor-pointer rounded-pill border-2 border-paper px-2.5 text-tiny tracking-button uppercase focus-visible:outline-gold"
+              className="min-h-toast-button flex-none cursor-pointer rounded-button border-2 border-paper px-2.5 text-tiny tracking-button uppercase focus-visible:outline-gold"
             >
               {shown.action.label}
             </button>

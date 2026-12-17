@@ -239,7 +239,7 @@ export function PlacesView({
           disabled={loading}
           onChange={(text) => setSearch({ city, text })}
         />
-        <div className="mt-1 mb-2.5 flex flex-col gap-2.5">
+        <div className="mt-3 mb-4.5 flex flex-col gap-4.5">
           <ChipRow label={placeText.areaRow}>
             <Chip chosen={!area} onClick={() => change(() => ({ area: "" }))}>
               {placeText.allAreas}
@@ -270,13 +270,7 @@ export function PlacesView({
             <Chip chosen={!!filters.tonight} onClick={() => toggle("tonight")}>
               {placeText.tonight}
             </Chip>
-            <Button
-              colour="gold"
-              className="flex-none"
-              onClick={surprise}
-            >
-              {buttons.surprise}
-            </Button>
+            <Chip onClick={surprise}>{buttons.surprise}</Chip>
           </ChipRow>
         </div>
         {/* Screen readers read the new number out loud */}

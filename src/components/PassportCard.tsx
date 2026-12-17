@@ -47,12 +47,12 @@ export function PassportCard({
       <div className="flex flex-wrap gap-row">
         <Link
           href="/passport"
-          className={`${buttonStyle({ colour: "gold" })} focus-visible:outline-paper`}
+          className={`${buttonStyle({ colour: "gold", raised: true })} focus-visible:outline-paper`}
         >
           {buttons.openPassport}
         </Link>
         <Button
-          colour="clear"
+          raised
           className="focus-visible:outline-paper"
           onClick={() => showToast(messages.signUpSoon)}
         >

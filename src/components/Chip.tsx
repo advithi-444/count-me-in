@@ -7,27 +7,27 @@ import {
   type FocusEvent,
   type ReactNode,
 } from "react";
-import { Button } from "@/components/Button";
 
-// A filter pill. It turns teal when chosen.
+// A filter: plain words, with a thick red line under them when chosen.
+// Leave "chosen" out for a button that only does something, such as "Surprise me".
 export function Chip({
   chosen,
   onClick,
   children,
 }: {
-  chosen: boolean;
+  chosen?: boolean;
   onClick: () => void;
   children: ReactNode;
 }) {
   return (
-    <Button
-      colour={chosen ? "teal" : "plain"}
+    <button
+      type="button"
       aria-pressed={chosen}
       onClick={onClick}
-      className="flex-none"
+      className={`inline-flex min-h-tap flex-none cursor-pointer items-center justify-center gap-1.5 border-b-5 px-3 text-button font-bold tracking-button whitespace-nowrap uppercase focus-visible:-outline-offset-3 motion-safe:active:translate-0.5 ${chosen ? "border-rust text-rust" : "border-transparent opacity-65 focus-visible:opacity-100"}`}
     >
       {children}
-    </Button>
+    </button>
   );
 }
 
@@ -118,14 +118,14 @@ export function ChipRow({
   }
 
   return (
-    <div className="relative -mx-page">
+    <div className="relative -mx-page border-b-2 border-ink">
       <div
         ref={row}
         role="group"
         aria-label={label}
         onScroll={look}
         onFocus={onFocus}
-        className={`relative flex gap-row overflow-x-auto px-page py-2 [scrollbar-width:none] ${more.left ? "fade-left" : ""} ${more.right ? "fade-right" : ""}`}
+        className={`relative flex overflow-x-auto px-page pt-0.5 pb-2.5 [scrollbar-width:none] ${more.left ? "fade-left" : ""} ${more.right ? "fade-right" : ""}`}
       >
         {children}
       </div>
@@ -149,7 +149,7 @@ function Arrow({
       tabIndex={-1}
       aria-hidden="true"
       onClick={onClick}
-      className={`absolute top-2 grid size-tap cursor-pointer place-items-center rounded-pill bg-ink text-paper motion-safe:active:translate-0.5 ${side === "left" ? "left-1.5" : "right-1.5"}`}
+      className={`absolute top-0.5 grid size-tap cursor-pointer place-items-center rounded-button bg-ink text-paper motion-safe:active:translate-0.5 ${side === "left" ? "left-1.5" : "right-1.5"}`}
     >
       <svg
         viewBox="0 0 24 24"

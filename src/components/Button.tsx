@@ -1,12 +1,10 @@
 import type { ComponentProps } from "react";
 
 const COLOURS = {
-  plain: "bg-transparent text-ink",
+  plain: "text-ink",
   gold: "bg-gold text-ink",
-  teal: "bg-teal text-paper",
   rust: "bg-rust text-paper",
   dark: "bg-ink text-paper",
-  clear: "bg-transparent text-paper", // for dark backgrounds, with a light line
 };
 
 const SIZES = {
@@ -19,6 +17,7 @@ type Look = {
   colour?: keyof typeof COLOURS;
   size?: keyof typeof SIZES;
   full?: boolean; // as wide as the space it sits in
+  raised?: boolean; // stands up like an old computer key, and sinks in when pressed
 };
 
 // The look on its own, for links that should look like buttons
@@ -26,21 +25,23 @@ export function buttonStyle({
   colour = "plain",
   size = "normal",
   full = false,
+  raised = false,
 }: Look = {}) {
-  return `inline-flex min-h-tap cursor-pointer items-center justify-center gap-1.5 rounded-pill border-2 font-bold tracking-button whitespace-nowrap uppercase motion-safe:active:translate-0.5 ${colour === "clear" ? "border-paper" : "border-ink"} ${COLOURS[colour]} ${SIZES[size]} ${full ? "w-full" : ""}`;
+  return `inline-flex min-h-tap cursor-pointer items-center justify-center gap-1.5 rounded-button border-2 border-ink font-bold tracking-button whitespace-nowrap uppercase ${raised ? "shadow-raised active:shadow-pressed motion-safe:active:translate-0.75" : "motion-safe:active:translate-0.5"} ${raised && colour === "plain" ? "bg-card" : ""} ${COLOURS[colour]} ${SIZES[size]} ${full ? "w-full" : ""}`;
 }
 
 export function Button({
   colour,
   size,
   full,
+  raised,
   className = "",
   ...rest
 }: Look & ComponentProps<"button">) {
   return (
     <button
       type="button"
-      className={`${buttonStyle({ colour, size, full })} ${className}`}
+      className={`${buttonStyle({ colour, size, full, raised })} ${className}`}
       {...rest}
     />
   );

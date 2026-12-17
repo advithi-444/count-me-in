@@ -16,7 +16,7 @@ export function FilterBar({
         type="button"
         onClick={onClear}
         aria-label={buttons.clearFilters}
-        className="relative min-h-bar-button flex-none cursor-pointer rounded-pill border-2 border-ink px-3 text-tiny tracking-button uppercase after:absolute after:-inset-2 motion-safe:active:translate-0.5"
+        className="relative min-h-bar-button flex-none cursor-pointer rounded-button border-2 border-ink px-3 text-tiny tracking-button uppercase after:absolute after:-inset-2 motion-safe:active:translate-0.5"
       >
         {buttons.clear}
       </button>

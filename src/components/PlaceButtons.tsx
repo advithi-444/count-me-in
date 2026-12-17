@@ -23,7 +23,7 @@ export function PlaceButtons({
         target="_blank"
         rel="noopener"
         aria-label={`${buttons.openInMaps}: ${place.name}`}
-        className={buttonStyle({ size: "small" })}
+        className={buttonStyle({ size: "small", raised: true })}
       >
         {buttons.openInMaps}
       </a>

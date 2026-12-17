@@ -37,7 +37,7 @@ export function CategoryTiles({
         <Link
           key={id}
           href={`/places?area=${areaId}&category=${id}&from=${areaId}`}
-          className={`flex min-h-tile min-w-0 items-center justify-center gap-1.5 border-x-7 border-dotted border-paper px-1.5 text-center font-poster text-tile-small tracking-poster uppercase shadow-hard last:odd:col-span-full roomy:border-x-9 roomy:text-tile ${look} ${TILTS[i]}`}
+          className={`flex min-h-tile min-w-0 items-center justify-center gap-1.5 border-x-7 border-dotted border-paper px-1.5 text-center font-poster text-tile-small tracking-poster uppercase rounded-button shadow-raised-tile active:shadow-pressed motion-safe:active:translate-0.75 last:odd:col-span-full roomy:border-x-9 roomy:text-tile ${look} ${TILTS[i]}`}
         >
           {name}
           <span className="mt-0.5 font-sans text-tiny font-bold">

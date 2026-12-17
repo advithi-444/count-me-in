@@ -23,7 +23,7 @@ export function AreaInfo({ area }: { area?: Area }) {
           <div className="flex flex-wrap gap-row">
             <Link
               href={`/areas/${area.id}`}
-              className={buttonStyle({ colour: "dark" })}
+              className={buttonStyle({ colour: "dark", raised: true })}
             >
               {buttons.seeArea}
             </Link>
@@ -31,7 +31,7 @@ export function AreaInfo({ area }: { area?: Area }) {
               href={googleMapsLink(area.name, area.city)}
               target="_blank"
               rel="noopener"
-              className={buttonStyle()}
+              className={buttonStyle({ raised: true })}
             >
               {buttons.openInMaps}
             </a>

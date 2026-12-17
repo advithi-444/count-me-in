@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** R1 New colours from design v63
-- **Next task:** R2 Buttons, city switch and filter rows
+- **Last finished task:** R2 Buttons, city switch and filter rows
+- **Next task:** R3 Redraw both maps
 - **After R6:** 4.7 Event detail
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 17 December 2026
@@ -27,7 +27,7 @@ Paste these three things into the new chat:
 Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase 4.
 
 - [x] R1 New colours everywhere, except inside the maps (R3) and on the passport cover (R5)
-- [ ] R2 Buttons, city switch and filter rows. Keep our arrows and "This weekend".
+- [x] R2 Buttons, city switch and filter rows. Keep our arrows and "This weekend".
 - [ ] R3 Redraw both maps, with the colour key and the Sunrise, Sunset and Night buttons
 - [ ] R4 Area info card as an old computer window, with an × to close it
 - [ ] R5 New passport cover on Home
@@ -150,6 +150,8 @@ Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase
 - "This weekend" follows the real date, and "Time coming soon" replaces `[TIME]` (3.1). Both are small differences from the design.
 - Undo on short messages (1.7). The PRD asks for it, but the design does not show it. It uses the style of the design's "View plan" button.
 - Who will check the holiday dates and the helpline numbers before launch. Both are copied from the design and not checked yet.
+- On place cards in v63, "Open in Maps" is raised but "Save" beside it is flat (R2). Is that on purpose?
+- In v63, "Surprise me" is plain words at the end of the filter row, so it is easy to miss (R2). Is that OK?
 - Design v63 is "almost final". What might still change?
 - Before 0.2b: tell them `main` is about to be created on GitHub
 
@@ -176,8 +178,8 @@ Decided on 17 December 2026:
 
 - Design v63 is the main design. Its screens, places, events and bus times are the same as in v37. The look is different.
 - The maps still use the old v37 colours until R3. The class `old-map-colours` in `globals.css` keeps them. Remove it in R3.
-- The chosen filter button stays the old teal until R2. In v63 that colour name is gold, so its pale words would be unreadable.
-- The old colours left for R2, R3 and R5 are in one group in `globals.css`. Delete each one when its task is done.
+- Buttons are raised or flat, as in v63 (R2). Use `raised` on `Button` or `buttonStyle()` for the raised ones. The Back button is 44px high, not 40 as in v63, so it is easier to tap.
+- The old colours left for R3 and R5 are in one group in `globals.css`. Delete each one when its task is done.
 - The paper picture is off, as in v63. The file `public/paper.jpg` is still there but not used.
 - PG rentals are not in this version. They are on the later list in `DECISIONS.md`. The PRD (v2) still lists them as a must-have (R7), so skip that in 8.4.
 - Hotels and lodges are not in this version either (R8 in the PRD, so skip that in 8.4 too). A first version was built and taken out again. It is in the Git history, in commit `8c0b77c`, "Add hotels and lodges".

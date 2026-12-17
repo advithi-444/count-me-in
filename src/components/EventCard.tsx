@@ -40,7 +40,7 @@ export function EventCard({
             target="_blank"
             rel="noopener"
             aria-label={`${buttons.addToCalendar}: ${event.name}`}
-            className={buttonStyle()}
+            className={buttonStyle({ raised: true })}
           >
             {buttons.addToCalendar}
           </a>

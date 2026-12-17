@@ -42,7 +42,7 @@ export function Sheet({
           {title}
         </h2>
         {children}
-        <Button className="mt-stack" onClick={onClose}>
+        <Button raised className="mt-stack" onClick={onClose}>
           {buttons.close}
         </Button>
       </div>

@@ -86,7 +86,7 @@ export function EventsView({
         subtitle={headings.events.subtitle}
       />
       {coming.length > 0 && (
-        <div className="mb-2.5 flex flex-col gap-2.5">
+        <div className="mb-4.5 flex flex-col gap-4.5">
           <ChipRow label={eventText.typeRow}>
             <Chip chosen={!type} onClick={() => change({ type: undefined })}>
               {eventText.all}

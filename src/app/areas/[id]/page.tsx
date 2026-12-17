@@ -63,7 +63,7 @@ async function AreaDetails({
           href={googleMapsLink(area.name, area.city)}
           target="_blank"
           rel="noopener"
-          className={buttonStyle()}
+          className={buttonStyle({ raised: true })}
         >
           {buttons.openInMaps}
         </a>

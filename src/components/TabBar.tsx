@@ -87,7 +87,7 @@ export function TabBar() {
             key={href}
             href={href}
             aria-current={current ? "page" : undefined}
-            className={`flex min-h-tab flex-col items-center justify-center gap-0.5 rounded-tab text-tiny font-bold tracking-button text-paper uppercase focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-gold motion-safe:active:translate-0.5 ${current ? "bg-rust" : ""}`}
+            className={`flex min-h-tab flex-col items-center justify-center gap-0.5 rounded-button text-tiny font-bold tracking-button text-paper uppercase focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-gold motion-safe:active:translate-0.5 ${current ? "bg-rust" : ""}`}
           >
             <svg
               viewBox="0 0 24 24"

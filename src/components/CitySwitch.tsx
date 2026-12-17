@@ -24,7 +24,7 @@ export function CitySwitch() {
     <div
       role="group"
       aria-label={topBar.city}
-      className="flex flex-1 overflow-hidden rounded-pill border-2 border-paper"
+      className="flex flex-1 gap-1"
     >
       {(Object.keys(cities) as City[]).map((id) => {
         const chosen = id === city;
@@ -34,7 +34,7 @@ export function CitySwitch() {
             type="button"
             aria-pressed={chosen}
             onClick={() => choose(id)}
-            className={`min-h-tap-small flex-1 cursor-pointer px-0.5 text-button-small font-bold tracking-button-small uppercase focus-visible:outline-3 focus-visible:-outline-offset-5 roomy:px-1.5 roomy:text-button roomy:tracking-button ${chosen ? "bg-gold text-ink focus-visible:outline-ink" : "text-paper focus-visible:outline-gold"}`}
+            className={`min-h-tap-small flex-1 cursor-pointer border-b-4 px-0.5 text-button-small font-bold tracking-button-small text-paper uppercase focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-gold motion-safe:active:translate-0.5 roomy:px-1.5 roomy:text-button roomy:tracking-button ${chosen ? "border-gold" : "border-transparent opacity-60 focus-visible:opacity-100"}`}
           >
             {cities[id]}
           </button>

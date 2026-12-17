@@ -58,7 +58,7 @@ export function PiecesDemo() {
         <div className="flex flex-wrap gap-row">
           <Button>Plain</Button>
           <Button colour="gold">Gold</Button>
-          <Button colour="teal">Teal</Button>
+          <Button raised>Raised</Button>
           <Button colour="rust">Rust</Button>
           <Button colour="dark">Dark</Button>
           <a href="#top" className={buttonStyle()}>
