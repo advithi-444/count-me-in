@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 6.7 Suggest a place, "Missing a spot?" and Report outdated
-- **Next task:** Phase 7 (the rest of Phases 5 and 6 waits for my teammate)
+- **Last finished task:** 7.2 Check widths 360, 390, 412
+- **Next task:** 7.3 Accessibility check (the rest of Phases 5 and 6, and 7.1, wait for my teammate)
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 17 December 2026
 
@@ -105,7 +105,7 @@ Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase
 ### Phase 7: Polish and QA
 
 - [ ] 7.1 Day and night automatic (**WAITING:** teammate approval)
-- [ ] 7.2 Check widths 360, 390, 412
+- [x] 7.2 Check widths 360, 390, 412 (every screen, in both cities. Calendar days are 41 px wide at 360, because seven must fit. They are 72 px tall, so they are easy to tap)
 - [ ] 7.3 Accessibility check and the colour-tweak list for my teammate
 - [ ] 7.4 Check: no hard-coded hex, no direct data imports, and the design tokens still match the design
 - [ ] 7.5 Empty, loading and error states

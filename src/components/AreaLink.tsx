@@ -6,7 +6,7 @@ export function AreaLink({ area }: { area: Pick<Area, "id" | "name"> }) {
   return (
     <Link
       href={`/areas/${area.id}`}
-      className="-my-2.5 inline-flex min-h-tap items-center underline underline-offset-3"
+      className="relative -my-2.5 inline-flex min-h-tap min-w-tap items-center underline underline-offset-3"
     >
       {area.name}
     </Link>

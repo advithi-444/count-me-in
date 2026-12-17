@@ -44,7 +44,8 @@ function Logo() {
   );
 }
 
-// A button that turns gold while its screen is open
+// A button that turns gold while its screen is open.
+// On narrow phones, the area you can tap is a little wider than it looks.
 function TopLink({
   href,
   label,
@@ -61,7 +62,7 @@ function TopLink({
       href={href}
       title={label}
       aria-current={current ? "page" : undefined}
-      className={`relative flex h-tap w-tap-small flex-none items-center justify-center rounded-button border-2 text-body font-bold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold motion-safe:active:translate-0.5 roomy:w-tap ${current ? "border-gold bg-gold text-ink" : "border-paper text-paper"}`}
+      className={`relative flex h-tap w-tap-small flex-none items-center justify-center rounded-button border-2 text-body font-bold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold motion-safe:active:translate-0.5 roomy:w-tap after:absolute after:inset-y-0 after:-inset-x-1 roomy:after:hidden ${current ? "border-gold bg-gold text-ink" : "border-paper text-paper"}`}
     >
       <span className="sr-only">{label}</span>
       {children}

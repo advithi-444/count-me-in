@@ -30,12 +30,13 @@ export function CitySwitch() {
       {(Object.keys(cities) as City[]).map((id) => {
         const chosen = id === city;
         return (
+          // The area you can tap is a little taller than the button looks
           <button
             key={id}
             type="button"
             aria-pressed={chosen}
             onClick={() => choose(id)}
-            className={`min-h-tap-small flex-1 cursor-pointer border-b-4 px-0.5 text-button-small font-bold tracking-button-small text-paper uppercase focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-gold motion-safe:active:translate-0.5 roomy:px-1.5 roomy:text-button roomy:tracking-button ${chosen ? "border-gold" : "border-transparent opacity-60 focus-visible:opacity-100"}`}
+            className={`relative min-h-tap-small flex-1 cursor-pointer border-b-4 px-0.5 text-button-small font-bold tracking-button-small text-paper uppercase focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-gold motion-safe:active:translate-0.5 roomy:px-1.5 roomy:text-button roomy:tracking-button after:absolute after:inset-x-0 after:-top-0.5 after:-bottom-1.5 ${chosen ? "border-gold" : "border-transparent opacity-60 focus-visible:opacity-100"}`}
           >
             {cities[id]}
           </button>
