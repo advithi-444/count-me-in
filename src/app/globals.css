@@ -93,6 +93,8 @@
   --text-date--line-height: 1;
   --text-hand: 24px; /* handwritten notes */
   --text-hand--line-height: 1.15;
+  --text-saved: 28px; /* saved places on The Local */
+  --text-saved--line-height: 1.15;
   --text-hand-big: 26px; /* the handwritten line on area pages */
   --text-hand-big--line-height: 1.15;
   --text-note: 22px; /* the handwritten line on place cards */

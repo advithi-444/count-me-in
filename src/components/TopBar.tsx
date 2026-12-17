@@ -4,7 +4,9 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CitySwitch } from "@/components/CitySwitch";
+import { SavedCount } from "@/components/SavedCount";
 import { app, headings } from "@/content/text";
+import type { Place } from "@/data";
 
 // The logo and icon drawings are copied from the design file.
 function Logo() {
@@ -57,17 +59,17 @@ function TopLink({
   return (
     <Link
       href={href}
-      aria-label={label}
       title={label}
       aria-current={current ? "page" : undefined}
-      className={`flex h-tap w-tap-small flex-none items-center justify-center rounded-button border-2 text-body font-bold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold motion-safe:active:translate-0.5 roomy:w-tap ${current ? "border-gold bg-gold text-ink" : "border-paper text-paper"}`}
+      className={`relative flex h-tap w-tap-small flex-none items-center justify-center rounded-button border-2 text-body font-bold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold motion-safe:active:translate-0.5 roomy:w-tap ${current ? "border-gold bg-gold text-ink" : "border-paper text-paper"}`}
     >
+      <span className="sr-only">{label}</span>
       {children}
     </Link>
   );
 }
 
-export function TopBar() {
+export function TopBar({ places }: { places: Pick<Place, "id" | "city">[] }) {
   return (
     <header className="sticky top-[env(safe-area-inset-top,0px)] z-20 flex items-center gap-1.5 bg-ink px-2.5 py-1.5 text-paper roomy:gap-2.5 roomy:px-3.5 roomy:py-2">
       <Logo />
@@ -87,6 +89,7 @@ export function TopBar() {
       <TopLink href="/the-local" label={headings.saved.title}>
         {/* The hidden character after the heart stops phones showing it as an emoji */}
         <span aria-hidden="true">{"♥︎"}</span>
+        <SavedCount places={places} />
       </TopLink>
     </header>
   );

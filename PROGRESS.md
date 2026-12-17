@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 4.7 Event pages
-- **Next task:** 4.8 Saved items and Saved view
+- **Last finished task:** 4.8 Saved items and Saved view
+- **Next task:** 4.9 Empty states
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 17 December 2026
 
@@ -78,7 +78,7 @@ Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase
 - [x] 4.5 Search
 - [x] 4.6 Events list (Events, Party, Workshops) and cards, with a "This weekend" button
 - [x] 4.7 Event detail with Add to Google Calendar ("Count me in" for events is on the later list)
-- [ ] 4.8 Saved items and Saved view
+- [x] 4.8 Saved items and Saved view
 - [ ] 4.9 Empty states
 
 ### Phase 5: Plan and share
@@ -166,7 +166,7 @@ These words are hard to read in design v63. Small text should score at least 4.5
 | Pale on gold | Dessert tile on area pages | 1.45 | Yes |
 | Pale on gold | FOOD, SWEET and MAKE pictures (a dark shadow helps) | 1.55 | Yes |
 | Black on red | Party tile on area pages | 2.51 | Yes |
-| Pale on gold | "Share with the gang", "Open passport" on the saved page | 1.55 | Not yet |
+| Pale on gold | "Share with the gang", "Open passport" on the saved page | 1.55 | Yes, Open passport |
 | Pale on gold | Window title bars: area.exe, ticket.exe, options | 1.87 | Yes, area.exe |
 | Gold on pale | "Long weekend" line on the calendar ticket | 1.87 | Not yet |
 | Red on black | The chosen Sunrise, Sunset or Night button | 2.51 | Yes |
@@ -221,7 +221,8 @@ Earlier notes:
 - The "page not found" screen is still the plain Next.js one (7.5).
 - "This weekend" uses the real date, and hides when there are no events. Event cards say "Time coming soon" until we have real times.
 - The tab bar is `src/components/TabBar.tsx`. The number badge on Calendar comes with the day plan (5.1).
-- The top bar is `src/components/TopBar.tsx`. Passport and The Local are placeholder pages. The number on the heart comes with saved items (4.8).
+- The top bar is `src/components/TopBar.tsx`. Passport is a placeholder page. The number on the heart is `src/components/SavedCount.tsx`.
+- The saved page is `src/app/the-local` (4.8). Our two changes from v63: a saved name opens its page, and the list and the number count only the city you are in. Emergency contacts go between its Passport card and its last card (6.6).
 - `src/lib/storage.ts` remembers the city, saved places, day plans, stamps, "going" events, reported places and my contacts. It stays in that browser only, and clearing the browser data erases it.
 - The reusable pieces are in `src/components/`. Try them at localhost:3000/pieces. That page is temporary.
 - The pop-up is plain for now. The ticket look with the date comes with the calendar (6.3).

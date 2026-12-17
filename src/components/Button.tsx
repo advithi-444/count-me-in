@@ -3,6 +3,8 @@ import type { ComponentProps } from "react";
 const COLOURS = {
   plain: "text-ink",
   gold: "bg-gold text-ink",
+  // Hard to read, but it is what design v63 uses. Our teammate decides (PROGRESS.md).
+  paleGold: "bg-gold text-paper",
   rust: "bg-rust text-paper",
   dark: "bg-ink text-paper",
 };

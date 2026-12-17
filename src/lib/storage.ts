@@ -127,6 +127,15 @@ export function useStored() {
   return useSyncExternalStore(subscribe, getStored, () => DEFAULTS);
 }
 
+// False until the page has loaded on the phone, when what it remembers is known
+export function useReady() {
+  return useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
+}
+
 // ---------- City ----------
 
 export function setCity(city: City) {

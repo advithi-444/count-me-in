@@ -140,6 +140,20 @@ export const passport = {
   why: "Sign up to save your passport stamps.",
 };
 
+// The Local: saved places
+export const savedText = {
+  saved: "saved", // read aloud after the number on the heart
+  empty: "Nothing saved yet. Tap Save on any place.",
+  stops: (count: number) =>
+    `${count} ${count === 1 ? "stop" : "stops"} in your day plan.`,
+  stamped: (stamped: number, total: number, city: string) =>
+    `${stamped} of ${total} places stamped in ${city}.`,
+  missing: {
+    title: "Know a spot we’re missing?",
+    text: "Suggest a place and we’ll look at adding it.",
+  },
+};
+
 // The kinds of events
 export const eventTypes = {
   events: "Events",

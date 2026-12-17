@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import { app, headings } from "@/content/text";
+import { getPlaces } from "@/data";
+import { SavedView } from "./SavedView";
 
 export const metadata: Metadata = {
   title: `${headings.saved.title} | ${app.name}`,
 };
 
-// Temporary page, so the button has somewhere to go. The real screen comes later.
-export default function TheLocalPage() {
+export default async function TheLocalPage() {
+  const places = await getPlaces();
+
+  // Only what the screen needs is sent to the phone
   return (
-    <h1 className="font-poster text-title uppercase">
-      {headings.saved.title}
-    </h1>
+    <SavedView places={places.map(({ id, city, name }) => ({ id, city, name }))} />
   );
 }
