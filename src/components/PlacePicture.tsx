@@ -10,6 +10,7 @@ const SAMPLES: Record<CategoryId, { photo: string } | { block: string }> = {
   food: { block: "bg-gold" },
   dessert: { block: "bg-green" },
   workshops: { block: "bg-teal" },
+  hotels: { block: "bg-rust" },
 };
 
 export function PlacePicture({

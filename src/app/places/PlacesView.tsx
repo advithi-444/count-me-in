@@ -20,8 +20,8 @@ import {
   placeText,
   type Mood,
 } from "@/content/text";
-import type { Area, Category, Place, Tag } from "@/data";
-import { isOpenAt } from "@/lib/places";
+import type { Area, Category, CategoryId, Place, Tag } from "@/data";
+import { isOpenAt, isStay } from "@/lib/places";
 import { useStored } from "@/lib/storage";
 import { useHour } from "@/lib/today";
 
@@ -125,7 +125,11 @@ export function PlacesView({
 
   const linkCity = (area ?? backTo)?.city;
   const city = linkCity ?? stored.city;
-  const here = places.filter((place) => place.city === city);
+  // Hotels and lodges only show when their own button is on
+  const stays = filters.category === "hotels";
+  const here = places.filter(
+    (place) => place.city === city && isStay(place) === stays,
+  );
   const shown = here.filter(
     (place) =>
       (!area || place.areaId === area.id) &&
@@ -136,10 +140,13 @@ export function PlacesView({
   );
   // Only areas that have something to show
   const areaChips = areas.filter(({ id }) =>
-    here.some((place) => place.areaId === id),
+    places.some((place) => place.city === city && place.areaId === id),
   );
+  const chosenCategory = stays ? "hotels" : mood;
+  const categoryName = (id: CategoryId) =>
+    categories.find((category) => category.id === id)?.name ?? id;
   const switchedOn = [
-    categories.find(({ id }) => id === mood)?.name,
+    chosenCategory && categoryName(chosenCategory),
     area?.name,
     ...chosenTags.map(({ name }) => name),
     filters.now && placeText.openNow,
@@ -162,8 +169,11 @@ export function PlacesView({
   // Adds any place in this city that is not in your day yet.
   // It ignores the mood and filters, as in the design.
   function surprise() {
-    const pool = here.filter(
-      (place) => !stored.plans[city].includes(place.id),
+    const pool = places.filter(
+      (place) =>
+        place.city === city &&
+        !isStay(place) &&
+        !stored.plans[city].includes(place.id),
     );
     const pick = anyOf(pool);
     if (pick) addToDay(city, pick.id, messages.addedPlace(pick.name));
@@ -227,6 +237,14 @@ export function PlacesView({
             <Chip chosen={!!filters.tonight} onClick={() => toggle("tonight")}>
               {placeText.tonight}
             </Chip>
+            <Chip
+              chosen={stays}
+              onClick={() =>
+                change(() => ({ category: stays ? "" : "hotels" }))
+              }
+            >
+              {categoryName("hotels")}
+            </Chip>
             <Button
               colour="gold"
               className="flex-none snap-start"
@@ -238,9 +256,12 @@ export function PlacesView({
         </div>
         {/* Screen readers read the new number out loud */}
         <div ref={results} role="status" className="scroll-mt-results">
-          {mood ? (
+          {chosenCategory ? (
             <h2 className="mt-stack mb-4.5 font-poster text-heading tracking-poster uppercase">
-              {placeText.results(moods[mood], shown.length)}
+              {placeText.results(
+                mood ? moods[mood] : categoryName(chosenCategory),
+                shown.length,
+              )}
             </h2>
           ) : (
             switchedOn.length > 0 && (

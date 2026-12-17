@@ -12,7 +12,8 @@ export type CategoryId =
   | "outdoors"
   | "party"
   | "events"
-  | "workshops";
+  | "workshops"
+  | "hotels";
 
 export type Category = {
   id: CategoryId;

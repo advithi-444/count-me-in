@@ -9,6 +9,7 @@ import { priceSign } from "@/lib/places";
 // The design's rule for the small line at the bottom. The words are samples for now.
 function label({ category, tags }: Place) {
   if (category === "outdoors") return placeText.labels.outdoors;
+  if (category === "hotels") return placeText.labels.hotels;
   return tags.includes("open-late")
     ? placeText.labels.late
     : placeText.labels.other;

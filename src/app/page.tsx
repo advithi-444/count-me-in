@@ -5,6 +5,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { WeekendEvents } from "@/components/WeekendEvents";
 import { headings } from "@/content/text";
 import { getAreas, getEvents, getPlaces } from "@/data";
+import { isStay } from "@/lib/places";
 
 export default async function HomePage() {
   const [areas, places, events] = await Promise.all([
@@ -26,8 +27,12 @@ export default async function HomePage() {
       </section>
       <FilmStrip />
       <section className="mb-section">
-        {/* Only what the card needs is sent to the phone */}
-        <PassportCard places={places.map(({ id, city }) => ({ id, city }))} />
+        {/* Only what the card needs is sent to the phone. Hotels get no stamps. */}
+        <PassportCard
+          places={places
+            .filter((place) => !isStay(place))
+            .map(({ id, city }) => ({ id, city }))}
+        />
       </section>
       <WeekendEvents events={events} areas={areas} />
     </>

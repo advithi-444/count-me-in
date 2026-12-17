@@ -75,6 +75,7 @@ export const placeText = {
     food: "Food",
     dessert: "Sweet",
     workshops: "Make",
+    hotels: "Stay",
     outdoors: "",
     party: "",
     events: "",
@@ -83,6 +84,7 @@ export const placeText = {
   labels: {
     outdoors: "Student pick (sample)",
     late: "Late-night (sample)",
+    hotels: "Place to stay (sample)",
     other: "New this week (sample)",
   },
   notVerified: "Not verified yet",
