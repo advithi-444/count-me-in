@@ -2,9 +2,12 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { useEffect, useRef } from "react";
+import { addToDay } from "@/components/AddToDayButton";
 import { Button, buttonStyle } from "@/components/Button";
 import { EmptyState } from "@/components/EmptyState";
 import { FilterBar } from "@/components/FilterBar";
+import { MoodPicker } from "@/components/MoodPicker";
 import { PlaceCard } from "@/components/PlaceCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ShowCity } from "@/components/ShowCity";
@@ -17,7 +20,7 @@ import {
   type Mood,
 } from "@/content/text";
 import type { Area, Category, Place, Tag } from "@/data";
-import { useCity } from "@/lib/storage";
+import { useStored } from "@/lib/storage";
 
 type Data = {
   places: Place[];
@@ -63,7 +66,9 @@ export function PlacesView({
   tags,
   filters = {},
 }: Data & { filters?: Filters }) {
-  const stored = useCity();
+  const stored = useStored();
+  const results = useRef<HTMLDivElement>(null);
+  const justChose = useRef(false);
 
   // Anything in the link that we do not know is ignored
   const area = areas.find(({ id }) => id === filters.area);
@@ -86,6 +91,30 @@ export function PlacesView({
 
   const clear = () => setFilters({ from: backTo?.id });
 
+  function chooseMood(next?: Mood) {
+    justChose.current = next !== undefined;
+    setFilters({ area: area?.id, category: next, from: filters.from });
+  }
+
+  // After choosing a mood, slide down to the places it found
+  useEffect(() => {
+    if (!justChose.current) return;
+    justChose.current = false;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    results.current?.scrollIntoView({ behavior: still ? "auto" : "smooth" });
+  }, [mood]);
+
+  // Adds any place in this city that is not in your day yet.
+  // It ignores the mood and filters, as in the design.
+  function surprise() {
+    const pool = places.filter(
+      (place) =>
+        place.city === city && !stored.plans[city].includes(place.id),
+    );
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    if (pick) addToDay(city, pick.id, messages.addedPlace(pick.name));
+  }
+
   return (
     <>
       {backTo && <ShowCity city={backTo.city} />}
@@ -100,14 +129,24 @@ export function PlacesView({
           ← {placeText.backTo(backTo.name)}
         </Link>
       )}
+      <section className="mb-section">
+        <SectionHeading
+          title={headings.mood.title}
+          subtitle={headings.mood.subtitle}
+        />
+        <MoodPicker chosen={mood} onChoose={chooseMood} />
+      </section>
       <section>
         <SectionHeading
           main
           title={headings.places.title}
           subtitle={headings.places.subtitle}
         />
+        <Button colour="gold" className="mb-4.5" onClick={surprise}>
+          {buttons.surprise}
+        </Button>
         {/* Screen readers read the new number out loud */}
-        <div role="status">
+        <div ref={results} role="status" className="scroll-mt-results">
           {mood && (
             <h2 className="mt-stack mb-4.5 font-poster text-heading tracking-poster uppercase">
               {placeText.results(moods[mood], shown.length)}

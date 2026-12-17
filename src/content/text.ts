@@ -220,6 +220,7 @@ export const buttons = {
   clear: "Clear",
   clearFilters: "Clear filters",
   suggestOne: "Suggest one",
+  surprise: "Surprise me",
   close: "Close",
   back: "Back",
 };
@@ -227,6 +228,7 @@ export const buttons = {
 // Short messages
 export const messages = {
   added: "Added to your day",
+  addedPlace: (place: string) => `Added: ${place}`,
   removed: "Removed from your day",
   dayFull: "Day is full. Remove one first.",
   noMatches: "Nothing matches yet.",

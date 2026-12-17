@@ -28,6 +28,13 @@
   --color-passport-dark: #2a1a12; /* passport cover, dark end */
   --color-typewriter: #85263a; /* typewriter, light end */
   --color-typewriter-dark: #5e1525; /* typewriter, dark end */
+  --color-key: #ede8dc; /* typewriter keys */
+  --color-knob: #d9d2c3; /* ends of the typewriter roller */
+  --color-roller: #5a4a42; /* typewriter roller, top */
+  --color-roller-dark: #1d130e; /* typewriter roller, middle */
+  --color-roller-end: #3b2c24; /* typewriter roller, bottom */
+  --color-typebar: #cfc6b4; /* the thin metal arms in the typewriter */
+  --color-typebar-gap: #24150f;
   --color-night: #16233f; /* tint on the map at night */
 
   --color-tomato: #d2362f; /* small red drawings */
@@ -62,6 +69,8 @@
   --text-body: 18px; /* normal text */
   --text-body--line-height: 1.4;
   --text-typed: 16.2px; /* typewriter lines under titles */
+  --text-typed-line: 20px; /* the moods on the typewriter paper */
+  --text-typed-line--line-height: 1.2;
   --text-button: 16px;
   --text-postcard: 15px; /* "POST CARD", small notes */
   --text-button-small: 14px; /* city switch on narrow phones */
@@ -76,6 +85,7 @@
   --tracking-postcard: 0.16em;
   --tracking-passport: 0.14em;
   --tracking-passport-line: 0.18em;
+  --tracking-typed: 0.08em; /* the moods on the typewriter paper */
   --tracking-button: 0.07em; /* space between letters on buttons */
   --tracking-button-small: 0.02em;
 
@@ -100,6 +110,7 @@
   --spacing-emblem: 58px; /* star on the passport */
   --spacing-top-bar: 62px; /* height of the top bar */
   --spacing-top-bar-small: 56px; /* on narrow phones */
+  --spacing-results: 112px; /* space kept above the results, for the top bar and filter strip */
   --spacing-bar-button: 32px; /* Clear button on the filter strip */
   --spacing-picture: 170px; /* height of the picture on a place card */
   --spacing-tile: 76px; /* smallest height of a category tile */
@@ -108,6 +119,7 @@
   --spacing-badge: 32px; /* round badge beside event names */
   --spacing-page-top: 18px; /* above the first item on a page */
   --spacing-page-bottom: 96px; /* below the last item, so the tab bar never covers it */
+  --container-typewriter: 360px; /* widest the typewriter gets */
   --container-phone: 480px; /* widest the app gets */
   --breakpoint-roomy: 381px; /* wider than a narrow phone */
   --breakpoint-laptop: 481px; /* wider than the phone frame */
@@ -122,6 +134,8 @@
   --shadow-hard-gold: 5px 6px 0 var(--color-gold);
 
   --shadow-hard-gold-small: 4px 4px 0 var(--color-gold);
+  --shadow-typed-paper: 4px 0 0 rgba(51, 35, 26, 0.18);
+  --shadow-key: 0 3px 0 rgba(0, 0, 0, 0.45);
   --shadow-cover: 6px 8px 0 rgba(51, 35, 26, 0.3);
   --shadow-badge:
     0 0 0 2px var(--color-card), 2px 3px 0 2px rgba(51, 35, 26, 0.3);
@@ -206,6 +220,49 @@ body {
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
     transform: rotate(-3deg);
   }
+}
+
+/* The black roller the typewriter paper comes out of, with a knob at each end */
+@utility typewriter-roller {
+  position: relative;
+  height: 18px;
+  margin: 0 16px;
+  border-radius: 4px;
+  background: linear-gradient(
+    var(--color-roller),
+    var(--color-roller-dark) 55%,
+    var(--color-roller-end)
+  );
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    width: 14px;
+    height: 24px;
+    border: 2px solid var(--color-ink);
+    border-radius: 4px;
+    background: var(--color-knob);
+  }
+  &::before {
+    left: -13px;
+  }
+  &::after {
+    right: -13px;
+  }
+}
+
+/* The fan of thin metal arms inside the typewriter */
+@utility typewriter-bars {
+  width: 120px;
+  height: 30px;
+  margin: 0 auto 10px;
+  border-radius: 0 0 60px 60px;
+  background: repeating-conic-gradient(
+    from 90deg at 50% 0,
+    var(--color-typebar) 0 2deg,
+    var(--color-typebar-gap) 2deg 9deg
+  );
 }
 
 /* The light dashes above and below the map */

@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 4.1 Places list and cards
-- **Next task:** 3.2 Mood picker and Surprise me
+- **Last finished task:** 3.2 Mood picker and Surprise me (Phase 3 is finished)
+- **Next task:** 4.2 Place detail
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 17 December 2026
 
@@ -52,7 +52,7 @@ Paste these three things into the new chat:
 ### Phase 3: Home and map
 
 - [x] 3.1 Home screen layout
-- [ ] 3.2 Mood picker (Dessert, Food, Party, Outdoors) and Surprise me. These go on the Places screen, as in the design.
+- [x] 3.2 Mood picker (Dessert, Food, Party, Outdoors) and Surprise me. These go on the Places screen, as in the design.
 - [x] 3.3 Hand-drawn SVG map for each city
 - [x] 3.4 Area pins, selected state, info card
 - [x] 3.5 Neighbourhood pages
@@ -132,6 +132,7 @@ Paste these three things into the new chat:
 - Area pages leave out events and workshops, as in the design (3.5). For example, Lalbagh has a pottery workshop, but its page only shows Food. Is that on purpose?
 - Colour contrast (7.3): the small cream count on the green Dessert tile measures about 3.5. The usual standard for small text is 4.5.
 - Can the design's two sample pictures (beach and crowd) be used in the public app? (4.1)
+- When you open Places from an area tile, the typewriter comes first and the matching places are below it, as in the design. Should it go straight to the places? (3.2)
 - Price signs are a guess, as in the design: ₹ if a place is tagged "under ₹200", ₹₹ for the rest. Can we get real prices? (4.1)
 - "Not verified yet" replaces "Last verified [DATE]" on place cards (4.1).
 - "This weekend" follows the real date, and "Time coming soon" replaces `[TIME]` (3.1). Both are small differences from the design.
