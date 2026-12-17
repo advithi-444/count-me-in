@@ -8,8 +8,8 @@ const SAMPLES: Record<CategoryId, { photo: string } | { block: string }> = {
   party: { photo: "/sample-crowd.jpg" },
   events: { photo: "/sample-crowd.jpg" },
   food: { block: "bg-gold" },
-  dessert: { block: "bg-green" },
-  workshops: { block: "bg-teal" },
+  dessert: { block: "bg-gold" },
+  workshops: { block: "bg-gold" },
 };
 
 export function PlacePicture({

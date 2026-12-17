@@ -5,10 +5,10 @@ import type { Category, CategoryId, Place } from "@/data";
 // The four moods, in the design's order and colours.
 // Events and workshops are left out of area pages, as in the design.
 const TILES: { id: CategoryId; look: string }[] = [
-  { id: "dessert", look: "bg-green text-paper" },
+  { id: "dessert", look: "bg-gold text-page" },
   { id: "food", look: "bg-gold text-ink" },
-  { id: "party", look: "bg-pink text-ink" },
-  { id: "outdoors", look: "bg-ink text-paper" },
+  { id: "party", look: "bg-rust text-ink" },
+  { id: "outdoors", look: "bg-ink text-page" },
 ];
 
 const TILTS = ["-rotate-2", "rotate-2", "-rotate-1", "rotate-2"];

@@ -16,7 +16,7 @@ function PostageStamp() {
       aria-hidden="true"
       className="h-auto w-stamp flex-none rotate-3 drop-shadow-stamp"
     >
-      <rect width="64" height="76" className="fill-pink" />
+      <rect width="64" height="76" className="fill-rust" />
       <g className="fill-card">
         {holes.map(([x, y]) => (
           <circle key={`${x}-${y}`} cx={x} cy={y} r="3.1" />
@@ -27,7 +27,7 @@ function PostageStamp() {
         y="7"
         width="50"
         height="62"
-        className="fill-paper stroke-ink"
+        className="fill-page stroke-ink"
         strokeWidth="1.5"
       />
       <g className="fill-ink font-sans font-bold" textAnchor="middle">
@@ -43,7 +43,7 @@ function PostageStamp() {
         className="fill-rust stroke-ink"
         strokeWidth="1.6"
       />
-      <circle cx="32" cy="38" r="3.3" className="fill-paper" />
+      <circle cx="32" cy="38" r="3.3" className="fill-page" />
     </svg>
   );
 }
@@ -60,7 +60,7 @@ export function MapFrame({
   const { city } = useCity();
 
   return (
-    <div className="relative mt-7.5 -rotate-[0.5deg] border-3 border-ink bg-card px-3.5 pt-4.5 pb-3 shadow-hard-pink">
+    <div className="relative mt-7.5 -rotate-[0.5deg] border-3 border-ink bg-card px-3.5 pt-4.5 pb-3 shadow-hard-rust">
       <p className="absolute -top-6 left-18 z-4 -rotate-2 border-3 border-ink bg-rust px-3.5 py-0.5 font-poster text-name leading-normal tracking-poster text-paper uppercase">
         {cities[city]}
       </p>

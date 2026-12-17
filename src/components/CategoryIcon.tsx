@@ -4,7 +4,7 @@ import type { CityEvent } from "@/data";
 // The drawings are copied from the design file.
 const ICONS: Record<CityEvent["type"], { ring: string; drawing: ReactNode }> = {
   events: {
-    ring: "border-teal",
+    ring: "border-gold",
     drawing: (
       <polygon
         points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"
@@ -13,7 +13,7 @@ const ICONS: Record<CityEvent["type"], { ring: string; drawing: ReactNode }> = {
     ),
   },
   party: {
-    ring: "border-pink",
+    ring: "border-rust",
     drawing: (
       <>
         <rect
@@ -22,7 +22,7 @@ const ICONS: Record<CityEvent["type"], { ring: string; drawing: ReactNode }> = {
           width="19"
           height="12.5"
           rx="2"
-          className="fill-paper"
+          className="fill-page"
         />
         <rect
           x="5"
@@ -30,7 +30,7 @@ const ICONS: Record<CityEvent["type"], { ring: string; drawing: ReactNode }> = {
           width="14"
           height="5.5"
           rx="1"
-          className="fill-pink"
+          className="fill-rust"
         />
         <circle cx="9" cy="10.7" r="1.5" className="fill-card" />
         <circle cx="15" cy="10.7" r="1.5" className="fill-card" />

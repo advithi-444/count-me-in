@@ -3,44 +3,46 @@
 /*
   DESIGN TOKENS
   Every colour, font, size and shadow in the app is named here, once.
-  Values come from design-reference/Count_Me_In_calendar_v37.html.
+  Values come from design-reference/Count_Me_In_calendar_v63.html.
   Pages use the names and never a colour code.
   Example: --color-rust gives the class names bg-rust, text-rust and border-rust.
 */
 
 @theme static {
   /* Main colours */
-  --color-ink: #33231a; /* text, borders, top and bottom bars */
-  --color-paper: #efe3c8; /* page background */
-  --color-card: #fbf5e6; /* card background */
-  --color-rust: #b5521b; /* main accent */
-  --color-gold: #e0a12e; /* main buttons, heading shadow */
-  --color-teal: #1f5c57; /* selected chips, sea on the map */
-  --color-pink: #d9808a; /* shadow behind the map, calendar and postcard */
+  --color-ink: #1c1b19; /* black: text, borders, top and bottom bars */
+  --color-rust: #a62f28; /* brick red: main accent, shadow behind the map */
+  --color-gold: #e3a53b; /* main buttons, heading shadow */
+  --color-page: #dcd3bd; /* page background, film strip, logo */
+  --color-paper: #e4dac1; /* boxes on the page, light words on dark */
+  --color-card: #f3eee0; /* card background */
 
   /* Extra colours */
-  --color-green: #4e8265; /* Dessert, trees */
-  --color-holiday: #b03a2e; /* Sundays and public holidays */
-  --color-today: #c0392b; /* ring around today */
-  --color-calendar: #eaddbe; /* calendar paper */
-  --color-cream: #fbf7ec; /* passport page, place menu, typewriter paper */
-  --color-passport: #4b3123; /* passport cover, light end */
-  --color-passport-dark: #2a1a12; /* passport cover, dark end */
-  --color-typewriter: #85263a; /* typewriter, light end */
-  --color-typewriter-dark: #5e1525; /* typewriter, dark end */
-  --color-key: #ede8dc; /* typewriter keys */
-  --color-knob: #d9d2c3; /* ends of the typewriter roller */
-  --color-roller: #5a4a42; /* typewriter roller, top */
-  --color-roller-dark: #1d130e; /* typewriter roller, middle */
-  --color-roller-end: #3b2c24; /* typewriter roller, bottom */
-  --color-typebar: #cfc6b4; /* the thin metal arms in the typewriter */
-  --color-typebar-gap: #24150f;
-  --color-night: #16233f; /* tint on the map at night */
+  --color-holiday: #ab3b34; /* Sundays and public holidays */
+  --color-today: #ad4038; /* ring around today */
+  --color-calendar: #e5ddca; /* calendar paper */
+  --color-cream: #faf7ee; /* passport page, place menu, typewriter paper */
+  --color-typewriter: #8b2822; /* typewriter, light end */
+  --color-typewriter-dark: #581b17; /* typewriter, dark end */
+  --color-key: #eee8d8; /* typewriter keys */
+  --color-knob: #dbd2bc; /* ends of the typewriter roller */
+  --color-roller: #514e47; /* typewriter roller, top */
+  --color-roller-dark: #1c1b19; /* typewriter roller, middle */
+  --color-roller-end: #312f2c; /* typewriter roller, bottom */
+  --color-typebar: #cfc6b3; /* the thin metal arms in the typewriter */
+  --color-typebar-gap: #1c1b19;
+  --color-tomato: #af453d; /* small red drawings */
+  --color-shell: rgba(220, 211, 189, 0.55); /* see-through paper inside the phone frame */
 
-  --color-tomato: #d2362f; /* small red drawings */
-  --color-sand: #e9cb84; /* beaches and river banks on the map */
-  --color-park: #a9b98b; /* parks on the map */
-  --color-shell: rgba(239, 227, 200, 0.55); /* see-through paper inside the phone frame */
+  /* Old colours from design v37. Do not use them for anything new. */
+  --color-teal: #1f5c57; /* chosen filter until R2, sea on the map until R3 */
+  --color-pink: #d9808a; /* map, until R3 */
+  --color-green: #4e8265; /* map, until R3 */
+  --color-sand: #e9cb84; /* map, until R3 */
+  --color-park: #a9b98b; /* map, until R3 */
+  --color-night: #16233f; /* map, until R3 */
+  --color-passport: #4b3123; /* passport cover, light end, until R5 */
+  --color-passport-dark: #2a1a12; /* passport cover, dark end, until R5 */
 
   /* Text sizes */
   --text-title: 36px; /* section headings */
@@ -131,17 +133,17 @@
   --radius-tab: 12px;
 
   /* Hard shadows with no blur */
-  --shadow-hard: 5px 6px 0 rgba(51, 35, 26, 0.25);
-  --shadow-hard-pink: 8px 8px 0 var(--color-pink);
+  --shadow-hard: 5px 6px 0 rgba(28, 27, 25, 0.25);
+  --shadow-hard-rust: 8px 8px 0 var(--color-rust);
   --shadow-hard-gold: 5px 6px 0 var(--color-gold);
 
   --shadow-hard-gold-small: 4px 4px 0 var(--color-gold);
-  --shadow-typed-paper: 4px 0 0 rgba(51, 35, 26, 0.18);
+  --shadow-typed-paper: 4px 0 0 rgba(28, 27, 25, 0.18);
   --shadow-key: 0 3px 0 rgba(0, 0, 0, 0.45);
-  --shadow-cover: 6px 8px 0 rgba(51, 35, 26, 0.3);
+  --shadow-cover: 6px 8px 0 rgba(28, 27, 25, 0.3);
   --shadow-badge:
-    0 0 0 2px var(--color-card), 2px 3px 0 2px rgba(51, 35, 26, 0.3);
-  --drop-shadow-stamp: 1px 2px 0 rgba(51, 35, 26, 0.35);
+    0 0 0 2px var(--color-card), 2px 3px 0 2px rgba(28, 27, 25, 0.3);
+  --drop-shadow-stamp: 1px 2px 0 rgba(28, 27, 25, 0.35);
   --text-shadow-picture: 3px 3px 0 var(--color-ink);
   --text-shadow-title: 2px 2px 0 var(--color-gold);
   --text-shadow-cover: 1px 1px 0 rgba(0, 0, 0, 0.35);
@@ -189,7 +191,7 @@
 
 body {
   min-height: 100dvh;
-  background: url("/paper.jpg") var(--color-paper);
+  background: var(--color-page);
   color: var(--color-ink);
   font-size: var(--text-body);
   font-weight: 500;
@@ -200,12 +202,12 @@ body {
 @utility film-strip {
   height: 30px;
   background:
-    radial-gradient(circle at 10px 6px, var(--color-paper) 0 3px, #0000 4px) 0 0 /
+    radial-gradient(circle at 10px 6px, var(--color-page) 0 3px, #0000 4px) 0 0 /
       20px 30px repeat-x,
-    radial-gradient(circle at 10px 24px, var(--color-paper) 0 3px, #0000 4px) 0
+    radial-gradient(circle at 10px 24px, var(--color-page) 0 3px, #0000 4px) 0
       0 / 20px 30px repeat-x,
     var(--color-ink);
-  box-shadow: 0 3px 0 rgba(51, 35, 26, 0.25);
+  box-shadow: 0 3px 0 rgba(28, 27, 25, 0.25);
 }
 
 /* Fades out the end of a row of chips, under its arrow */
@@ -291,6 +293,15 @@ body {
   );
 }
 
+/* Keeps the map drawings in their old colours until they are redrawn (R3) */
+@utility old-map-colours {
+  --color-ink: #33231a;
+  --color-paper: #efe3c8;
+  --color-card: #fbf5e6;
+  --color-rust: #b5521b;
+  --color-gold: #e0a12e;
+}
+
 /* The light dashes above and below the map */
 @utility map-holes {
   position: relative;
@@ -318,7 +329,7 @@ body {
 /* The outline that shows where the keyboard is */
 @layer base {
   :focus-visible {
-    outline: 3px solid var(--color-teal);
+    outline: 3px solid var(--color-rust);
     outline-offset: 2px;
   }
 }

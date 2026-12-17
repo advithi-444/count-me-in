@@ -2,8 +2,9 @@
 
 ## Where I am now
 
-- **Last finished task:** 4.6 Events list and cards
-- **Next task:** 4.7 Event detail
+- **Last finished task:** R1 New colours from design v63
+- **Next task:** R2 Buttons, city switch and filter rows
+- **After R6:** 4.7 Event detail
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 17 December 2026
 
@@ -20,6 +21,17 @@ Paste these three things into the new chat:
 ## Task list
 
 `[x]` = done, `[ ]` = not done, **WAITING** = needs my teammate's design or approval first
+
+### Redesign: follow design v63
+
+Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase 4.
+
+- [x] R1 New colours everywhere, except inside the maps (R3) and on the passport cover (R5)
+- [ ] R2 Buttons, city switch and filter rows. Keep our arrows and "This weekend".
+- [ ] R3 Redraw both maps, with the colour key and the Sunrise, Sunset and Night buttons
+- [ ] R4 Area info card as an old computer window, with an × to close it
+- [ ] R5 New passport cover on Home
+- [ ] R6 Check every finished screen against v63
 
 ### Phase 0: Setup
 
@@ -127,9 +139,7 @@ Paste these three things into the new chat:
 - Keeping the design's tabs and areas instead of the PRD's
 - The 2-box suggest form for now (6.7)
 - Who will give us the real places, events and bus timings
-- Colour contrast (7.3): cream words on the rust tab button measure 3.94. The usual standard for small text is 4.5. Using the card colour for the words would give 4.61.
 - Area pages leave out events and workshops, as in the design (3.5). For example, Lalbagh has a pottery workshop, but its page only shows Food. Is that on purpose?
-- Colour contrast (7.3): the small cream count on the green Dessert tile measures about 3.5. The usual standard for small text is 4.5.
 - Can the design's two sample pictures (beach and crowd) be used in the public app? (4.1)
 - When you open Places from an area tile, the typewriter comes first and the matching places are below it, as in the design. Should it go straight to the places? (3.2)
 - The Events screen has a "This weekend" button that is not in the design (4.6). The PRD also asks for "Tonight" there. Should we add it?
@@ -140,7 +150,23 @@ Paste these three things into the new chat:
 - "This weekend" follows the real date, and "Time coming soon" replaces `[TIME]` (3.1). Both are small differences from the design.
 - Undo on short messages (1.7). The PRD asks for it, but the design does not show it. It uses the style of the design's "View plan" button.
 - Who will check the holiday dates and the helpline numbers before launch. Both are copied from the design and not checked yet.
+- Design v63 is "almost final". What might still change?
 - Before 0.2b: tell them `main` is about to be created on GitHub
+
+**Contrast, needs teammate approval**
+
+These words are hard to read in design v63. Small text should score at least 4.5, and big text at least 3. We follow v63 until they answer.
+
+| Words | Where | Score | In our app now? |
+|---|---|---|---|
+| Pale on gold | Dessert tile on area pages | 1.45 | Yes |
+| Pale on gold | FOOD, SWEET and MAKE pictures (a dark shadow helps) | 1.55 | Yes |
+| Black on red | Party tile on area pages | 2.51 | Yes |
+| Pale on gold | "Share with the gang", "Open passport" on the saved page | 1.55 | Not yet |
+| Pale on gold | Window title bars: area.exe, ticket.exe, options | 1.87 | Not yet |
+| Gold on pale | "Long weekend" line on the calendar ticket | 1.87 | Not yet |
+| Red on black | The chosen Sunrise, Sunset or Night button | 2.51 | Not yet |
+| Red on grey | Sunday numbers in the calendar | 3.81 to 4.09 | Not yet |
 
 ---
 
@@ -148,6 +174,11 @@ Paste these three things into the new chat:
 
 Decided on 17 December 2026:
 
+- Design v63 is the main design. Its screens, places, events and bus times are the same as in v37. The look is different.
+- The maps still use the old v37 colours until R3. The class `old-map-colours` in `globals.css` keeps them. Remove it in R3.
+- The chosen filter button stays the old teal until R2. In v63 that colour name is gold, so its pale words would be unreadable.
+- The old colours left for R2, R3 and R5 are in one group in `globals.css`. Delete each one when its task is done.
+- The paper picture is off, as in v63. The file `public/paper.jpg` is still there but not used.
 - PG rentals are not in this version. They are on the later list in `DECISIONS.md`. The PRD (v2) still lists them as a must-have (R7), so skip that in 8.4.
 - Hotels and lodges are not in this version either (R8 in the PRD, so skip that in 8.4 too). A first version was built and taken out again. It is in the Git history, in commit `8c0b77c`, "Add hotels and lodges".
 - The look of the place pages (4.2) is fine.
@@ -168,7 +199,7 @@ Earlier notes:
 - All decisions, and the "later" list, are in `design-reference/DECISIONS.md`. Main rule for now: follow the design.
 - On 15 December 2026 I chose to keep those decisions where my task list was different. This changed the wording of 1.5, 3.2, 4.7, 5.1, 5.5, 6.1 and 6.5.
 - The starter's automatic dark mode was removed. Day and night mode is task 7.1 and needs teammate approval.
-- The phone frame is `src/components/AppShell.tsx`. It includes the paper texture and grain from the design.
+- The phone frame is `src/components/AppShell.tsx`. It includes the grain from the design.
 - The Home screen is built. The maps are in `src/components/map/`, and their tint follows the clock, as in the design. Calendar and Bus are still placeholders.
 - Area pages are built (3.5). Their tiles open Places with the area and category in the link, such as `/places?area=mangalore-kadri&category=food&from=mangalore-kadri`. Places keeps all its filters in the link. `from` is the area page to go back to.
 - Changing city on an area page goes back to Home, as in the design. Opening an area link moves the city switch to that area's city (our addition).

@@ -15,7 +15,7 @@ function Logo() {
       aria-label={app.name}
       className="size-logo-small flex-none roomy:size-logo"
     >
-      <circle cx="60" cy="60" r="57" className="fill-paper" />
+      <circle cx="60" cy="60" r="57" className="fill-page" />
       <circle
         cx="60"
         cy="60"

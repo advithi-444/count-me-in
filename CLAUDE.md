@@ -26,8 +26,9 @@ All of these are in `design-reference/`:
 
 | File | What it decides |
 |---|---|
-| `Count_Me_In_calendar_v37.html` | SOURCE OF TRUTH for colours, fonts, spacing and layout. Never edit it. It has big embedded fonts, so do not print those. |
-| `DESIGN-NOTES.md` | A summary of the design |
+| `Count_Me_In_calendar_v63.html` | SOURCE OF TRUTH for colours, fonts, spacing and layout. Never edit it. It has big embedded fonts and pictures, so do not print those. |
+| `Count_Me_In_calendar_v37.html` | The old design, kept to compare. Never edit it. |
+| `DESIGN-NOTES.md` | A summary of the old design (v37). Where it differs, v63 wins. |
 | `Count-Me-In-PRD-v2.pdf` | Content and features only |
 | `DECISIONS.md` | What I chose where the PRD and the design disagree |
 

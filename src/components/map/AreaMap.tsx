@@ -31,7 +31,7 @@ export function AreaMap({ areas }: { areas: Area[] }) {
           viewBox="0 0 340 480"
           role="group"
           aria-label={mapText.label(cities[city])}
-          className="block h-auto w-full touch-pan-y select-none"
+          className="old-map-colours block h-auto w-full touch-pan-y select-none"
         >
           {city === "mangalore" ? <MangaloreMap /> : <ManipalMap />}
           {dayPart === "evening" && (
