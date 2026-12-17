@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 6.6 Emergency contacts
-- **Next task:** 6.7 Suggest a place, "Missing a spot?" and Report outdated
+- **Last finished task:** 6.7 Suggest a place, "Missing a spot?" and Report outdated
+- **Next task:** Phase 7 (the rest of Phases 5 and 6 waits for my teammate)
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 17 December 2026
 
@@ -100,7 +100,7 @@ Design v63 replaced v37 on 17 December 2026. Do these before going on with Phase
 - [x] 6.4 Passport stamps with Undo
 - [ ] 6.5 Bill splitting (**WAITING:** design)
 - [x] 6.6 Emergency contacts and add-your-own
-- [ ] 6.7 Suggest a place form, the "Missing a spot?" card at the end of Places, and Report outdated (frontend only, ends with "Sent for review")
+- [x] 6.7 Suggest a place form, the "Missing a spot?" card at the end of Places, and Report outdated (frontend only. It says that nothing is sent yet, instead of "Sent for review")
 
 ### Phase 7: Polish and QA
 
@@ -188,7 +188,7 @@ Decided on 17 December 2026:
 - Design v63 is the main design. Its screens, places, events and bus times are the same as in v37. The look is different.
 - The maps are redrawn (R3). They follow the clock: sunrise from 5 am, sunset from 4 pm, night from 7 pm. Someone can pick another time, and it lasts until they refresh. The colours are in `globals.css`: the normal set is sunrise, and `map-sunset` and `map-night` change it.
 - Buttons are raised or flat, as in v63 (R2). Use `raised` on `Button` or `buttonStyle()` for the raised ones. The Back button is 44px high, not 40 as in v63, so it is easier to tap.
-- The title bar of the old computer windows is `src/components/WindowBar.tsx` (R4). The calendar ticket uses it too (6.3). Use it again for the place menu (6.7).
+- The title bar of the old computer windows is `src/components/WindowBar.tsx` (R4). The calendar ticket uses it too (6.3). The place menu uses it too, without the × (6.7).
 - Small differences from v63 that we keep (R6): the filter rows line up with the page edge instead of starting 16px further left, place names have a taller area to tap, and our own additions (arrows, "This weekend", "Time coming soon", "Not verified yet").
 - `scroll-padding` in `globals.css` keeps whatever the keyboard is on clear of the top and bottom bars (R6).
 - The passport cover is a picture, `public/passport-cover.jpg` (R5). The name "Count Me In" is part of it, so a new app name would need a new picture.
@@ -221,12 +221,13 @@ Earlier notes:
 - Changing city on a place page goes to the Places list.
 - The "I've been here" button is `src/components/BeenHereButton.tsx` (6.4). It is on place cards, as in v63, and on place pages (our addition). Undo is on the button itself.
 - The passport page is in `src/app/passport/` (6.4). `PassportBook.tsx` is the book, and `Stamp.tsx` has the drawings. A place gets its drawing from its position in the places list, as in the design, so add new places at the end of their city's list. The flying cover on Home is `src/lib/flyCover.ts`.
-- Place cards do not have the "⋯" menu (6.7) yet. The labels on them, such as "New this week (sample)", are made up. They are in `src/content/text.ts`.
+- The "⋯" menu on place cards is `src/components/PlaceMenu.tsx` (6.7). In v63 the button sits on the left by mistake, because the calendar's dots have the same style name. We put it on the right, above its menu. Report outdated is only remembered on that phone, and the message says so.
+- The labels on place cards, such as "New this week (sample)", are made up. They are in `src/content/text.ts`.
 - "Open now" is the design's guess until we have real opening hours: 10 am to 10 pm, or until 2 am for "open late" places. The rule is in `src/lib/places.ts`. "Tonight" shows the "open late" places.
 - The strip at the top of Places also names the chosen tags, such as "under ₹200". The design leaves them out.
 - The search box on Places looks at names, areas and categories. It also finds events that are not over yet. It works together with the filters, but the filters do not change which events it finds, as in the design.
 - The search box is locked until the screen is ready. Without that, words typed in the first moment were lost.
-- `/suggest` is a placeholder page until the form is built (6.7).
+- The suggest form is `src/app/suggest/SuggestForm.tsx` (6.7). It sends nothing until there is a backend, and says so. Then change `suggestText.notSent` and `menuText.flagged` in `src/content/text.ts`.
 - The "page not found" screen is still the plain Next.js one (7.5).
 - "This weekend" uses the real date, and hides when there are no events. Event cards say "Time coming soon" until we have real times.
 - The tab bar is `src/components/TabBar.tsx`. The number on Calendar is how many stops are in this city's day plan.
@@ -240,7 +241,7 @@ Earlier notes:
 - The top bar is `src/components/TopBar.tsx`. Passport is a placeholder page. The number on the heart is `src/components/SavedCount.tsx`.
 - A wrong or old link shows `src/app/not-found.tsx` (4.9). Known quirk for 7.6: leaving a wrong place, area or event link logs a hidden browser message (React #419). It also did before 4.9, and the app works normally after it.
 - The saved page is `src/app/the-local` (4.8). Our two changes from v63: a saved name opens its page, and the list and the number count only the city you are in. The emergency contacts are in the same folder: `EmergencyContacts.tsx` has the helplines, and `MyContacts.tsx` has the ones people add (6.6). Those stay on the phone and are never sent anywhere. Our change from v63: removing a contact offers Undo.
-- `src/components/TextField.tsx` is a box to type in, with its name above it. Use it for the suggest form too (6.7).
+- `src/components/TextField.tsx` is a box to type in, with its name above it. The suggest form uses it too (6.7).
 - `src/lib/storage.ts` remembers the city, saved places, day plans, stamps, "going" events, reported places and my contacts. It stays in that browser only, and clearing the browser data erases it.
 - The reusable pieces are in `src/components/`. Try them at localhost:3000/pieces. That page is temporary.
 - Pop-ups that slide up from the bottom use `src/components/Popup.tsx`, which does the opening and closing. `Sheet.tsx` is the plain one, and `src/app/calendar/Ticket.tsx` is the calendar ticket (6.3). Our changes from v63 on the ticket: an event's name opens its page, and a past event says it is over instead of "Add to calendar".

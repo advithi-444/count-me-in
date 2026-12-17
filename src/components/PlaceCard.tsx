@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Card } from "@/components/Card";
 import { PlaceButtons } from "@/components/PlaceButtons";
+import { PlaceMenu } from "@/components/PlaceMenu";
 import { PlacePicture } from "@/components/PlacePicture";
 import { mapText, placeText } from "@/content/text";
 import type { Area, Category, Place, Tag } from "@/data";
@@ -51,6 +52,7 @@ export function PlaceCard({
         <Link href={href} tabIndex={-1} aria-hidden="true" className="block">
           <PlacePicture place={place} />
         </Link>
+        <PlaceMenu place={place} />
         <h3 className="mt-3 mb-0.5 font-poster text-heading tracking-poster uppercase">
           {/* The space around the name can be tapped too */}
           <Link href={href} className="-my-2.5 block py-2.5">

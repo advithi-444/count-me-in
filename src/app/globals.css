@@ -194,6 +194,7 @@
   --spacing-badge-ticket: 34px; /* a little bigger on the calendar ticket */
   --spacing-page-top: 18px; /* above the first item on a page */
   --spacing-page-bottom: 96px; /* below the last item, so the tab bar never covers it */
+  --container-menu: 170px; /* the place menu */
   --container-book: 350px; /* widest the open passport gets */
   --container-typewriter: 360px; /* widest the typewriter gets */
   --container-phone: 480px; /* widest the app gets */
@@ -209,6 +210,7 @@
   --shadow-hard-rust: 8px 8px 0 var(--color-rust);
   --shadow-hard-gold: 5px 6px 0 var(--color-gold);
 
+  --shadow-dots: 2px 2px 0 rgba(28, 27, 25, 0.35); /* the ⋯ button */
   --shadow-window: 5px 5px 0 var(--color-ink); /* old computer windows */
   --shadow-window-button:
     inset 1px 1px 0 white, inset -1px -1px 0 rgba(28, 27, 25, 0.4);

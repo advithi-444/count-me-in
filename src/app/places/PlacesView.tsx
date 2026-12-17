@@ -9,6 +9,7 @@ import { Chip, ChipRow } from "@/components/Chip";
 import { EmptyState } from "@/components/EmptyState";
 import { EventCard } from "@/components/EventCard";
 import { FilterBar } from "@/components/FilterBar";
+import { Card } from "@/components/Card";
 import { MoodPicker } from "@/components/MoodPicker";
 import { PlaceCard } from "@/components/PlaceCard";
 import { SearchBox } from "@/components/SearchBox";
@@ -24,6 +25,7 @@ import {
   type Mood,
   moods,
   placeText,
+  suggestText,
 } from "@/content/text";
 import type { Area, Category, CityEvent, Place, Tag } from "@/data";
 import { isOpenAt } from "@/lib/places";
@@ -243,7 +245,7 @@ export function PlacesView({
         />
         <MoodPicker chosen={mood} onChoose={chooseMood} />
       </section>
-      <section>
+      <section className="mb-section">
         <SectionHeading
           main
           title={headings.places.title}
@@ -345,6 +347,18 @@ export function PlacesView({
           </>
         )}
       </section>
+      <Card>
+        <h2 className="mb-1.5 font-poster text-heading tracking-poster uppercase">
+          {suggestText.missing}
+        </h2>
+        <p className="mb-3">{suggestText.tellUs}</p>
+        <Link
+          href="/suggest"
+          className={buttonStyle({ colour: "gold", full: true })}
+        >
+          {headings.suggest.title}
+        </Link>
+      </Card>
     </>
   );
 }

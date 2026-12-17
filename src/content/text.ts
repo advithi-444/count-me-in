@@ -186,6 +186,31 @@ export const emergencyText = {
     `You can save up to ${most} contacts. Remove one to add another.`,
 };
 
+// The ⋯ menu on place cards
+export const menuText = {
+  more: "More options",
+  window: "options",
+  share: "Share",
+  report: "Report outdated",
+  undo: "Flagged, undo",
+  // Nothing is sent until there is a backend, so the message says so
+  flagged: "Flagged on this phone. We can’t receive reports yet.",
+  unflagged: "Flag removed",
+};
+
+// The "Suggest a place" form, and the card that leads to it
+export const suggestText = {
+  missing: "Missing a spot?",
+  tellUs: "Tell us about a place or event we should add.",
+  name: "Place or event name",
+  why: "Why should people go?",
+  send: "Send for review",
+  empty: "Fill in both boxes first.",
+  // Change this when suggestions can really be sent
+  notSent:
+    "Looks good. We can’t receive suggestions yet, so this hasn’t been sent.",
+};
+
 // The wall calendar
 export const calendarText = {
   previous: "Previous month",
