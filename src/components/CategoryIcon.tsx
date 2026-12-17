@@ -57,21 +57,33 @@ const ICONS: Record<CityEvent["type"], { ring: string; drawing: ReactNode }> = {
   },
 };
 
+// Only the drawing, for buttons
+export function CategoryDrawing({
+  type,
+  className,
+}: {
+  type: CityEvent["type"];
+  className: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className={`flex-none fill-none stroke-ink stroke-[1.5] [stroke-linecap:round] [stroke-linejoin:round] ${className}`}
+    >
+      {ICONS[type].drawing}
+    </svg>
+  );
+}
+
 // The little round badge next to an event's name
 export function CategoryIcon({ type }: { type: CityEvent["type"] }) {
-  const { ring, drawing } = ICONS[type];
-
   return (
     <span
       aria-hidden="true"
-      className={`mr-2.5 inline-grid size-badge -rotate-5 place-items-center rounded-full border-[3.5px] bg-card align-middle shadow-badge ${ring}`}
+      className={`mr-2.5 inline-grid size-badge -rotate-5 place-items-center rounded-full border-[3.5px] bg-card align-middle shadow-badge ${ICONS[type].ring}`}
     >
-      <svg
-        viewBox="0 0 24 24"
-        className="size-5 fill-none stroke-ink stroke-[1.5] [stroke-linecap:round] [stroke-linejoin:round]"
-      >
-        {drawing}
-      </svg>
+      <CategoryDrawing type={type} className="size-5" />
     </span>
   );
 }

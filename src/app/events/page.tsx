@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { app, tabs } from "@/content/text";
-import { EventsTitle } from "./EventsTitle";
+import { getAreas, getEvents } from "@/data";
+import { EventsView } from "./EventsView";
 
 export const metadata: Metadata = {
   title: `${tabs.events} | ${app.name}`,
 };
 
-// Temporary page, so the tab has somewhere to go. The real screen comes later.
-export default function EventsPage() {
-  return <EventsTitle />;
+export default async function EventsPage() {
+  const [events, areas] = await Promise.all([getEvents(), getAreas()]);
+
+  return <EventsView events={events} areas={areas} />;
 }

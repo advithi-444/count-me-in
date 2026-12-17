@@ -131,6 +131,12 @@ export const eventTypes = {
   workshops: "Workshops",
 };
 
+// Words on the Events screen
+export const eventText = {
+  typeRow: "Types of event", // read aloud, not shown
+  all: "All",
+};
+
 export const dates = {
   shortMonths: [
     "Jan",

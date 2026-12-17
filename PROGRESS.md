@@ -2,8 +2,8 @@
 
 ## Where I am now
 
-- **Last finished task:** 4.5 Search
-- **Next task:** 4.6 Events list and cards
+- **Last finished task:** 4.6 Events list and cards
+- **Next task:** 4.7 Event detail
 - **Pushed to GitHub:** nothing yet
 - **Last updated:** 17 December 2026
 
@@ -65,7 +65,7 @@ Paste these three things into the new chat:
 - [ ] 4.3 Hotels and lodges category (NOT NEEDED for now: on the later list)
 - [x] 4.4 Filters (area, category, Open now, Tonight, under ₹200, veg friendly, wifi and study, good for groups) and Clear filters. "This weekend" is about events, so it comes with 4.6.
 - [x] 4.5 Search
-- [ ] 4.6 Events list (Events, Party, Workshops) and cards
+- [x] 4.6 Events list (Events, Party, Workshops) and cards, with a "This weekend" button
 - [ ] 4.7 Event detail with Add to Google Calendar ("Count me in" for events is on the later list)
 - [ ] 4.8 Saved items and Saved view
 - [ ] 4.9 Empty states
@@ -132,7 +132,8 @@ Paste these three things into the new chat:
 - Colour contrast (7.3): the small cream count on the green Dessert tile measures about 3.5. The usual standard for small text is 4.5.
 - Can the design's two sample pictures (beach and crowd) be used in the public app? (4.1)
 - When you open Places from an area tile, the typewriter comes first and the matching places are below it, as in the design. Should it go straight to the places? (3.2)
-- The filter rows on Places have arrow buttons and fading edges (4.4). The design has neither, so the buttons looked cut off, and a mouse could not slide them. Is the look OK?
+- The Events screen has a "This weekend" button that is not in the design (4.6). The PRD also asks for "Tonight" there. Should we add it?
+- The filter rows on Places and Events have arrow buttons and fading edges (4.4). The design has neither, so the buttons looked cut off, and a mouse could not slide them. Is the look OK?
 - The sample events, such as "[Open mic]", are in the design's places list too, so searching shows them twice: as a place and as an event (4.5). Should events be only in Events?
 - Price signs are a guess, as in the design: ₹ if a place is tagged "under ₹200", ₹₹ for the rest. Can we get real prices? (4.1)
 - "Not verified yet" replaces "Last verified [DATE]" on place cards (4.1).
@@ -168,7 +169,7 @@ Earlier notes:
 - On 15 December 2026 I chose to keep those decisions where my task list was different. This changed the wording of 1.5, 3.2, 4.7, 5.1, 5.5, 6.1 and 6.5.
 - The starter's automatic dark mode was removed. Day and night mode is task 7.1 and needs teammate approval.
 - The phone frame is `src/components/AppShell.tsx`. It includes the paper texture and grain from the design.
-- The Home screen is built. The maps are in `src/components/map/`, and their tint follows the clock, as in the design. Events, Calendar and Bus are still placeholders.
+- The Home screen is built. The maps are in `src/components/map/`, and their tint follows the clock, as in the design. Calendar and Bus are still placeholders.
 - Area pages are built (3.5). Their tiles open Places with the area and category in the link, such as `/places?area=mangalore-kadri&category=food&from=mangalore-kadri`. Places keeps all its filters in the link. `from` is the area page to go back to.
 - Changing city on an area page goes back to Home, as in the design. Opening an area link moves the city switch to that area's city (our addition).
 - Every place has a page, such as `/places/mangalore-kadri-park`. Tap the picture or name on a card to open it. No place has opening hours, a description or a real photo yet. Add `hours`, `description` or `photo` to the data and they show up by themselves.
@@ -188,7 +189,7 @@ Earlier notes:
 - The pop-up is plain for now. The ticket look with the date comes with the calendar (6.3).
 - Pages ask for data with the functions in `src/data/index.ts`. The code check fails if a page opens the sample data directly.
 - Sample data is in `src/data/sample/`, copied from the design. 20 of the 30 places, all events and all bus timings are made up (`isSample: true`).
-- The sample events are on 18, 19 and 20 December 2026, so "This weekend" is empty after that.
+- The sample events are on 18, 19 and 20 December 2026, so "This weekend" and the Events screen are empty after that. The Events screen hides events that are over.
 - To rename the app, change the two name lines at the top of `src/content/text.ts`.
 - When using the keyboard, the outline on the top bar and tab buttons is gold (dark brown on the chosen city). The design uses teal, which is too dark to see on the brown bar (add to the 7.3 list).
 - The round Next.js "N" helper is hidden in `next.config.ts`, because it covered the Home button. Errors still show.
